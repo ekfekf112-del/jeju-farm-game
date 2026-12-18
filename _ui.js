@@ -21,13 +21,7 @@ document.getElementById('help').textContent='WASD/방향키 이동 · Shift 달�
 /* --- 퀘스트 데이터 --- */
 function questData(){const s=QS.stage,es=QS.mg.escape||{plays:0,wins:0},hv=QS.mg.harvest||{};
   const st=(done,act,unl=true)=>!unl?'lock':done?'done':act?'active':'lock';
-  const main=[
-   {t:'제주에 온 첫날',d:'기본 조작을 익히고 농장을 둘러본다.',s:'done'},
-   {t:'춘자 할망의 부탁',d:'우물가의 춘자 할망과 대화한다.',s:s>=1?'done':'active'},
-   {t:'장군이의 발자국',d:'농장에서 장군이의 자리를 확인하고 발자국 단서 3개를 찾는다.',s:s>=3?'done':s>=1?'active':'lock'},
-   {t:'수상한 숲으로',d:'발자국을 따라 직접 숲 입구까지 걸어간다.',s:s>=4?'done':s>=3?'active':'lock'},
-   {t:'숲속에서 장군이를 찾다',d:'숲 입구 근처에서 장군이를 찾아 말을 건다.',s:s>=5?'done':s>=4?'active':'lock'},
-   {t:'말하는 흑염소',d:'장군이를 데리고 춘자 할망에게 돌아가 보상을 받는다.',s:s>=6?'done':s>=5?'active':'lock'}];
+  const main=typeof chapterSteps==='function'?chapterSteps():[];
   const sub=[
    {t:'장군이 대탈출',d:'마을 게시판(농장 입구)에서 도전. 울타리 틈으로 도망가는 장군이를 잡아라!'+(es.plays?` (${es.wins}승 / ${es.plays}회)`:''),s:s<6?'lock':es.wins>0?'done':'active',lockMsg:'🔒 1장 「사라진 장군이」를 완료하면 열려요.'},
    {t:'감귤 수확 챌린지',d:'아직 준비 중인 미니게임이에요.',s:es.wins>0?'active':'lock',lockMsg:'🔒 「장군이 대탈출」을 성공하면 열려요.'}];
@@ -45,10 +39,11 @@ function qwRender(){const D=questData(),tabs=[['main','메인 퀘스트'],['sub'
   qw.querySelector('#qwt').innerHTML=tabs.map(([k,n])=>{const c=D[k].filter(q=>q.s==='active').length;return`<button data-t="${k}" style="flex:1;padding:8px 4px;${FONT}font-weight:700;font-size:14px;border:0;border-radius:12px;cursor:pointer;background:${k===qwTab?'#ffd36a':'rgba(255,224,138,.18)'};color:${k===qwTab?'#3a2410':'#fff7e6'}">${n}${c?` <span style="background:#e5604a;color:#fff;border-radius:9px;padding:0 6px;font-size:11px">${c}</span>`:''}</button>`;}).join('');
   qw.querySelectorAll('#qwt button').forEach(b=>{b.onclick=()=>{qwTab=b.dataset.t;qwRender();};b.onkeydown=e=>e.preventDefault();});
   let list=D[qwTab];const ord={active:0,lock:1,done:2};
-  qw.querySelector('#qwl').innerHTML=(qwTab==='main'?'<div style="font-size:13px;color:#e8c27a;margin-bottom:2px">1장 · 사라진 장군이</div>':'')+list.map(q=>{const[bt,bg,fg]=BADGE[q.s];return`<div style="display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:12px;background:${q.s==='active'?'rgba(255,211,90,.16)':'rgba(0,0,0,.22)'};border:1px solid ${q.s==='active'?'#ffd35a':'rgba(232,194,122,.25)'};opacity:${q.s==='lock'?.62:1}"><span style="flex:0 0 auto;background:${bg};color:${fg};border-radius:10px;padding:1px 9px;font-size:12px;font-weight:700;margin-top:2px">${bt}</span><div><div style="font-weight:700;${q.s==='done'?'text-decoration:line-through;color:#bfe3b0':''}">${q.t}</div><div style="font-size:12.5px;color:#e8d8b8">${q.s==='lock'&&q.lockMsg?q.lockMsg:q.d}</div></div></div>`;}).join('')
+  qw.querySelector('#qwl').innerHTML=(qwTab==='main'?'<div style="font-size:13px;color:#e8c27a;margin-bottom:2px">1장 · 사라진 장군이</div>':'')+list.map(q=>{const[bt,bg,fg]=BADGE[q.s];return`<div style="display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:12px;background:${q.s==='active'?'rgba(255,211,90,.16)':'rgba(0,0,0,.22)'};border:1px solid ${q.s==='active'?'#ffd35a':'rgba(232,194,122,.25)'};opacity:${q.s==='lock'?.62:1}"><span style="flex:0 0 auto;background:${bg};color:${fg};border-radius:10px;padding:1px 9px;font-size:12px;font-weight:700;margin-top:2px">${bt}</span><div><div style="font-weight:700;${q.s==='done'?'text-decoration:line-through;color:#bfe3b0':''}">${q.t}</div><div style="font-size:12.5px;color:#e8d8b8">${q.s==='lock'&&q.lockMsg?q.lockMsg:q.d}</div>${q.go&&q.s==='active'?'<button class="qgo" style="margin-top:5px;padding:6px 12px;border:0;border-radius:12px;background:#ffd36a;color:#3a2410;font:700 12.5px Malgun Gothic,sans-serif;cursor:pointer;min-height:32px">📍 바로 가기</button>':''}</div></div>`;}).join('')
    +(qwTab==='life'&&D.life.every(q=>q.s==='done')?'<div style="text-align:center;color:#ffe08a;margin-top:4px">🌟 오늘 농장 일과 끝!</div>':'')
-   +(qwTab==='main'&&QS.stage>=6?'<div style="padding:9px 12px;border-radius:12px;background:rgba(0,0,0,.22);opacity:.6">🔒 2장 ??? — 곧 열려요</div>':'');}
-function qwToggle(on){if(on===undefined)on=!qwOpen();if(on){if(QD.open||window.__mgActive||dlgOpen||nameOpen||MG.state!=='hub')return;if(typeof ovlCloseOthers==='function')ovlCloseOthers('qw');qwRender();qw.style.display='flex';window.__frz=1;}else{qw.style.display='none';window.__frz=0;}}
+   +(qwTab==='main'&&QS.stage>=6&&!CH1_STOP_AT_GATE?'<div style="padding:9px 12px;border-radius:12px;background:rgba(0,0,0,.22);opacity:.6">🔒 2장 ??? — 곧 열려요</div>':'');qwBind();}
+function qwBind(){qw.querySelectorAll('.qgo').forEach(b=>{b.onclick=()=>{qwToggle(false);setTimeout(()=>questGo(),120);};b.onkeydown=e=>e.preventDefault();});}
+function qwToggle(on){if(on===undefined)on=!qwOpen();if(on){if(QD.open||window.__mgActive||dlgOpen||nameOpen||MG.state!=='hub'||GAME.phase!=='play')return;if(typeof ovlCloseOthers==='function')ovlCloseOthers('qw');qwRender();qw.style.display='flex';window.__frz=1;}else{qw.style.display='none';window.__frz=0;}}
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(k==='q'&&!e.repeat&&!(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName)))qwToggle();});
 qw.addEventListener('mousedown',e=>{if(e.target===qw)qwToggle(false);});
 /* --- 개발자 메뉴 (F2) --- */

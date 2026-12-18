@@ -180,7 +180,7 @@ const mc=document.createElement('canvas');mc.width=MW;mc.height=MH;mc.style.cssT
 const mbtn=document.createElement('div');mbtn.style.cssText='display:flex;gap:6px;margin-top:6px';
 const mkb=(t,fn)=>{const b=document.createElement('button');b.textContent=t;b.style.cssText='flex:1;padding:6px 4px;font:700 12.5px Malgun Gothic,sans-serif;background:#ffd36a;border:0;border-radius:16px;cursor:pointer;color:#3a2410';b.onclick=e=>{fn();b.blur();};b.onkeydown=e=>e.preventDefault();mbtn.appendChild(b);};
 mwrap.appendChild(mbtn);
-function goTo(x,z,yw,msg){player.position.x=x;player.position.z=z;player.position.y=H(x,z);floorY=H(x,z);jy=0;vy=0;yaw=yw;facing=yw+Math.PI;toast(msg,2400);}
+function goTo(x,z,yw,msg){if(typeof tutBlock==='function'&&tutBlock()){toast('먼저 안내를 따라가 보세요 🙂',1600);return;}player.position.x=x;player.position.z=z;player.position.y=H(x,z);floorY=H(x,z);jy=0;vy=0;yaw=yw;facing=yw+Math.PI;toast(msg,2400);}
 mkb('🏠 목장으로 돌아가기',()=>goTo(30,-.3,0,'🏠 며늘아기농장 입구로 돌아왔어요!'));
 mkb('⛲ 마을 광장으로',()=>goTo(0,8,Math.PI,'⛲ 마을 광장으로 이동했어요!'));
 addEventListener('keydown',e=>{if(e.key.toLowerCase()==='h'&&!dlgOpen&&!nameOpen)goTo(30,-.3,0,'🏠 며늘아기농장 입구로 돌아왔어요! (H)');});
@@ -205,7 +205,7 @@ function drawMap(){const x=mctx;x.clearRect(0,0,MW,MH);x.drawImage(bgc,0,0);
  if(typeof questMapMarks==='function')questMapMarks(x,mx,mz);
  const px=mx(player.position.x),pz=mz(player.position.z),a=player.rotation.y;x.save();x.translate(px,pz);x.rotate(-a+Math.PI);x.fillStyle='#ff3a3a';x.strokeStyle='#fff';x.lineWidth=1.5;x.beginPath();x.moveTo(0,-8);x.lineTo(5.5,6);x.lineTo(0,3);x.lineTo(-5.5,6);x.closePath();x.fill();x.stroke();x.restore();
  x.fillStyle='#fff';x.font='bold 10px Malgun Gothic,sans-serif';x.textAlign='left';x.strokeStyle='rgba(0,0,0,.7)';x.lineWidth=3;x.strokeText('▲ 나',px+8,pz-6);x.fillText('▲ 나',px+8,pz-6);}
-const _fu=farmUpdate;farmUpdate=function(dt,t){if(window.__mgActive)return;cropTick(dt);_fu(dt,t);for(const gt of goats){const p=gt.g.position,d=Math.hypot(p.x-player.position.x,p.z-player.position.z),k=Math.max(1,Math.min(3.2,d/11));gt.tag.visible=d<45&&!(gt.lost&&d>30)&&!gt.away;gt.tag.scale.set(1.5*k,.375*k,1);gt.tag.position.set(p.x,p.y+(gt.sc>1.25?2.35:gt.sc>1?2.15:1.45)*(gt.st==='rest'||gt.st==='sleep'?.88:1),p.z);}if(typeof questUpdate==='function')questUpdate(dt,t);_mT-=dt;if(_mT<=0){_mT=.08;drawMap();}};
+const _fu=farmUpdate;farmUpdate=function(dt,t){if(window.__mgActive||window.__cineFreeze)return;cropTick(dt);_fu(dt,t);for(const gt of goats){const p=gt.g.position,d=Math.hypot(p.x-player.position.x,p.z-player.position.z),k=Math.max(1,Math.min(3.2,d/11));gt.tag.visible=d<45&&!(gt.lost&&d>30)&&!gt.away;gt.tag.scale.set(1.5*k,.375*k,1);gt.tag.position.set(p.x,p.y+(gt.sc>1.25?2.35:gt.sc>1?2.15:1.45)*(gt.st==='rest'||gt.st==='sleep'?.88:1),p.z);}if(typeof questUpdate==='function')questUpdate(dt,t);_mT-=dt;if(_mT<=0){_mT=.08;drawMap();}};
 
 window.__f={goats,F,CLK};
 

@@ -47,7 +47,7 @@ function near(){const L=[];if(QD.open)return null;
    {const hh=houseAt(player.position.x,player.position.z);if(hh)L.push([9,'tea',hh.barn?'E · 축사 안을 둘러보기':'E · 따뜻한 온돌방에 앉아 쉬기']);}}
   if(!STORY_ON&&!dlgOpen){farmNear(L);qNear(L);}
   L.sort((a,b)=>a[0]-b[0]);return L[0];}
-function interact(){
+function interact(){if(typeof GAME!=='undefined'&&GAME.phase!=='play')return;
   if(QD.open){qAdvance();return;}if(dlgOpen){nextLine();return;}if(nameOpen||S.step>=6)return;
   const n=near();if(!n)return;
   if(qAct(n))return;
@@ -76,7 +76,7 @@ function granEnd(gift){S.step=4;renderQ();gMark.visible=false;letterG.visible=tr
 function readLetter(){S.step=5;renderQ();letterG.visible=false;lMark.visible=false;
   say('수상한 편지',['《며늘아기에게》','"이 편지를 읽고 있다면, 그 아이가 먼저 말을 걸었다는 뜻이겠구나."','"그 아이가 하는 말을 모두 믿지는 말거라. 하지만 감귤만은 꼭 챙겨 주렴."','"오늘 밤, 아무도 살지 않는 초가집에서 웃음소리가 나거든 — 절대 혼자 들어가지 말거라."','(편지 끝에는 이름 대신, 돌하르방 모양의 도장이 찍혀 있다.)'],{onEnd:chapterEnd});}
 function chapterEnd(){S.step=6;window.__frz=1;ebox.innerHTML=`<h2 style="font-size:36px;color:#ffe08a;margin:0 0 14px">1장 끝 · 염소가 말을 한다</h2><p style="max-width:640px;font-size:18px;line-height:1.9">${S.name||'아기 염소'}의 정체는 아직 아무도 모른다.<br>어제는 열 마리였던 염소가 열한 마리가 되었고, 돌하르방은 조금씩 움직이며, 할머니는 편지를 숨겼다.</p><p style="color:#a9e0a0;font-size:15px">다음 챕터 · 밤마다 웃음소리가 들리는 빈 초가집</p><button onclick="location.reload()" style="margin-top:16px;padding:10px 30px;font:700 18px Malgun Gothic;background:#ffd36a;border:0;border-radius:30px;cursor:pointer;color:#3a2410">처음부터 다시</button>`;ebox.style.display='flex';}
-function startStory(){if(!STORY_ON){qbox.style.display='none';gran.visible=false;toast('🏡 방향키/WASD 이동 · Shift 달리기 · Space 점프 · 초가집과 축사 안으로 들어가 보세요!',5200);return;}renderQ();say('프롤로그',['나는 분명 제주에 흑염소를 키우러 왔는데…','어제 세어 봤을 때 염소가 열 마리였는데, 오늘은 열한 마리다.','마을 입구의 돌하르방은 매일 조금씩 위치를 옮기고, 할머니들은 내가 지나갈 때마다 대화를 멈춘다.','…일단, 목장에 가서 흑염소들에게 먹이부터 주자. (염소 곁으로 가서 E)']);}
+function startStory(){if(!STORY_ON){qbox.style.display='none';gran.visible=false;return;}renderQ();say('프롤로그',['나는 분명 제주에 흑염소를 키우러 왔는데…','어제 세어 봤을 때 염소가 열 마리였는데, 오늘은 열한 마리다.','마을 입구의 돌하르방은 매일 조금씩 위치를 옮기고, 할머니들은 내가 지나갈 때마다 대화를 멈춘다.','…일단, 목장에 가서 흑염소들에게 먹이부터 주자. (염소 곁으로 가서 E)']);}
 function storyUpdate(dt,t){if(!STORY_ON)return;
   if(baby.visible){const bp=baby.position;let sp=0;
     if(S.step>=3){const dx=player.position.x-bp.x,dz=player.position.z-bp.z,d=Math.hypot(dx,dz);if(d>2.4){sp=Math.min(d,7)*dt*1.2;bp.x+=dx/d*sp;bp.z+=dz/d*sp;baby.rotation.y=Math.atan2(dx,dz);}}

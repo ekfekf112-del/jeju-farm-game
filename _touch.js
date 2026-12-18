@@ -41,12 +41,12 @@ const bR=mkBtn('달리기','🏃',`right:calc(20px + env(safe-area-inset-right) 
 const bF=mkBtn('먹이','🌾',`right:calc(20px + env(safe-area-inset-right) + ${BS} + ${GAP});bottom:calc(${B0} + ${BS} + ${GAP})`,`calc(${BS} * .8)`,()=>sendKey('f'));
 bF.style.opacity='.9';
 const tbar=document.createElement('div');tbar.className='tbar';
-for(const[t,fn]of[['🗺️ 지도',()=>menuToggle('map')],['📜 퀘스트',()=>menuToggle('qw')],['🎒 가방',()=>menuToggle('inv')]]){const b=document.createElement('button');b.className='tmenu';b.textContent=t;b.onclick=fn;tbar.appendChild(b);}tui.appendChild(tbar);
+for(const[t,fn]of[['🗺️ 지도',()=>menuToggle('map')],['📜 퀘스트',()=>menuToggle('qw')],['🎥 시점',()=>cycleCam()],['🎒 가방',()=>menuToggle('inv')]]){const b=document.createElement('button');b.className='tmenu';b.textContent=t;b.onclick=fn;tbar.appendChild(b);}tui.appendChild(tbar);
 window.__touchReset=()=>{jend();bE._reset();bJ._reset();bR._reset();bF._reset();};
 document.getElementById('prompt').addEventListener('pointerdown',e=>{if(touchOn()){e.preventDefault();sendKey('e');}});
 qdbox.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;if(touchOn())sendKey('e');});
 /* ----- 켜기/끄기 + 화면 회전 대응 ----- */
-function applyTouchUI(){const on=touchOn();tui.style.display=on?'block':'none';document.body.classList.toggle('touch',on);if(!on)window.__touchReset();}
+function applyTouchUI(){const on=touchOn();tui.style.display=on&&GAME.phase==='play'?'block':'none';document.body.classList.toggle('touch',on);if(!on||GAME.phase!=='play')window.__touchReset();}
 function onResize(){camera.fov=innerWidth<innerHeight?62:50;camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);}
 addEventListener('resize',onResize);addEventListener('orientationchange',()=>setTimeout(onResize,250));
 /* ----- 그래픽 품질 (조작/규칙은 동일, 해상도·그림자·시야 거리만 조정) ----- */

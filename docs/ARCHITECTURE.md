@@ -21,3 +21,11 @@
 - 서버·로그인·실시간 접속은 **없음**. 지금은 `SPACES.lobby.ready=false`.
 - 연결 지점: `Store`(저장 어댑터)를 서버 호출로 교체, `PLAYER.id`로 개인 진행을 구분, 대기실은 별도 씬/공간으로 추가하고 이동·캐릭터 코드(`makePlayer`, 이동 로직)를 재사용.
 - 개인 진행 데이터(`QS`, 염소 친밀도)는 맵 데이터와 분리되어 `Store`로만 저장됩니다.
+
+## 3단계: 타이틀 · 오프닝 · 튜토리얼 (`_flow.js`)
+- `GAME.phase`: boot → title → opening → chapter → play. `play` 가 아니면 이동/상호작용/HUD 가 잠깁니다.
+- 저장(`jeju_quest_v1`): started, seenOpening, tut(0~5), stage, fp[], pos, clk, farm(먹이/친밀도), goatGone. 2초마다 + pagehide 에 저장.
+- 새 이야기는 기존 저장을 `jeju_quest_v1_backup_<ts>` 로 백업한 뒤 새로 시작합니다.
+- `CH1_STOP_AT_GATE=true`: 숲 입구 도착에서 멈춤. false 로 바꾸면 기존 발견/보상 흐름이 열립니다.
+- 카메라: `SET.camMode` auto/chase/wide (V 키). `window.__cine` 가 있으면 연출 카메라가 우선.
+- `LOWOBS`: 점프로 넘는 낮은 장애물. 마우스 클릭 이동(`groundClick`), 퀘스트 바로가기(`questGo`).
