@@ -113,7 +113,7 @@ function farmAct(n){
 /* 길 잃은 염소 : 감귤밭 근처 */
 let _hudT=0;
 var farmUpdate=function(dt,t){if(window.__mgActive)return;
-  CLK.hour+=dt*24/720*ENV.speed;if(CLK.hour>=24){CLK.hour-=24;CLK.day++;}
+  CLK.hour+=dt*24/720*ENV.speed*(ENV.tFreeze?0:1);if(CLK.hour>=24){CLK.hour-=24;CLK.day++;}
   let[,ph]=phaseOf(CLK.hour);if((ENV.weather==='rain'||ENV.weather==='snow')&&(ph==='graze'||ph==='rest'||ph==='play'))ph='home';const px=player.position.x,pz=player.position.z;
   _hudT-=dt;if(_hudT<=0){_hudT=.5;hudFarm();}
   handHay.visible=F.feed>0;feederG.userData.heap.scale.set(1,Math.max(.0001,Math.min(.4,F.grain/8*.42)),.35);updateFx(dt);

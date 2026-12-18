@@ -1,9 +1,9 @@
 /* ===== NPC 대화 + 스토리 퀘스트 프레임워크 ===== */
 const QKEY='jeju_quest_v1';
 const QS={stage:0,fp:[0,0,0],coins:0,items:{},secret:false,seenIntro:false};
-try{Object.assign(QS,JSON.parse(localStorage.getItem(QKEY)||'{}'));}catch(e){}
+Object.assign(QS,Store.read(QKEY)||{});QS.pid=PLAYER.id;
 QS.side=QS.side||{};QS.tracked=QS.tracked||'main';
-function qsave(){try{localStorage.setItem(QKEY,JSON.stringify(QS));}catch(e){}}
+function qsave(){Store.write(QKEY,QS);}
 /* ----- 효과음 (WebAudio) ----- */
 let _ac=null;function qBeep(notes,type='triangle',vol=.16){try{_ac=_ac||new (window.AudioContext||window.webkitAudioContext)();if(_ac.state==='suspended')_ac.resume();let t=_ac.currentTime;for(const[f,d]of notes){const o=_ac.createOscillator(),g=_ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(_ac.destination);o.start(t);o.stop(t+d+.05);t+=d*.78;}}catch(e){}}
 const SFX={ding:()=>qBeep([[660,.12],[880,.2]]),found:()=>qBeep([[420,.07],[560,.1]],'sine'),talk:()=>qBeep([[300,.04]],'square',.05),accept:()=>qBeep([[523,.1],[659,.14]]),fanfare:()=>qBeep([[523,.14],[659,.14],[784,.14],[1047,.45]]),meh:()=>qBeep([[520,.12],[430,.12],[500,.16]],'sawtooth',.06)};

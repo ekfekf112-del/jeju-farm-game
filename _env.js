@@ -4,7 +4,7 @@ const SEASON_TINT=[[1.12,1.14,.92],[.92,1.06,.84],[1.6,.92,.42],[.78,.84,.82]];
 const SEASON_SNOW=[0,0,0,1];
 const WEATHERS={clear:['맑음','☀️',1],cloudy:['흐림','☁️',1.5],windy:['강풍','🌬️',3.4],rain:['비','🌧️',2.1],snow:['눈','🌨️',1.2]};
 const CLK={day:0,hour:7.5};
-const ENV={clock:CLK,season:0,seasonOff:0,weather:'clear',wLeft:160,speed:1,dayf:1,warm:0,
+const ENV={clock:CLK,season:0,seasonOff:0,weather:'clear',wMode:'auto',tFreeze:false,wLeft:160,speed:1,dayf:1,warm:0,
   rainI:0,cloudI:.3,windI:1,snowI:0,sx:60,sy:85,sz:35,tint:new THREE.Color(1,1,1),snowAmt:0,
   fogC:new THREE.Color(0xcfe5f0),bgC:new THREE.Color(0xbfe0f5),skyC:new THREE.Color(1,1,1),sunC:new THREE.Color(0xfff0d2)};
 const sstep=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
@@ -25,10 +25,11 @@ const dotTex=(()=>{const c=document.createElement('canvas');c.width=c.height=32;
 const snowMat=new THREE.PointsMaterial({map:dotTex,color:0xffffff,size:.38,transparent:true,opacity:0,depthWrite:false});const snowP=new THREE.Points(snowGeo,snowMat);snowP.frustumCulled=false;precip.add(snowP);
 /* 날씨 뽑기 */
 function rollWeather(){const s=ENV.season,r=Math.random();let w;
-  if(s===0)w=r<.38?'clear':r<.62?'cloudy':r<.82?'rain':'windy';
-  else if(s===1)w=r<.5?'clear':r<.62?'cloudy':r<.9?'rain':'windy';
-  else if(s===2)w=r<.4?'clear':r<.62?'cloudy':r<.84?'windy':'rain';
-  else w=r<.35?'clear':r<.55?'cloudy':r<.85?'snow':'windy';
+  if(ENV.wMode&&ENV.wMode!=='auto'){ENV.wLeft=999;return;}   // 날씨 고정 중
+  if(s===0)w=r<.55?'clear':r<.78?'cloudy':r<.88?'rain':'windy';
+  else if(s===1)w=r<.6?'clear':r<.78?'cloudy':r<.9?'rain':'windy';
+  else if(s===2)w=r<.55?'clear':r<.78?'cloudy':r<.92?'windy':'rain';
+  else w=r<.45?'clear':r<.65?'cloudy':r<.88?'snow':'windy';
   setWeather(w);}
 function setWeather(w){if(w==='rain'&&ENV.season===3)w='snow';if(w==='snow'&&ENV.season!==3)w='rain';ENV.weather=w;ENV.wLeft=130+Math.random()*130;
   toast(`${WEATHERS[w][1]} 날씨가 바뀌었어요 — ${WEATHERS[w][0]}`,2600);}
@@ -78,7 +79,7 @@ function envUpdate(dt,t){
   /* 계절 틴트 */
   const tt=SEASON_TINT[E.season];_tmp.setRGB(tt[0],tt[1],tt[2]);E.tint.lerp(_tmp,Math.min(1,dt*.8));
   terrainU.uTint.value.copy(E.tint);terrainU.uSnow.value=E.snowAmt+E.snowI*.12*(E.season===3?0:1);
-  for(const m of swayMats){if(m.color)m.color.copy(E.tint);}
+  for(const m of swayMats){if(m.color)m.color.copy(m.userData.base||E.tint).multiply(E.tint);}
   /* 강수 */
   const inside=houseAt(player.position.x,player.position.z);
   precip.visible=!inside&&(E.rainI>.02||E.snowI>.02);precip.position.set(player.position.x,player.position.y-2,player.position.z);

@@ -7,7 +7,7 @@ function ctex(w,h,draw,rep){const c=document.createElement('canvas');c.width=w;c
 /* ----- 바람 흔들림 셰이더 ----- */
 const terrainU={uSnow:{value:0},uTint:{value:new THREE.Color(1,1,1)}};
 const swayT={value:0},windU={value:1},swayMats=[];
-function sway(mat,h,amp){swayMats.push(mat);mat.onBeforeCompile=sh=>{sh.uniforms.uT=swayT;sh.uniforms.uWind=windU;
+function sway(mat,h,amp){mat.userData.base=mat.color.clone();swayMats.push(mat);mat.onBeforeCompile=sh=>{sh.uniforms.uT=swayT;sh.uniforms.uWind=windU;
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nuniform float uT;uniform float uWind;').replace('#include <begin_vertex>',`#include <begin_vertex>
   float sf=clamp(position.y/${h.toFixed(2)},0.,1.);sf*=sf;
   vec3 ip=vec3(0.);
@@ -270,34 +270,51 @@ const goats=[];
 
 /* ----- 주인공 ----- */
 const player=makePlayer();player.position.set(0,0,32);player.rotation.y=Math.PI;scene.add(player);
-let yaw=0,pitch=.5,dist=11,drag=false,facing=Math.PI,pvx=0,pvz=0,walk=0,vy=0,jy=0,grounded=true,floorY=0;const keys={};
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=true;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if(k==='e')interact();});
+/* ===== 조작 설정값 (나중에 여기 숫자만 바꾸면 됩니다) ===== */
+const CTRL={walk:6.5,run:16.2,accel:46,decel:58,turnRate:18,jump:7.5,gravity:20,stride:1.55,subStep:.3,
+  camPitch:.95,camDist:16,distMin:7,distMax:30,pitchMin:.62,pitchMax:1.25,camFollow:14};
+const TOUCH={sx:0,sz:0,run:false,jump:false};   // 모바일 조이스틱/버튼 입력 (키보드와 같은 이동 로직을 공유)
+const clampV=(v,a,b)=>Math.max(a,Math.min(b,v));
+let yaw=0,pitch=CTRL.camPitch,dist=CTRL.camDist,drag=false,facing=Math.PI,pvx=0,pvz=0,walk=0,vy=0,jy=0,grounded=true,floorY=0;const keys={};
+addEventListener('keydown',e=>{if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toLowerCase();keys[k]=true;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if(k==='e')interact();});
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
-renderer.domElement.addEventListener('pointerdown',()=>drag=true);addEventListener('pointerup',()=>drag=false);
-addEventListener('pointermove',e=>{if(!drag)return;yaw-=e.movementX*.006;pitch=Math.max(.08,Math.min(1.3,pitch+e.movementY*.005));});
-addEventListener('wheel',e=>{dist=Math.max(4,Math.min(24,dist+e.deltaY*.012));});
+function releaseInputs(){for(const k in keys)keys[k]=false;TOUCH.sx=TOUCH.sz=0;TOUCH.run=false;TOUCH.jump=false;if(window.__touchReset)window.__touchReset();}
+addEventListener('blur',releaseInputs);addEventListener('pagehide',releaseInputs);document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseInputs();});
+const ptrs=new Map();let pinch0=0;
+renderer.domElement.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y);}drag=true;});
+const endPtr=e=>{ptrs.delete(e.pointerId);if(!ptrs.size)drag=false;};addEventListener('pointerup',endPtr);addEventListener('pointercancel',endPtr);
+addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+  if(ptrs.size>=2){const[a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);dist=clampV(dist-(d-pinch0)*.05,CTRL.distMin,CTRL.distMax);pinch0=d;return;}
+  yaw-=dx*.006;pitch=clampV(pitch+dy*.005,CTRL.pitchMin,CTRL.pitchMax);});
+addEventListener('wheel',e=>{dist=clampV(dist+e.deltaY*.012,CTRL.distMin,CTRL.distMax);},{passive:true});
 let tt;function toast(m,ms=2800){const e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),ms);}
 /*@@STORY@@*/
 /*@@ENV@@*/
 /*@@FARM@@*/
 /*@@QUEST@@*/
-const tmp=new THREE.Vector3();const clock=new THREE.Clock();let t=0,effPitch=pitch,effDist=dist;
+const tmp=new THREE.Vector3(),camFocus=new THREE.Vector3(0,1.8,32);const clock=new THREE.Clock();let t=0,effPitch=pitch,effDist=dist;
 function loop(){
-  const dt=Math.min(.05,clock.getDelta());t+=dt;swayT.value=t;
+  const dt=Math.min(.1,clock.getDelta());t+=dt;swayT.value=t;
   if(keys.z)yaw+=dt*1.8;if(keys.c)yaw-=dt*1.8;
-  // 방향키 + WASD 모두 이동 (카메라 기준 앞·뒤·좌·우)
-  const FZ=window.__frz;const ix=FZ?0:((keys.d||keys.arrowright)?1:0)-((keys.a||keys.arrowleft)?1:0),iz=FZ?0:((keys.s||keys.arrowdown)?1:0)-((keys.w||keys.arrowup)?1:0);
-  if(ix||iz){const m=Math.hypot(ix,iz),fx=-Math.sin(yaw),fz=-Math.cos(yaw),rx=Math.cos(yaw),rz=-Math.sin(yaw),dx=(rx*ix-fx*iz)/m,dz=(rz*ix-fz*iz)/m,sp=keys.shift?9:5;pvx=dx*sp;pvz=dz*sp;facing=Math.atan2(dx,dz);walk+=dt*(keys.shift?14:9);}else{pvx=0;pvz=0;}
-  const px=player.position.x,pz=player.position.z;
-  if(!blocked(px+pvx*dt,pz))player.position.x+=pvx*dt;if(!blocked(player.position.x,pz+pvz*dt))player.position.z+=pvz*dt;
+  // 이동: 키보드(방향키/WASD)와 모바일 조이스틱이 같은 로직을 공유 — 카메라 기준 앞·뒤·좌·우, 대각선 보정, 가속/감속
+  const FZ=window.__frz||QD.open||dlgOpen||nameOpen||(typeof menuOpen==='function'&&menuOpen());
+  let ix=FZ?0:((keys.d||keys.arrowright)?1:0)-((keys.a||keys.arrowleft)?1:0)+TOUCH.sx,iz=FZ?0:((keys.s||keys.arrowdown)?1:0)-((keys.w||keys.arrowup)?1:0)+TOUCH.sz;
+  const m0=Math.hypot(ix,iz);if(m0>1){ix/=m0;iz/=m0;}const mag=Math.min(1,m0);
+  const wantRun=!FZ&&(keys.shift||TOUCH.run)&&mag>0,spd=wantRun?CTRL.run:CTRL.walk*Math.max(.55,mag);
+  let tvx=0,tvz=0;
+  if(mag>0){const m=Math.hypot(ix,iz),fx=-Math.sin(yaw),fz=-Math.cos(yaw),rx=Math.cos(yaw),rz=-Math.sin(yaw),dx=(rx*ix-fx*iz)/m,dz=(rz*ix-fz*iz)/m;tvx=dx*spd;tvz=dz*spd;facing=Math.atan2(dx,dz);}
+  {const ex=tvx-pvx,ez=tvz-pvz,elen=Math.hypot(ex,ez);if(elen>1e-4){const cur=Math.hypot(pvx,pvz),tl=Math.hypot(tvx,tvz),dotv=(cur>.1&&tl>.1)?(pvx*tvx+pvz*tvz)/(cur*tl):1,a=(mag>0?CTRL.accel*(1+(1-dotv)*.7):CTRL.decel)*dt;if(elen<=a){pvx=tvx;pvz=tvz;}else{pvx+=ex/elen*a;pvz+=ez/elen*a;}}}
+  const sp=Math.hypot(pvx,pvz);walk+=dt*sp*CTRL.stride;
+  {const n=Math.min(10,Math.max(1,Math.ceil(sp*dt/CTRL.subStep))),sx=pvx*dt/n,sz=pvz*dt/n;   // 빠르게 달려도 벽·돌담을 뚫지 않도록 잘게 나눠 충돌 검사
+   for(let i=0;i<n;i++){const px=player.position.x,pz=player.position.z;if(!blocked(px+sx,pz))player.position.x+=sx;if(!blocked(player.position.x,pz+sz))player.position.z+=sz;}}
   const inH=houseAt(player.position.x,player.position.z);
   const tgtFloor=window.__mgFloor!==undefined?window.__mgFloor:Math.max(H(player.position.x,player.position.z),inH?.3:0);floorY+=(tgtFloor-floorY)*Math.min(1,dt*14);
-  if(keys[' ']&&grounded&&!FZ){vy=7;grounded=false;}
-  if(!grounded){vy-=20*dt;jy+=vy*dt;if(jy<=0){jy=0;vy=0;grounded=true;}}
+  if((keys[' ']||TOUCH.jump)&&grounded&&!FZ){vy=CTRL.jump;grounded=false;}
+  if(!grounded){vy-=CTRL.gravity*dt;jy+=vy*dt;if(jy<=0){jy=0;vy=0;grounded=true;}}
   player.position.y=floorY+jy;
-  let da=facing-player.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));player.rotation.y+=da*Math.min(1,dt*12);
-  const mv=Math.hypot(pvx,pvz)>.5,L=player.userData.legs,A=player.userData.arms,wk=grounded?1:0;
-  L[0].rotation.x=mv?Math.sin(walk)*.8*wk:(grounded?0:.4);L[1].rotation.x=mv?-Math.sin(walk)*.8*wk:(grounded?0:-.4);A[0].rotation.x=mv?-Math.sin(walk)*.7:0;A[1].rotation.x=mv?Math.sin(walk)*.7:0;
+  let da=facing-player.rotation.y;da=Math.atan2(Math.sin(da),Math.cos(da));player.rotation.y+=da*(1-Math.exp(-CTRL.turnRate*dt));
+  const mv=sp>.5,L=player.userData.legs,A=player.userData.arms,wk=grounded?1:0,sw=.7+.4*Math.min(1,sp/CTRL.run);
+  L[0].rotation.x=mv?Math.sin(walk)*sw*wk:(grounded?0:.4);L[1].rotation.x=mv?-Math.sin(walk)*sw*wk:(grounded?0:-.4);A[0].rotation.x=mv?-Math.sin(walk)*sw*.9:0;A[1].rotation.x=mv?Math.sin(walk)*sw*.9:0;
   if(mv&&grounded)player.position.y+=Math.abs(Math.sin(walk))*.08;
   for(const hh of houses)hh.roof.visible=hh!==inH;
   farmUpdate(dt,t);mgHubTick(dt,t);
@@ -306,8 +323,10 @@ function loop(){
   for(const c of clouds)c.position.x+=dt*.6*ENV.windI;
   // 카메라: 집 안에서는 위에서 내려다보는 시점으로 자동 전환
   const tp=inH?Math.max(pitch,.85):pitch,td=inH?Math.min(dist,7.5):dist;effPitch+=(tp-effPitch)*Math.min(1,dt*5);effDist+=(td-effDist)*Math.min(1,dt*5);
-  const tgt=player.position.clone();tgt.y+=1.8;const cx=tgt.x+Math.sin(yaw)*Math.cos(effPitch)*effDist,cz=tgt.z+Math.cos(yaw)*Math.cos(effPitch)*effDist;let cy=tgt.y+Math.sin(effPitch)*effDist;cy=Math.max(cy,(window.__mgFloor!==undefined?window.__mgFloor:H(cx,cz))+1.2);
-  camera.position.lerp(tmp.set(cx,cy,cz),Math.min(1,dt*10));camera.lookAt(tgt);skyDome.position.copy(camera.position);
+  const ft=tmp.set(player.position.x,player.position.y+1.8,player.position.z);if(camFocus.distanceTo(ft)>25)camFocus.copy(ft);else camFocus.lerp(ft,1-Math.exp(-CTRL.camFollow*dt));   // 프레임과 무관하게 부드럽게 따라오는 카메라
+  const tgt=camFocus,cx=tgt.x+Math.sin(yaw)*Math.cos(effPitch)*effDist,cz=tgt.z+Math.cos(yaw)*Math.cos(effPitch)*effDist;let cy=tgt.y+Math.sin(effPitch)*effDist;cy=Math.max(cy,(window.__mgFloor!==undefined?window.__mgFloor:H(cx,cz))+1.2);
+  camera.position.set(cx,cy,cz);camera.lookAt(tgt);skyDome.position.copy(camera.position);
+  if(typeof occlusionUpdate==='function')occlusionUpdate(dt);
   sun.position.set(player.position.x+ENV.sx,player.position.y+ENV.sy,player.position.z+ENV.sz);sun.target.position.copy(player.position);
   const n=near(),pr=$('prompt');if(n){pr.style.display='block';pr.textContent=n[2];}else pr.style.display='none';
   renderer.render(scene,camera);requestAnimationFrame(loop);}
@@ -318,5 +337,5 @@ const GLB={player:null,goat:null,house:null,barn:null};   // 예: player:'assets
 const glbLoader=new GLTFLoader();
 function swapGLB(key,target,{scale=1,y=0,rotY=0}={}){const url=GLB[key];if(!url)return;glbLoader.load(url,gl=>{const m=gl.scene;m.scale.setScalar(scale);m.position.y=y;m.rotation.y=rotY;m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});target.children.slice().forEach(c=>target.remove(c));target.add(m);if(gl.animations.length){const mx=new THREE.AnimationMixer(m);gl.animations.forEach(a=>mx.clipAction(a).play());target.userData.mixer=mx;}},undefined,()=>console.warn('GLB 로드 실패 (절차 모델 유지):',url));}
 swapGLB('player',player,{scale:1});
-window.__v={player,houses,doors:[door1,door2,door3,doorB],tp:(x,z)=>{player.position.x=x;player.position.z=z;},set yaw(v){yaw=v;},set pitch(v){pitch=v;},set dist(v){dist=v;},keys,S:()=>S,say,interact};
+window.__v={player,houses,doors:[door1,door2,door3,doorB],tp:(x,z)=>{player.position.x=x;player.position.z=z;},set yaw(v){yaw=v;},set pitch(v){pitch=v;},set dist(v){dist=v;},get yaw(){return yaw;},get pitch(){return pitch;},get dist(){return dist;},CTRL,TOUCH,keys,S:()=>S,say,interact};
 loop();
