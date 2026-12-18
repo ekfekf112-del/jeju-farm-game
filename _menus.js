@@ -30,18 +30,20 @@ function renderSet(){const wl=[['auto','🔄 자동'],['clear','☀️ 맑음'],
     else if(a==='cam'){SET.camMode=v;}
     else if(a==='touch'){SET.touch=v;applyTouchUI();}
     saveSettings();renderSet();};});
-  const ni=setB.querySelector('#nickIn');ni.onchange=()=>{PLAYER.nick=ni.value.trim();Store.write('jeju_player_v1',PLAYER);toast('닉네임을 저장했어요 😊',1500);};
+  const ni=setB.querySelector('#nickIn');ni.onkeydown=e=>e.stopPropagation();ni.onchange=()=>{nickSave(ni.value);toast('닉네임을 저장했어요 😊',1500);};
   ni.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')ni.blur();};ni.onkeyup=e=>e.stopPropagation();}
 /* ----- 가방 ----- */
-function renderInv(){const it=QS.items||{},NAME={golden:'🍊 황금 감귤'};
+function renderInv(){const it=QS.items||{},NAME={golden:'🍊 황금 감귤',key:'🗝 현무암 열쇠'};
   const cell=(i,n,q)=>`<div style="background:rgba(0,0,0,.25);border:1px solid rgba(232,194,122,.35);border-radius:12px;padding:8px 10px;display:flex;justify-content:space-between"><span>${i} ${n}</span><b>${q}</b></div>`;
   const rows=[cell('🪙','코인',QS.coins),cell('✨','경험치',`${QS.xp||0} (Lv.${1+Math.floor((QS.xp||0)/100)})`),cell('🌾','먹이',F.feed),cell('🥬','채소',F.veg),cell('🪣','물',F.water?'있음':'없음')];
   for(const k in it)if(it[k])rows.push(cell(NAME[k]?NAME[k].slice(0,2):'🎁',NAME[k]?NAME[k].slice(3):k,'×'+it[k]));
   invB.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:7px">${rows.join('')}</div><div style="margin:12px 0 4px;color:#e8c27a;font-size:13px">🐐 염소 친밀도</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;font-size:13px">${goats.filter(g=>!g.away).map(g=>`<div style="background:rgba(0,0,0,.2);border-radius:10px;padding:5px 9px">${g.n} <span style="color:#ff9aa8">♥${Math.floor(g.bond)}</span></div>`).join('')}</div>`;}
 /* ----- 전체 지도 (클릭하면 그 위치로 이동) ----- */
-function renderMap(){mapB.innerHTML='<canvas id="bigmap" style="width:100%;border-radius:10px;cursor:pointer;display:block"></canvas><div style="font-size:12px;color:#e8c27a;margin-top:6px">지도를 눌러 그 자리로 이동할 수 있어요. (벽·바다는 이동 불가)</div>';
-  const c=mapB.querySelector('#bigmap');c.width=MW*3;c.height=MH*3;const x=c.getContext('2d');x.imageSmoothingEnabled=true;drawMap();x.drawImage(mc,0,0,c.width,c.height);
-  c.onclick=e=>{const r=c.getBoundingClientRect(),wx=MX0+(e.clientX-r.left)/r.width*(MX1-MX0),wz=MZ0+(e.clientY-r.top)/r.height*(MZ1-MZ0);if(blocked(wx,wz)){toast('그곳은 갈 수 없는 곳이에요',1600);return;}menuToggle('map',false);goTo(wx,wz,yaw,'📍 지도에서 고른 곳으로 이동했어요!');};}
+let bigCtx=null,bigT=0;const DEVQ=/[?&]dev=1/.test(location.search);
+function mapLive(dt){if(OVL.map.style.display!=='flex'||!bigCtx)return;bigT+=dt;if(bigT>.2){bigT=0;drawMap(bigCtx,3,bgBig);}}
+function renderMap(){mapB.innerHTML='<canvas id="bigmap" style="width:100%;border-radius:10px;cursor:pointer;display:block"></canvas><div style="font-size:12px;color:#e8c27a;margin-top:6px">빨간 점선을 따라가면 목적지예요. 흰 화살표가 내 위치입니다.</div>';
+  const c=mapB.querySelector('#bigmap');c.width=MW*3;c.height=MH*3;const x=c.getContext('2d');if(!bgBig)bgBig=makeBg(3);drawMap(x,3,bgBig);bigCtx=x;
+  c.onclick=e=>{if(!DEVQ)return;const r=c.getBoundingClientRect(),wx=MX0+(e.clientX-r.left)/r.width*(MX1-MX0),wz=MZ0+(e.clientY-r.top)/r.height*(MZ1-MZ0);if(blocked(wx,wz)){toast('그곳은 갈 수 없는 곳이에요',1600);return;}menuToggle('map',false);goTo(wx,wz,yaw,'📍 지도에서 고른 곳으로 이동했어요!');};}
 /* ----- 단축키 / 설정 버튼 ----- */
 addEventListener('keydown',e=>{if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toLowerCase();
   if(k==='escape'){e.preventDefault();if(menuOpen())ovlCloseAll();else if(canMenu('set')&&GAME.phase==='play')menuToggle('set',true);}

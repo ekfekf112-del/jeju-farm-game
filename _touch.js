@@ -37,7 +37,9 @@ function mkBtn(label,icon,pos,size,down,up){const b=document.createElement('div'
 const R0=`right:calc(20px + env(safe-area-inset-right))`,B0=`calc(26px + env(safe-area-inset-bottom))`;
 const bE=mkBtn('상호작용','✋',`${R0};bottom:${B0}`,BS,()=>sendKey('e'));
 const bJ=mkBtn('점프','⤒',`right:calc(20px + env(safe-area-inset-right));bottom:calc(${B0} + ${BS} + ${GAP})`,BS,()=>{TOUCH.jump=true;},()=>{TOUCH.jump=false;});
-const bR=mkBtn('달리기','🏃',`right:calc(20px + env(safe-area-inset-right) + ${BS} + ${GAP});bottom:${B0}`,BS,()=>{TOUCH.run=true;},()=>{TOUCH.run=false;});
+const bR=mkBtn('달리기','🏃',`right:calc(20px + env(safe-area-inset-right) + ${BS} + ${GAP});bottom:${B0}`,BS,()=>{TOUCH.run=!TOUCH.run;bR.style.outline=TOUCH.run?'4px solid #ffd35a':'none';bR.style.filter=TOUCH.run?'brightness(1.3)':'';});
+window.__touchAct=on=>{bE.style.opacity=on?1:.38;bE.style.filter=on?'drop-shadow(0 0 10px #ffd35a)':'grayscale(.9)';};
+window.__runSync=()=>{bR.style.outline=TOUCH.run?'4px solid #ffd35a':'none';bR.style.filter=TOUCH.run?'brightness(1.3)':'';};
 const bF=mkBtn('먹이','🌾',`right:calc(20px + env(safe-area-inset-right) + ${BS} + ${GAP});bottom:calc(${B0} + ${BS} + ${GAP})`,`calc(${BS} * .8)`,()=>sendKey('f'));
 bF.style.opacity='.9';
 const tbar=document.createElement('div');tbar.className='tbar';

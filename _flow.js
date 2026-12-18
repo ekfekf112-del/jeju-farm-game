@@ -36,18 +36,19 @@ function showTitle(){GAME.phase='title';window.__cine=cineTitle;flowHud(false);E
   const can=hasSave();
   titleEl.innerHTML=`<div style="width:min(420px,88vw);text-align:center;padding:14px"><div style="font:700 15px Malgun Gothic,sans-serif;color:#ffe08a;text-shadow:0 2px 6px #000;letter-spacing:2px">서귀포 표선 · 며늘아기농장</div>
   <div style="font:900 clamp(30px,6.2vw,50px)/1.2 Malgun Gothic,sans-serif;margin:8px 0 22px;text-shadow:0 3px 0 #7a4a12,0 6px 18px rgba(0,0,0,.7);color:#fff3c9">제주살이,<br>뭔가 이상하다</div>
-  <button class="fbtn" id="tNew">🌱 새로운 이야기</button><button class="fbtn" id="tCont" ${can?'':'disabled'}>📖 이어하기${can?'':' (저장 없음)'}</button><button class="fbtn" id="tSet">⚙ 설정</button>
+  <input id="tNick" maxlength="12" placeholder="닉네임을 입력하세요 (캐릭터 위에 표시)" value="${(PLAYER.nick||'').replace(/"/g,'')}" style="width:100%;box-sizing:border-box;padding:12px 14px;margin-bottom:6px;font:700 17px Malgun Gothic,sans-serif;text-align:center;border:3px solid #fff3c9;border-radius:16px;background:rgba(255,250,235,.95);color:#3a2410"><button class="fbtn" id="tNew">🌱 새로운 이야기</button><button class="fbtn" id="tCont" ${can?'':'disabled'}>📖 이어하기${can?'':' (저장 없음)'}</button><button class="fbtn" id="tSet">⚙ 설정</button>
   <div style="margin-top:12px;font-size:12px;color:#e8d8b8;text-shadow:0 1px 3px #000">PC: WASD·마우스 · 모바일: 조이스틱 터치</div></div>`;
   titleEl.style.display='flex';if(!titleEl.parentNode)document.body.appendChild(titleEl);
-  titleEl.querySelector('#tNew').onclick=()=>can?confirmNew():beginNew();
-  titleEl.querySelector('#tCont').onclick=()=>{if(can)continueGame();};
+  const tn=titleEl.querySelector('#tNick');tn.onkeydown=e=>e.stopPropagation();tn.oninput=()=>nickSave(tn.value);
+  titleEl.querySelector('#tNew').onclick=()=>{nickSave(tn.value);can?confirmNew():beginNew();};
+  titleEl.querySelector('#tCont').onclick=()=>{nickSave(tn.value);if(can)continueGame();};
   titleEl.querySelector('#tSet').onclick=()=>menuToggle('set',true);
   fadeTo(0,700);}
 function confirmNew(){const m=el('div','position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center');
   m.innerHTML=`<div style="width:min(380px,88vw);background:linear-gradient(#5a3a1a,#3a2410);border:3px solid #ffd35a;border-radius:20px;padding:22px;color:#fff7e6;font:16px/1.7 Malgun Gothic,sans-serif;text-align:center"><div style="font-weight:800;font-size:19px;color:#ffd35a">⚠ 처음부터 다시 시작할까요?</div><div style="margin:8px 0 14px">저장된 진행은 처음 상태로 돌아가요.<br><span style="font-size:13px;color:#e8d8b8">(이전 저장은 백업 칸에 따로 보관돼요)</span></div><button class="fbtn" id="cY" style="font-size:17px">네, 새로 시작</button><button class="fbtn" id="cN" style="font-size:17px;background:linear-gradient(#e8e0d0,#b9ab90);box-shadow:0 5px 0 #6d6250">취소 (이어하기로 돌아가기)</button></div>`;
   document.body.appendChild(m);m.querySelector('#cN').onclick=()=>m.remove();
   m.querySelector('#cY').onclick=()=>{try{const raw=localStorage.getItem(QKEY);if(raw)localStorage.setItem(QKEY+'_backup_'+Date.now(),raw);localStorage.removeItem(QKEY);sessionStorage.setItem(OPEN_KEY_NEW,'1');}catch(e){}location.reload();};}
-function continueGame(){titleEl.style.display='none';fadeTo(1,500);setTimeout(()=>{flowRestore();ENV.tFreeze=false;window.__cine=null;GAME.phase='play';flowHud(true);tutBegin();renderQHud();fadeTo(0,700);toast('📖 이어서 시작해요',2000);},550);}
+function continueGame(){titleEl.style.display='none';fadeTo(1,500);setTimeout(()=>{flowRestore();ENV.tFreeze=(QS.c2>=3&&QS.c2<=5);window.__cine=null;GAME.phase='play';flowHud(true);tutBegin();renderQHud();fadeTo(0,700);toast('📖 이어서 시작해요',2000);},550);}
 
 /* ---------------- 오프닝 ---------------- */
 const OP={i:0,t:0,on:false,sc:null,tm:0};
@@ -97,7 +98,7 @@ function tutBlock(){return GAME.phase!=='play'||(QS.tut>=1&&QS.tut<5);}
 function tutTarget(){const s=QS.tut;return s===1?TUT_A:s===2?TUT_B:s===3?TUT_C:s===4?CH_POS:null;}
 function tutText(){let t=false;try{t=touchOn();}catch(e){return null;}const s=QS.tut,d=tutTarget();if(!d)return null;const m=Math.round(Math.hypot(player.position.x-d[0],player.position.z-d[1]));
   if(s===1)return[t?'조이스틱을 밀어 표시된 곳까지 걸어가 보세요':'WASD / 방향키로 표시된 곳까지 걸어가 보세요',`남은 거리 ${m}m`+(t?'':' · 땅을 마우스로 눌러도 이동해요')];
-  if(s===2)return[t?'「달리기」 버튼을 누른 채 조이스틱으로 달려 보세요':'Shift 를 누른 채 달려서 다음 표시까지 가 보세요',tutRunT<1?`달리면서 도착해야 해요 · 남은 ${m}m`:`좋아요! 남은 ${m}m`];
+  if(s===2)return[t?'「달리기」 버튼을 눌러 달리기 모드를 켜고 조이스틱으로 달려 보세요':'Shift 를 누른 채 달려서 다음 표시까지 가 보세요',tutRunT<1?`달리면서 도착해야 해요 · 남은 ${m}m`:`좋아요! 남은 ${m}m`];
   if(s===3)return[t?'「점프」 버튼으로 통나무를 넘어가 보세요':'Space 로 점프해서 통나무를 넘어가 보세요',`통나무 건너편 표시까지 · 남은 ${m}m`];
   if(s===4){const near=m<4.5;return[near?(t?'「상호작용」 버튼으로 춘자 할망에게 말을 걸어 보세요':'E 키로 춘자 할망에게 말을 걸어 보세요'):'우물가의 춘자 할망에게 다가가 보세요',near?'바로 앞이에요!':`남은 거리 ${m}m`];}}
 function tutMarks(){const d=tutTarget();return QS.tut>=1&&QS.tut<5&&d?[[d[0],d[1],'●']]:null;}
@@ -124,15 +125,17 @@ function flowInit(){FI=true;
 /* 매 프레임 (루프에서 호출) */
 function flowUpdate(dt,t,sp,running,moving){
   if(!FI){if(sessionStorage.getItem(OPEN_KEY_NEW)){sessionStorage.removeItem(OPEN_KEY_NEW);flowInit();beginNew();}else flowInit();return;}
+  nickUpdate();nickPlace();guideUpdate(dt,t);mapLive(dt);
   if(GAME.phase==='title')return;
   if(GAME.phase!=='play')return;
-  tutTick(dt,running);
+  tutTick(dt,running);ch2Tick(dt,t);
   saveT+=dt;if(saveT>2){saveT=0;flowSave();}}
 
 /* ---------------- 퀘스트 목표 / 퀘스트창 ---------------- */
 function currentObjective(){const s=QS.stage;
   if(QS.tut>=1&&QS.tut<5){const tx=tutText();return{head:'📖 기본 조작 안내 ('+Math.min(QS.tut,4)+'/4)',obj:tx?tx[0]:'',hint:tx?tx[1]:'',go:false};}
-  const n=QS.fp.reduce((a,b)=>a+b,0),H1='📜 메인 · 사라진 장군이';
+  if(QS.stage>=4&&QS.tut>=5&&CH1_STOP_AT_GATE){try{return c2Objective();}catch(e){}}
+  const n=QS.fp.reduce((a,b)=>a+b,0),H1='📜 제1장 · 사라진 장군이';
   if(s===0)return{head:H1,obj:'춘자 할망에게 말을 걸기',hint:'우물가의 노란 ! 표시',go:true};
   if(s===1)return{head:H1,obj:'농장으로 돌아가 장군이가 서 있던 자리 확인하기',hint:'농장 안쪽 ? 표시',go:true};
   if(s===2)return{head:H1,obj:`장군이의 발자국 찾기 (${n}/3)`,hint:'✨ 반짝이는 곳을 살펴보세요',go:true};
@@ -155,6 +158,7 @@ function chapterNote(){const c=el('div','position:fixed;left:50%;top:30%;transfo
 function frontSpot(tx,tz,r){const px=player.position.x,pz=player.position.z,base=Math.atan2(px-tx,pz-tz);for(let i=0;i<12;i++){const a=base+(i%2?1:-1)*Math.ceil(i/2)*.52;const x=tx+Math.sin(a)*r,z=tz+Math.cos(a)*r;if(!blocked(x,z))return[x,z];}return[tx+r,tz];}
 function questGo(){if(GAME.phase!=='play'||QD.open||window.__mgActive||MG.state!=='hub'||window.__frz)return;
   if(tutBlock()){toast('먼저 안내를 끝까지 따라가 보세요 🙂',1600);return;}
+  if(QS.stage>=4&&CH1_STOP_AT_GATE&&C2.built&&QS.c2<7)return c2Go();
   const s=QS.stage;let tg=null,act=null,r=2.4;
   if(s===0){tg=CH_POS;act=()=>talkChunja();}
   else if(s===1){tg=SPOT;act=()=>qAct([0,'q_spot']);}

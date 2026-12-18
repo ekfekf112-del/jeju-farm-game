@@ -57,12 +57,13 @@ function renderPanel(){const gt=panelG;if(!gt)return;const hungry=gt.hunger>70;
   pbox.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:baseline"><div><b style="font-size:18px;color:#ffd77a">🐐 ${gt.n}</b> <span style="font-size:12px;color:#e8c27a">${gt.kid?'아기 · ':''}${gt.p} — ${PERS[gt.p].desc}</span></div><button data-a="close" style="background:none;border:0;color:#e8c27a;font-size:18px;cursor:pointer">✕</button></div>
   <div style="background:rgba(0,0,0,.25);border-radius:10px;padding:6px 10px;margin:6px 0;font-size:14px">💬 ${hungry?'<span style="color:#ff9a9a">':'<span>'}${gt.hugT>0?'(품에 안겨 눈을 감는다) 따뜻해요…':gt.playT>0?'메에에~ 신난다! 🎵':speech(gt)}</span></div>
   ${bar('🍽 배고픔',gt.hunger,gt.hunger>70?'#e5604a':'#e8b04a')}${bar('♥ 친밀도',gt.bond,'#f07aa8')}
-  <div style="display:flex;gap:6px;margin-top:8px">${btn('pet','🤚','쓰다듬기','1 · 친밀도 +',false)}${btn('hug','🤗','안아주기','2 · 달래기',hungry)}${btn('play','🎾','놀아주기','3 · 같이 뛰기',gt.p==='장난꾸러기')}${btn('feed','🌾',`먹이 주기`,`4 / F · ${F.feed}개`,hungry)}</div>`;
+  <div style="display:flex;gap:6px;margin-top:8px">${btn('pet','🤚','쓰다듬기','1 · 친밀도 +',false)}${btn('hug','🤗','안아주기','2 · 달래기',hungry)}${btn('play','🎾','놀아주기','3 · 같이 뛰기',gt.p==='장난꾸러기')}${btn('feed','🌾',`먹이 주기`,`4 / F · ${F.feed}개`,hungry)}${(QS.items&&QS.items.golden>0)?btn('gold','🍊','황금 감귤','선물 · '+QS.items.golden+'개',true):''}</div>`;
   pbox.querySelectorAll('button').forEach(b=>b.onclick=()=>doAct(b.dataset.a));}
 function openPanel(gt){if((gt.lost&&!F.found)||gt.away)return;panelG=gt;pbox.style.display='block';window.__frz=1;gt.st=gt.st==='flee'?'graze':gt.st;renderPanel();}
 function closePanel(){panelG=null;pbox.style.display='none';if(!dlgOpen&&!nameOpen)window.__frz=0;}
 function doAct(a){const gt=panelG;if(!gt)return;
   if(a==='close')return closePanel();
+  if(a==='gold'){if(!(QS.items.golden>0))return;QS.items.golden--;gt.bond=Math.min(100,gt.bond+25);gt.hunger=Math.max(0,gt.hunger-30);qsave();SFX.fanfare&&SFX.fanfare();toast(`🍊 ${gt.n}에게 황금 감귤을 선물했어요! 친밀도 +25`,2600);renderPanel();return;}
   if(a==='pet'){petGoat(gt,true);}
   else if(a==='hug'){if(gt.hugT>0)return;if(gt.p==='겁쟁이'&&gt.bond<30){gt.bond+=1;toast(`${gt.n}가 품에서 버둥거리다 빠져나갔다… (먼저 먹이로 친해지세요)`,2800);gt.st='flee';gt.tm=2;closePanel();return;}
     gt.hugT=3;gt.bond=Math.min(100,gt.bond+(gt.hunger>70?9:6));gt.hunger=Math.max(0,gt.hunger-(gt.hunger>70?8:2));gt.mood=3;toast(`🤗 ${gt.n}를 꼭 안아 주었다 (친밀도 ${Math.floor(gt.bond)})`,2200);checkFollow(gt);}
@@ -184,10 +185,11 @@ function goTo(x,z,yw,msg){if(typeof tutBlock==='function'&&tutBlock()){toast('�
 mkb('🏠 목장으로 돌아가기',()=>goTo(30,-.3,0,'🏠 며늘아기농장 입구로 돌아왔어요!'));
 mkb('⛲ 마을 광장으로',()=>goTo(0,8,Math.PI,'⛲ 마을 광장으로 이동했어요!'));
 addEventListener('keydown',e=>{if(e.key.toLowerCase()==='h'&&!dlgOpen&&!nameOpen)goTo(30,-.3,0,'🏠 며늘아기농장 입구로 돌아왔어요! (H)');});
-mc.onclick=e=>{const r=mc.getBoundingClientRect();if(typeof npcMapClick==='function'&&npcMapClick(e,r))return;const x=MX0+(e.clientX-r.left)/r.width*(MX1-MX0),z=MZ0+(e.clientY-r.top)/r.height*(MZ1-MZ0);if(!blocked(x,z))goTo(x,z,yaw,'📍 지도에서 고른 곳으로 이동했어요!');else toast('그곳은 갈 수 없는 곳이에요 (벽·나무·바다)',1800);};
+mc.onclick=e=>{if(typeof menuToggle==='function'&&!(/[?&]dev=1/.test(location.search))){menuToggle('map',true);return;}const r=mc.getBoundingClientRect();if(typeof npcMapClick==='function'&&npcMapClick(e,r))return;const x=MX0+(e.clientX-r.left)/r.width*(MX1-MX0),z=MZ0+(e.clientY-r.top)/r.height*(MZ1-MZ0);if(!blocked(x,z))goTo(x,z,yaw,'📍 지도에서 고른 곳으로 이동했어요!');else toast('그곳은 갈 수 없는 곳이에요 (벽·나무·바다)',1800);};
 /* 정적 배경 한 번만 그리기 */
-const bgc=document.createElement('canvas');bgc.width=MW;bgc.height=MH;
-{const x=bgc.getContext('2d');
+const LANDMARKS=[['마을 광장',0,-4],['초가마을',-17,-12],['마을 우물',11.8,-5.5],['축사',26,-38],['흑염소 방목장',32,-15],['먹이통·물통',34,-9.2],['텃밭',24,14],['감귤밭',-36,28],['숲 입구',54,-44],['농장 입구',30,2],['바다',92,-12]];
+function makeBg(k){const bgc=document.createElement('canvas');bgc.width=MW*k;bgc.height=MH*k;
+{const x=bgc.getContext('2d');x.scale(k,k);
  for(let py=0;py<MH;py+=4)for(let px=0;px<MW;px+=4){const wx=MX0+px/MW*(MX1-MX0),wz=MZ0+py/MH*(MZ1-MZ0),hh=H(wx,wz);x.fillStyle=hh<SEA+1.3?'#3b97cf':hh>14?'#9a9078':`hsl(${96+Math.min(20,hh*2)},${46}%,${42+Math.min(16,hh*1.4)}%)`;x.fillRect(px,py,4,4);}
  x.fillStyle='#d9c7a0';for(const s of pathSamples){x.beginPath();x.arc(mx(s[0]),mz(s[1]),Math.max(1.6,s[2]*MW/(MX1-MX0)),0,6.3);x.fill();}
  x.fillStyle='rgba(255,230,120,.28)';x.fillRect(mx(PAS.x0),mz(PAS.z0),mx(PAS.x1)-mx(PAS.x0),mz(PAS.z1)-mz(PAS.z0));x.strokeStyle='#8a5a30';x.lineWidth=1;x.strokeRect(mx(PAS.x0),mz(PAS.z0),mx(PAS.x1)-mx(PAS.x0),mz(PAS.z1)-mz(PAS.z0));
@@ -197,14 +199,19 @@ const bgc=document.createElement('canvas');bgc.width=MW;bgc.height=MH;
  for(const hh of houses){x.save();x.translate(mx(hh.x),mz(hh.z));x.rotate(-hh.rot);x.fillStyle=hh.barn?'#b0753a':'#e0b25a';x.strokeStyle='#3a2410';const w=(hh.barn?12:8)*hh.s*MW/(MX1-MX0),d=(hh.barn?8:4.4)*hh.s*MW/(MX1-MX0);x.fillRect(-w/2,-d/2,w,d);x.strokeRect(-w/2,-d/2,w,d);x.restore();}
  x.fillStyle='#4aa8e8';x.fillRect(mx(TROUGH[0])-3,mz(TROUGH[1])-1.5,6,3);
  x.font='bold 10px Malgun Gothic,sans-serif';x.textAlign='center';x.lineWidth=3;x.strokeStyle='rgba(255,255,255,.85)';x.fillStyle='#3a2410';
- for(const[t,wx,wz]of[['광장',0,-4],['초가',-17,-11],['축사',26,-40],['목장',32,-14],['감귤밭',-36,16],['텃밭',24,5],['바다',92,-12]]){x.strokeText(t,mx(wx),mz(wz));x.fillText(t,mx(wx),mz(wz));}}
+
+ x.font='bold '+(k>1?9.5:8.5)+'px Malgun Gothic,sans-serif';for(const[t,wx,wz]of LANDMARKS){x.strokeText(t,mx(wx),mz(wz));x.fillText(t,mx(wx),mz(wz));}}
+return bgc;}
+const bgc=makeBg(1);let bgBig=null;
 const mctx=mc.getContext('2d');let _mT=0;
-function drawMap(){const x=mctx;x.clearRect(0,0,MW,MH);x.drawImage(bgc,0,0);
+function drawMap(x=mctx,k=1,bg=bgc){x.save();x.clearRect(0,0,MW*k,MH*k);x.drawImage(bg,0,0);x.scale(k,k);
  for(const g of goats){x.fillStyle=g.follow?'#ffd23a':g.lost?'#ff5a5a':'#222';x.beginPath();x.arc(mx(g.g.position.x),mz(g.g.position.z),g.kid?2.2:3,0,6.3);x.fill();x.strokeStyle='#fff';x.lineWidth=.8;x.stroke();}
  x.fillStyle='#ffe14a';x.beginPath();x.arc(mx(BARN_IN[0]),mz(BARN_IN[1]),0,0,6.3);x.fill();
  if(typeof questMapMarks==='function')questMapMarks(x,mx,mz);
- const px=mx(player.position.x),pz=mz(player.position.z),a=player.rotation.y;x.save();x.translate(px,pz);x.rotate(-a+Math.PI);x.fillStyle='#ff3a3a';x.strokeStyle='#fff';x.lineWidth=1.5;x.beginPath();x.moveTo(0,-8);x.lineTo(5.5,6);x.lineTo(0,3);x.lineTo(-5.5,6);x.closePath();x.fill();x.stroke();x.restore();
- x.fillStyle='#fff';x.font='bold 10px Malgun Gothic,sans-serif';x.textAlign='left';x.strokeStyle='rgba(0,0,0,.7)';x.lineWidth=3;x.strokeText('▲ 나',px+8,pz-6);x.fillText('▲ 나',px+8,pz-6);}
+ if(typeof c2MapDraw==='function')c2MapDraw(x);
+ if(typeof guideMapDraw==='function')guideMapDraw(x);
+ const px=mx(player.position.x),pz=mz(player.position.z),a=player.rotation.y;x.save();x.translate(px,pz);x.rotate(-a+Math.PI);x.fillStyle='#ffffff';x.strokeStyle='#1f63d6';x.lineWidth=2;x.beginPath();x.moveTo(0,-8);x.lineTo(5.5,6);x.lineTo(0,3);x.lineTo(-5.5,6);x.closePath();x.fill();x.stroke();x.restore();
+ x.fillStyle='#fff';x.font='bold 10px Malgun Gothic,sans-serif';x.textAlign='left';x.strokeStyle='rgba(0,0,0,.7)';x.lineWidth=3;x.strokeText('나',px+9,pz-7);x.fillText('나',px+9,pz-7);x.restore();}
 const _fu=farmUpdate;farmUpdate=function(dt,t){if(window.__mgActive||window.__cineFreeze)return;cropTick(dt);_fu(dt,t);for(const gt of goats){const p=gt.g.position,d=Math.hypot(p.x-player.position.x,p.z-player.position.z),k=Math.max(1,Math.min(3.2,d/11));gt.tag.visible=d<45&&!(gt.lost&&d>30)&&!gt.away;gt.tag.scale.set(1.5*k,.375*k,1);gt.tag.position.set(p.x,p.y+(gt.sc>1.25?2.35:gt.sc>1?2.15:1.45)*(gt.st==='rest'||gt.st==='sleep'?.88:1),p.z);}if(typeof questUpdate==='function')questUpdate(dt,t);_mT-=dt;if(_mT<=0){_mT=.08;drawMap();}};
 
 window.__f={goats,F,CLK};

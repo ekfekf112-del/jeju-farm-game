@@ -354,7 +354,7 @@ function loop(){
   if(typeof occlusionUpdate==='function')occlusionUpdate(dt);}
   if(clickRing.visible){clickRing.scale.setScalar(1+Math.sin(t*6)*.15);}
   sun.position.set(player.position.x+ENV.sx,player.position.y+ENV.sy,player.position.z+ENV.sz);sun.target.position.copy(player.position);
-  const n=GAME.phase==='play'?near():null,pr=$('prompt');if(n){pr.style.display='block';pr.textContent=n[2];}else pr.style.display='none';
+  const n=GAME.phase==='play'?near():null,pr=$('prompt');if(n){pr.style.display='block';pr.textContent=touchOn()?n[2].replace(/^E\s*[—·-]\s*/,'👆 상호작용 버튼 · '):n[2];}else pr.style.display='none';if(window.__touchAct)window.__touchAct(!!n);if(window.__runSync&&!TOUCH.run)window.__runSync();
   renderer.render(scene,camera);requestAnimationFrame(loop);}
 camera.position.set(0,12,44);
 startStory();

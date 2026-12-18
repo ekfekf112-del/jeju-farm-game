@@ -1,3 +1,8 @@
 .claude/
 *.log
 __pycache__/
+
+# 개인 메모 파일 (푸시 제외)
+5일차*.txt
+*.env
+.env*

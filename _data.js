@@ -14,5 +14,5 @@ Store.write('jeju_player_v1',PLAYER);
 const SPACES={personal:{id:'personal',label:'개인 게임(제주 RPG 본편)',ready:true},lobby:{id:'lobby',label:'공용 대기실',ready:false}};
 const GAME={phase:'boot'};          // 'title' | 'opening' | 'play'  (공용 대기실 → 개인 게임 입장 시 이 흐름의 타이틀로 연결)
 const CH1_STOP_AT_GATE=true;         // 이번 단계: 숲 입구 도착까지만. false 로 바꾸면 기존 '장군이 발견 → 보상' 흐름이 이어집니다.
-const SET=Object.assign({quality:'auto',touch:'auto',weather:'auto',timeFlow:true,camMode:'auto'},Store.read('jeju_settings_v1')||{});
+const SET=Object.assign({quality:'auto',touch:'auto',weather:'auto',timeFlow:true,camMode:'auto',guide:true},Store.read('jeju_settings_v1')||{});
 const saveSettings=()=>Store.write('jeju_settings_v1',SET);
