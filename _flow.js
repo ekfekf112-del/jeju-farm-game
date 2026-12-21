@@ -20,7 +20,7 @@ function fadeTo(a,ms){flowFade.style.transition=`opacity ${ms||600}ms`;flowFade.
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 
 /* ---------------- 저장 ---------------- */
-function flowSave(){if(GAME.phase!=='play')return;QS.pos={x:+player.position.x.toFixed(2),z:+player.position.z.toFixed(2)};QS.clk={day:CLK.day,hour:+CLK.hour.toFixed(3)};
+function flowSave(){if(GAME.phase!=='play')return;if(!window.__mgActive)QS.pos={x:+player.position.x.toFixed(2),z:+player.position.z.toFixed(2)};QS.clk={day:CLK.day,hour:+CLK.hour.toFixed(3)};
   QS.farm={m1:F.m1,m2:F.m2,m3:F.m3,found:F.found,feed:F.feed,veg:F.veg,grain:F.grain,water:F.water,trough:F.trough,bonds:Object.fromEntries(goats.map(g=>[g.n,+g.bond.toFixed(1)]))};qsave();}
 addEventListener('pagehide',flowSave);document.addEventListener('visibilitychange',()=>{if(document.hidden)flowSave();});
 function flowRestore(){if(QS.clk){CLK.day=QS.clk.day;CLK.hour=QS.clk.hour;}
@@ -132,7 +132,7 @@ function flowUpdate(dt,t,sp,running,moving){
   nickUpdate();nickPlace();guideUpdate(dt,t);mapLive(dt);
   if(GAME.phase==='title')return;
   if(GAME.phase!=='play')return;
-  tutTick(dt,running);ch2Tick(dt,t);
+  tutTick(dt,running);ch2Tick(dt,t);try{uxTick(dt,t);}catch(e){console.warn(e);}
   saveT+=dt;if(saveT>2){saveT=0;flowSave();}}
 
 /* ---------------- 퀘스트 목표 / 퀘스트창 ---------------- */
@@ -144,8 +144,8 @@ function currentObjective(){const s=QS.stage;
   if(s===1)return{head:H1,obj:'농장으로 돌아가 장군이가 서 있던 자리 확인하기',hint:'농장 안쪽 ? 표시',go:true};
   if(s===2)return{head:H1,obj:`장군이의 발자국 찾기 (${n}/3)`,hint:'✨ 반짝이는 곳을 살펴보세요',go:true};
   if(s===3)return{head:H1,obj:'발자국을 따라 숲 입구까지 가기',hint:'동쪽 숲의 🌲 표시',go:true};
-  if(s===4)return CH1_STOP_AT_GATE?{head:H1,obj:'✅ 숲 입구에 도착했다',hint:'이야기는 다음 단계에서 이어져요',go:false}:{head:H1,obj:'바위 뒤의 낯익은 뿔 살펴보기',hint:'',go:true};
-  if(s===5)return{head:H1,obj:'장군이와 함께 춘자 할망에게 돌아가기',hint:'',go:true};
+  if(s===4)return CH1_STOP_AT_GATE?{head:H1,obj:'✅ 숲 입구에 도착했다',hint:'이야기는 다음 단계에서 이어져요',go:false}:{head:H1,obj:'숲 입구 바위 뒤의 장군이에게 다가가기',hint:'가까이 가면 장군이 잡기가 시작돼요',go:true};
+  if(s===5)return{head:H1,obj:'장군이와 함께 춘자 할망에게 돌아가기',hint:'할망 곁에 가면 저절로 이야기가 시작돼요',go:true};
   return null;}
 function chapterSteps(){const s=QS.stage,td=QS.tut>=5||s>=1,st=CH1_STOP_AT_GATE;
   const L=[
@@ -153,7 +153,7 @@ function chapterSteps(){const s=QS.stage,td=QS.tut>=5||s>=1,st=CH1_STOP_AT_GATE;
    {ch:1,t:'춘자 할망의 부탁',d:'우물가의 춘자 할망과 대화하고 퀘스트를 받는다.',s:s>=1?'done':td?'active':'lock',go:true},
    {ch:1,t:'장군이의 발자국',d:'농장에서 장군이의 자리를 확인하고 발자국 단서 3개를 찾는다.',s:s>=3?'done':s>=1?'active':'lock',go:true},
    {ch:1,t:'수상한 숲으로',d:'발자국을 따라 직접 숲 입구까지 걸어간다.',s:s>=4?'done':s>=3?'active':'lock',go:true},
-   {ch:1,t:'숲속에서 장군이를 찾다',d:'숲 입구 근처에서 장군이를 찾아 말을 건다.',s:st?'lock':s>=5?'done':s>=4?'active':'lock',lockMsg:'🔒 다음 단계에서 이어져요.',go:!st},
+   {ch:1,t:'숲속에서 장군이를 찾다',d:'숲 속으로 도망친 장군이를 따라가 붙잡는다.',s:st?'lock':s>=5?'done':s>=4?'active':'lock',lockMsg:'🔒 다음 단계에서 이어져요.',go:!st},
    {ch:1,t:'말하는 흑염소',d:'장군이를 데리고 춘자 할망에게 돌아가 보상을 받는다.',s:st?'lock':s>=6?'done':s>=5?'active':'lock',lockMsg:'🔒 다음 단계에서 이어져요. (보상은 장군이를 구출한 뒤에 받아요)',go:!st}];
   if(!CH2_READY)L.push({ch:2,t:'감귤밭의 수상한 삼촌',d:'',s:'lock',lockMsg:'🔒 준비 중인 챕터예요. 지금은 1장을 마치면 3장이 바로 열려요.'});
   try{L.push(...ch3Steps());}catch(e){}

@@ -66,13 +66,13 @@ let _qk='';
 function renderQHud(){const o=typeof currentObjective==='function'?currentObjective():null,g=typeof guideInfo==='function'?guideInfo():null;
   if(!o)qhud.innerHTML=`<div style="color:#ffd35a;font-weight:700">📜 메인 퀘스트</div><div style="color:#a9e0a0">✅ 1장 완료 · 다음 챕터 준비 중</div>`;
   else{const gOn=SET.guide!==false;
-    qhud.innerHTML=`<div style="color:#ffd35a;font-weight:700;font-size:12px">${o.head}</div><div style="margin-top:3px"><span style="color:#ffb3a8">현재 목표</span> · ${o.obj}</div>`
+    qhud.innerHTML=`<div style="color:#ffd35a;font-weight:700;font-size:12px">${o.head}</div><div style="margin-top:3px;font-size:1.12em;font-weight:700"><span style="color:#ffb3a8">👉 지금 할 일</span> · ${o.obj}</div>`
     +(g?`<div class="qh-loc" style="font-size:12px;margin-top:3px">📍 <b>${g.name}</b><br class="qh-br"><span class="qh-place" style="color:#bfe3ff">장소 · ${g.place}</span><br class="qh-br"><span class="qh-dist" style="color:#ffb3a8">남은 거리 · <b id="qdist">${Math.round(guideDist(g))}m</b></span></div>`:'')
     +(o.hint?`<div class="qh-hint" style="font-size:11.5px;color:#bfe3ff;margin-top:2px">${o.hint}</div>`:'')
     +(g?`<div class="qh-red" style="font-size:11.5px;color:#ff8a80;margin-top:2px">${gOn?'빨간 화살표를 따라 이동하세요.':'길 안내가 꺼져 있어요.'}</div>`:'')
-    +`<div style="display:flex;gap:5px;margin-top:5px;flex-wrap:wrap">${g?`<button id="qguide" style="padding:5px 9px;border:0;border-radius:12px;background:${gOn?'#ff5a4a':'#8a7a6a'};color:#fff;font:700 12px Malgun Gothic,sans-serif;cursor:pointer;min-height:30px">🧭 길 안내 ${gOn?'ON':'OFF'}</button>`:''}${o.skip?'<button id="qskip" style="padding:5px 9px;border:0;border-radius:12px;background:#e8e0d0;color:#3a2410;font:700 12px Malgun Gothic,sans-serif;cursor:pointer;min-height:30px">⏭ 안내 건너뛰기</button>':''}${o.go?'<button id="qgo" style="padding:5px 9px;border:0;border-radius:12px;background:#ffd36a;color:#3a2410;font:700 12px Malgun Gothic,sans-serif;cursor:pointer;min-height:30px">📍 목적지로 이동</button>':''}</div><div class="qh-q" style="font-size:10.5px;opacity:.65;margin-top:2px">Q · 전체 퀘스트</div>`;}
+    +`<div style="display:flex;gap:5px;margin-top:5px;flex-wrap:wrap">${g?`<button id="qguide" style="padding:5px 9px;border:0;border-radius:12px;background:${gOn?'#ff5a4a':'#8a7a6a'};color:#fff;font:700 12px Malgun Gothic,sans-serif;cursor:pointer;min-height:30px">🧭 길 안내 ${gOn?'ON':'OFF'}</button>`:''}${o.skip?'<button id="qskip" style="padding:5px 9px;border:0;border-radius:12px;background:#e8e0d0;color:#3a2410;font:700 12px Malgun Gothic,sans-serif;cursor:pointer;min-height:30px">⏭ 안내 건너뛰기</button>':''}<button id="qall" style="padding:5px 9px;border:0;border-radius:12px;background:#bfe3ff;color:#1f3a5a;font:700 12px Malgun Gothic,sans-serif;cursor:pointer;min-height:30px">📜 전체 퀘스트</button>${o.go?'<button id="qgo" style="padding:5px 9px;border:0;border-radius:12px;background:#ffd36a;color:#3a2410;font:700 12px Malgun Gothic,sans-serif;cursor:pointer;min-height:30px">📍 목적지로 이동</button>':''}</div><div class="qh-q" style="font-size:10.5px;opacity:.65;margin-top:2px">Q · 전체 퀘스트</div>`;}
   const k=o?o.head+o.obj:'done';if(k!==_qk&&_qk!==''){qhud.animate([{transform:'scale(1.07)',boxShadow:'0 0 22px #ffd35a'},{transform:'scale(1)',boxShadow:'none'}],{duration:700});}_qk=k;
-  const g3=qhud.querySelector('#qskip');if(g3){g3.onclick=()=>tutSkip();g3.onkeydown=e=>e.preventDefault();}const g1=qhud.querySelector('#qgo');if(g1){g1.onclick=()=>questGo();g1.onkeydown=e=>e.preventDefault();}
+  const g4=qhud.querySelector('#qall');if(g4){g4.onclick=()=>qwToggle(true);g4.onkeydown=e=>e.preventDefault();}const g3=qhud.querySelector('#qskip');if(g3){g3.onclick=()=>tutSkip();g3.onkeydown=e=>e.preventDefault();}const g1=qhud.querySelector('#qgo');if(g1){g1.onclick=()=>questGo();g1.onkeydown=e=>e.preventDefault();}
   const g2=qhud.querySelector('#qguide');if(g2){g2.onclick=()=>{SET.guide=SET.guide===false;saveSettings();renderQHud();};g2.onkeydown=e=>e.preventDefault();}}
 function bindQHud(){const r=qhud.querySelector('#qreset');if(r)r.onclick=ev=>{ev.preventDefault();if(confirm('퀘스트 진행을 처음부터 다시 시작할까요?')){try{localStorage.removeItem(QKEY);}catch(e){}location.reload();}};}
 function qStage(n,silent){QS.stage=n;qsave();if(!silent){SFX.ding();const o=QOBJ();toast(o?`✅ 목표 완료! 다음: ${o[0]}`:'🏆 퀘스트 완료!',3400);}renderQHud();qSync();}
@@ -135,7 +135,7 @@ function qNear0(L){if(QD.open)return;const px=player.position.x,pz=player.positi
   {const dd=d(CH_POS[0],CH_POS[1]);if(dd<3.6&&QS.tut>=4)L.push([dd*.4-2,'q_chunja','E — 대화하기']);}
   if(s===1){const dd=d(SPOT[0],SPOT[1]);if(dd<3.4)L.push([dd*.4-2,'q_spot','E · 장군이의 자리 살펴보기']);}
   if(s===2)fpG.forEach((o,i)=>{if(QS.fp[i])return;const dd=d(o.p[0],o.p[1]);if(dd<2.6)L.push([dd*.4-2,'q_fp','E · 발자국 살펴보기',i]);});
-  if(s===4&&!CH1_STOP_AT_GATE){const p=gj.g.position,dd=d(p.x,p.z);if(dd<3.6)L.push([dd*.4-2,'q_goat','E · 바위 뒤의 낯익은 뿔을 살펴보기']);}}
+  if(s===4&&!CH1_STOP_AT_GATE){const p=gj.g.position,dd=d(p.x,p.z);if(dd<3.6)L.push([dd*.4-2,'q_goat','E · 바위 뒤의 장군이에게 다가가기']);}}
 function qAct(n){
   if(typeof ch2Act==='function'&&ch2Act(n))return true;
   if(typeof npcAct==='function'&&npcAct(n))return true;
@@ -145,7 +145,7 @@ function qAct(n){
   if(n[1]==='q_fp'){const i=n[3];QS.fp[i]=1;qsave();SFX.found();const c=QS.fp.reduce((a,b)=>a+b,0);toast(`👣 발자국을 찾았다! (${c}/3)`,2400);
     if(c>=3){dialogue([{who:'hero',text:'이 발자국들… 전부 같은 방향이야. 동쪽 언덕 너머, 숲 쪽으로 이어져 있어.'}],()=>qStage(3));}
     else{renderQHud();qSync();if(c===1)dialogue([{who:'hero',text:'장군이의 발굽 자국이야. 아직 새로 난 거야. 다음 자국을 찾아보자.'}]);}return true;}
-  if(n[1]==='q_goat'){dialogue([{who:'narr',text:'(바위 뒤에서 커다란 검은 염소가 고개를 쏙 내민다. 풀 한 줌을 질겅질겅 씹으며 당신을 쳐다본다.)'},{who:'hero',text:'장군이! 여기 있었구나! 얼마나 찾았는데!'},{who:'goat',text:'"아, 이제 왐시냐? 배고프다게."'},{who:'hero',text:'……?! 방금… 말한 거 너야?!'},{who:'goat',text:'"쉿! 목소리 낮추라게. 일단 먹을 것부터 내놓으라게. 설명은 그다음이라."'},{who:'narr',text:'(장군이는 아무 일 없다는 듯 당신 옆에 와서 선다.)'},{who:'hero',text:'(정말로 염소가 말을 했어…) 일단 할망이 걱정하시니까 같이 돌아가자.'}],()=>{gj.away=false;gj.hideTag=false;gj.follow=true;gj.bond=Math.max(gj.bond,75);gj.st='follow';gj.g.visible=true;qStage(5);});return true;}
+  if(n[1]==='q_goat'){if(QS.stage!==4)return true;dialogue([{who:'narr',text:'(바위 뒤에서 커다란 검은 염소가 고개를 쏙 내민다. 풀을 질겅질겅 씹으며 당신을 쳐다본다.)'},{who:'hero',text:'장군이! 여기 있었구나! 이리 와!'},{who:'narr',text:'(장군이가 "메에~" 하고 울더니, 숲 안쪽으로 쏜살같이 달아난다!)'},{who:'hero',text:'앗, 거기 서! 따라가서 붙잡아야겠어!'}],()=>forestStart());return true;}
   return false;}
 function talkChunja(){const s=QS.stage;SFX.talk();if(typeof ch2Talk==='function'&&ch2Talk())return;
   if(QS.tut===4){QS.tut=5;qsave();SFX.ding();toast('✔ 안내 완료! 이제 직접 모험을 시작해 보세요.',2600);renderQHud();}
@@ -155,7 +155,7 @@ function talkChunja(){const s=QS.stage;SFX.talk();if(typeof ch2Talk==='function'
   if(s===1)dialogue([{who:'halmang',text:'장군이 자리는 보았니? 농장 안쪽, 그 녀석이 늘 서 있던 곳 말이다.'}]);
   else if(s===2||s===3)dialogue([{who:'halmang',text:'발자국이 있었다고? 땅에 난 흔적은 거짓말을 안 하지. 잘 따라가 보거라.'}]);
   else if(s===4)dialogue([{who:'halmang',text:'아직 못 찾았니…? 숲 입구까지 갔다면 그 근처를 샅샅이 뒤져 보렴.'}]);
-  else if(s===5){const gp=gj.g.position,near=Math.hypot(gp.x-player.position.x,gp.z-player.position.z)<9;
+  else if(s===5){const gp=gj.g.position,near=gj.follow||Math.hypot(gp.x-player.position.x,gp.z-player.position.z)<9;if(near&&gj.follow){const a=player.rotation.y+Math.PI*.75;gp.set(player.position.x+Math.sin(a)*1.8,H(player.position.x+Math.sin(a)*1.8,player.position.z+Math.cos(a)*1.8),player.position.z+Math.cos(a)*1.8);}
     if(!near){dialogue([{who:'halmang',text:'어, 장군이는? 같이 데리고 와야지. 그 녀석이 보이는 곳에서 다시 말을 걸어 보렴.'}]);return;}
     dialogue([{who:'halmang',text:'세상에, 장군이! 아이고 이 녀석아, 어디 갔다 이제 오니!'},{who:'hero',text:'숲 입구 바위 뒤에 숨어 있었어요. 다친 데는 없어 보여요.'},{who:'halmang',text:'…숲 입구라고? (할망의 눈빛이 잠깐 흔들렸다가 이내 웃음을 짓는다.)'},{who:'halmang',text:'고맙다, 아가. 이건 할망이 아끼던 거란다. 받아 주렴.'}],giveReward);}
   else dialogue([{who:'halmang',text:'오늘도 바람이 좋구나. 장군이 잘 돌봐 주렴, 아가.'}]);}
@@ -194,7 +194,7 @@ function questUpdate(dt,t){
   fpG.forEach(o=>{if(o.sk.visible)o.sk.position.set(o.p[0],o.g.position.y+.9+Math.sin(t*4+o.p[0])*.15,o.p[1]);});
   /* 숲 입구 도착 → 장군이 발견 단계 */
   if(QS.stage===3&&GAME.phase==='play'&&Math.hypot(px-FG[0],pz-FG[1])<5&&!QD.open&&CH1_STOP_AT_GATE){qStage(4,true);SFX.found();renderQHud();qSync();dialogue([{who:'narr',text:'(발자국은 숲 입구의 낡은 아치 앞에서 뚝 끊겨 있다. 아치 너머는 안개처럼 어둡다.)'},{who:'hero',text:'장군이는 정말 이 안으로 들어간 걸까… 마음의 준비를 하고 다시 와야겠어.'}],()=>chapterNote());}
-  else if(QS.stage===3&&Math.hypot(px-FG[0],pz-FG[1])<5&&!QD.open){qStage(4);dialogue([{who:'narr',text:'(숲 입구의 아치 아래, 이끼 낀 바위 뒤에서 뭔가 부스럭거린다.)'},{who:'hero',text:'저 바위 뒤… 낯익은 뿔 모양이야. 가까이 가 보자.'}]);}
+  else if(QS.stage===3&&Math.hypot(px-FG[0],pz-FG[1])<5&&!QD.open){qStage(4);dialogue([{who:'narr',text:'(숲 입구의 아치 아래, 이끼 낀 바위 뒤에서 뭔가 부스럭거린다.)'},{who:'hero',text:'저 바위 뒤… 낯익은 뿔 모양이야. 가까이 가 보자.'}]);toast('🐐 바위 뒤의 장군이에게 다가가 보세요',2600);}
   /* 장군이: 숨어 있는 동안 위치/표시 */
   if(gj.away){const p=gj.g.position;p.set(GOAT_HIDE[0],H(GOAT_HIDE[0],GOAT_HIDE[1]),GOAT_HIDE[1]);gj.g.visible=QS.stage>=4&&!CH1_STOP_AT_GATE;gj.g.rotation.y=Math.atan2(px-p.x,pz-p.z);gj.g.userData.legs.forEach(l=>l.rotation.x=0);gj.bub.visible=false;
     if(QS.stage>=4&&!CH1_STOP_AT_GATE){gj.tag.position.set(p.x,p.y+2.35,p.z);gj.tag.visible=true;}}

@@ -42,7 +42,7 @@ function findPath(sx,sz,tx,tz){if(!GRID.blk)gridBuild();const S=gNearest(gI(sx),
   const pts=[];for(let i=0;i<out.length-1;i++){const A=out[i],B=out[i+1],d=Math.hypot(B[0]-A[0],B[1]-A[1]),n=Math.max(1,Math.round(d/.5));for(let j=0;j<n;j++)pts.push([A[0]+(B[0]-A[0])*j/n,A[1]+(B[1]-A[1])*j/n]);}pts.push(out[out.length-1]);return pts;}
 
 /* ---- 3D 빨간 화살표 + 목적지 기둥 ---- */
-const NARR=20,arrowShape=new THREE.Shape();arrowShape.moveTo(0,.62);arrowShape.lineTo(.5,-.1);arrowShape.lineTo(.2,-.1);arrowShape.lineTo(.2,-.5);arrowShape.lineTo(-.2,-.5);arrowShape.lineTo(-.2,-.1);arrowShape.lineTo(-.5,-.1);arrowShape.closePath();
+const NARR=4,arrowShape=new THREE.Shape();arrowShape.moveTo(0,.62);arrowShape.lineTo(.5,-.1);arrowShape.lineTo(.2,-.1);arrowShape.lineTo(.2,-.5);arrowShape.lineTo(-.2,-.5);arrowShape.lineTo(-.2,-.1);arrowShape.lineTo(-.5,-.1);arrowShape.closePath();
 const arrowGeo=new THREE.ShapeGeometry(arrowShape).rotateX(-Math.PI/2);
 const arrowMat=new THREE.MeshBasicMaterial({color:0xff1e1e,transparent:true,opacity:.95,depthWrite:false,fog:false,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6,side:THREE.DoubleSide});
 const arrowEdge=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.9,depthWrite:false,fog:false,polygonOffset:true,polygonOffsetFactor:-5,polygonOffsetUnits:-5,side:THREE.DoubleSide});
@@ -57,7 +57,7 @@ const _v3=new THREE.Vector3();
 function guideUpdate(dt,t){
   const g=guideInfo(),on=g&&guideOn();
   chMark.visible=!!(g&&g.name==='춘자 할망');if(g&&chMark.visible){const w=(QS.stage>=4&&QS.c2===6)||QS.stage===5?'?':'!';if(chMark.userData.w!==w){chMark.userData.w=w;chMark.material.map=qIcon(w,'#ffd21e');}chMark.scale.setScalar(1.35);}
-  if(!g){GPATH.key='';arrows.forEach(a=>a.visible=false);destFx.visible=false;gEdge.style.display='none';guideNames(null);return;}
+  if(window.__mgActive||!g){GPATH.key='';arrows.forEach(a=>a.visible=false);destFx.visible=false;gEdge.style.display='none';guideNames(null);return;}
   const d=guideDist(g),px=player.position.x,pz=player.position.z;
   guideNames(g,d);
   if(d<g.radius+.6){arrows.forEach(a=>a.visible=false);destFx.visible=false;gEdge.style.display='none';GPATH.pts=[];GPATH.key=g.key;return;}   // 도착하면 화살표 사라짐
@@ -71,12 +71,12 @@ function guideUpdate(dt,t){
   if(tutBeacon)tutBeacon.visible=false;
   /* 화살표: 캐릭터 앞쪽 길 위에 2.5 m 간격으로 */
   const ph=(t*2.2)%1;let used=0;
-  for(let j=0;j<NARR;j++){const idx=Math.floor(GPATH.i0+5+(j+ph)*5);const a=arrows[j];if(!vis||idx>=pts.length-3||Math.hypot(pts[Math.min(idx,pts.length-1)][0]-g.x,pts[Math.min(idx,pts.length-1)][1]-g.z)<g.radius*.8){a.visible=false;continue;}
-    const P=pts[idx],Q=pts[Math.min(pts.length-1,idx+2)],R=pts[Math.max(0,idx-2)];a.visible=true;a.position.set(P[0],H(P[0],P[1])+.14,P[1]);a.rotation.y=Math.atan2(Q[0]-R[0],Q[1]-R[1]);const sc=.9+.12*Math.sin(t*6-j*.6)+(j<2?-.15*(1-j*.5):0);a.scale.setScalar(Math.max(.5,sc));used++;}
+  for(let j=0;j<NARR;j++){const idx=Math.floor(GPATH.i0+4+(j+ph*.0)*5);const a=arrows[j];if(!vis||idx>=pts.length-3||Math.hypot(pts[Math.min(idx,pts.length-1)][0]-g.x,pts[Math.min(idx,pts.length-1)][1]-g.z)<g.radius*.8){a.visible=false;continue;}
+    const P=pts[idx],Q=pts[Math.min(pts.length-1,idx+2)],R=pts[Math.max(0,idx-2)];a.visible=true;a.position.set(P[0],H(P[0],P[1])+.14,P[1]);a.rotation.y=Math.atan2(Q[0]-R[0],Q[1]-R[1])+Math.PI;/* 화살표 끝이 -z 쪽이라 180° 돌려야 진행 방향을 가리킴 (7단계 수정) */const sc=1.3+.1*Math.sin(t*5-j*.8);a.scale.setScalar(Math.max(.5,sc));used++;}
   /* 화면 밖이면 가장자리 방향/거리 표시 */
   _v3.set(g.x,H(g.x,g.z)+1.8,g.z).project(camera);let sx=_v3.x,sy=_v3.y;const behind=_v3.z>1;
   if(behind){sx=-sx;sy=-sy;}
-  if(!behind&&Math.abs(sx)<.9&&Math.abs(sy)<.86){gEdge.style.display='none';}
+  if(document.body.classList.contains('touch')||(!behind&&Math.abs(sx)<.9&&Math.abs(sy)<.86)){gEdge.style.display='none';}   // 모바일은 지도 아래 방향 안내로 대신함
   else{const m=Math.max(Math.abs(sx),Math.abs(sy))||1;let ex=sx/m*.88,ey=sy/m*.8;ex=Math.max(-.9,Math.min(.9,ex));ey=Math.max(-.8,Math.min(document.body.classList.contains('touch')&&innerHeight<=480?.55:.8,ey));
     gEdge.style.display='block';gEdge.style.left=((ex*.5+.5)*innerWidth-40)+'px';gEdge.style.top=((-ey*.5+.5)*innerHeight-30)+'px';gEdge.style.width='80px';geA.style.transform=`rotate(${Math.atan2(ex,ey)}rad)`;geT.textContent=`${g.name} ${Math.round(d)}m`;}
 }
@@ -88,7 +88,7 @@ function guideMapDraw(x){const g=guideInfo();if(!g)return;
   if(GPATH.pts.length>1&&guideOn()){x.save();x.strokeStyle='#ff2a2a';x.lineWidth=2.2;x.setLineDash([5,4]);x.lineCap='round';x.beginPath();let first=true;for(let i=GPATH.i0;i<GPATH.pts.length;i+=4){const X=mx(GPATH.pts[i][0]),Z=mz(GPATH.pts[i][1]);if(first){x.moveTo(mx(player.position.x),mz(player.position.z));first=false;}x.lineTo(X,Z);}x.lineTo(mx(g.x),mz(g.z));x.stroke();x.restore();}
   const X=mx(g.x),Z=mz(g.z),pul=1+Math.sin(performance.now()/260)*.25;x.save();x.fillStyle='rgba(255,40,40,.35)';x.beginPath();x.arc(X,Z,13*pul,0,6.3);x.fill();x.fillStyle='#ff2020';x.strokeStyle='#fff';x.lineWidth=2.5;x.beginPath();x.arc(X,Z,7,0,6.3);x.fill();x.stroke();
   x.fillStyle='#fff';x.font='bold 11px Malgun Gothic,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('!',X,Z+.5);
-  x.lineWidth=3.5;x.strokeStyle='rgba(120,0,0,.9)';x.fillStyle='#fff';x.textBaseline='bottom';x.strokeText(g.name,X,Z-10);x.fillText(g.name,X,Z-10);x.restore();}
+  x.lineWidth=3.5;x.strokeStyle='rgba(120,0,0,.9)';x.fillStyle='#fff';x.textBaseline='bottom';const lb=g.name+' '+Math.round(guideDist(g))+'m';x.strokeText(lb,X,Z-10);x.fillText(lb,X,Z-10);x.restore();}
 
 /* ---- 닉네임 (캐릭터 머리 위) ---- */
 let nickTag=null,nickShown='';
