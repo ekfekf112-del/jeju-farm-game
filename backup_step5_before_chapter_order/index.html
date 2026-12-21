@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>제주 미스터리 : 사라진 섬의 기억 — 체험판</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#080b10;font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;overflow:hidden}
+body{display:flex;align-items:center;justify-content:center}
+#app{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;container-type:inline-size;background:#000;overflow:hidden;user-select:none}
+#c{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.abs{position:absolute}
+#region{position:absolute;left:2%;top:2.2%;color:#fff;font:700 2.4cqw Georgia,serif;letter-spacing:.2cqw;text-shadow:0 .1cqw .4cqw #000}
+#region small{display:block;font:600 1.15cqw 'Malgun Gothic',sans-serif;letter-spacing:0;color:#ffe9b8}
+#quest{position:absolute;left:1.5%;top:10.5%;width:27%;background:linear-gradient(90deg,rgba(38,26,14,.88),rgba(38,26,14,.5));border:.12cqw solid #b88a4a;border-radius:.6cqw;padding:.8cqw 1.1cqw;color:#f6ead0;font-size:1.2cqw;line-height:1.5}
+#quest h4{margin:0 0 .4cqw;font-size:1.25cqw;color:#ffd27a;border-bottom:.1cqw solid rgba(184,138,74,.5);padding-bottom:.3cqw}
+#quest .qt{font-weight:700;color:#8fffb0;margin-bottom:.2cqw}
+#quest ul{list-style:none;margin:0;padding:0}
+#quest li.done{color:#9ad9a8;text-decoration:line-through}
+#quest li.hid{color:#ffb4e0}
+#mmwrap{position:absolute;right:1.5%;top:2%;width:15cqw;border:.2cqw solid #d9b36a;border-radius:.8cqw;overflow:hidden;box-shadow:0 0 1cqw rgba(0,0,0,.6);background:#0a1a24}
+#mm{width:100%;display:block;image-rendering:pixelated}
+#mmwrap span{position:absolute;left:.5cqw;bottom:.2cqw;font-size:.9cqw;color:#fff;text-shadow:0 0 .3cqw #000}
+#toast{position:absolute;top:13%;left:50%;transform:translateX(-50%);padding:.7cqw 1.8cqw;background:rgba(30,20,10,.88);border:.12cqw solid #e0b25a;color:#ffe6a8;border-radius:5cqw;font-size:1.5cqw;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}
+#toast.show{opacity:1}
+#chat{position:absolute;left:1.5%;bottom:3.4%;width:38%;font-size:1.05cqw;line-height:1.45;text-shadow:0 0 .3cqw #000,0 0 .3cqw #000}
+#chat div{color:#ff8a7a}
+#chat div.y{color:#ffe27a}
+#chat div.g{color:#9dffb4}
+#exp{position:absolute;left:0;bottom:0;width:100%;height:.7cqw;background:rgba(0,0,0,.6)}
+#exp i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2fbf5e,#8cff7a)}
+#expt{position:absolute;left:1.5%;bottom:.9cqw;font-size:.95cqw;color:#bfffcf;text-shadow:0 0 .3cqw #000}
+#hotbar{position:absolute;left:50%;bottom:2.6%;transform:translateX(-50%);display:flex;gap:1.2cqw;align-items:center}
+#hotbar div{width:4.4cqw;height:4.4cqw;border-radius:50%;border:.2cqw solid #cfa65c;background:radial-gradient(#3a2a18,#150e07);display:flex;align-items:center;justify-content:center;font-size:2cqw;box-shadow:0 0 1cqw rgba(0,0,0,.6);position:relative}
+#hotbar div.big{width:5.4cqw;height:5.4cqw;border-color:#ffe08a;box-shadow:0 0 1.2cqw rgba(255,210,120,.5)}
+#hotbar div b{position:absolute;bottom:-1.5cqw;font-size:.85cqw;color:#ffe9b8;font-weight:600;white-space:nowrap;text-shadow:0 0 .3cqw #000}
+#dlg{position:absolute;left:21%;right:21%;bottom:13%;display:none;background:linear-gradient(#2a1c10f2,#170f08f2);border:.2cqw solid #d6a756;border-radius:.8cqw;padding:1.2cqw 1.8cqw;color:#fbf0d8;box-shadow:0 0 2cqw #000}
+#dlg b{display:block;color:#ffd27a;font-size:1.5cqw;margin-bottom:.4cqw}
+#dlg p{margin:0;font-size:1.65cqw;line-height:1.6}
+#dlg em{position:absolute;right:1.4cqw;bottom:.6cqw;font-size:1cqw;color:#c9a769;font-style:normal;animation:bl 1s infinite}
+#dlg button{display:block;width:100%;margin-top:.6cqw;padding:.6cqw 1cqw;text-align:left;background:rgba(255,210,120,.1);border:.1cqw solid #b88a4a;color:#ffeabf;font:inherit;font-size:1.4cqw;border-radius:.4cqw;cursor:pointer}
+#dlg button:hover{background:rgba(255,210,120,.28)}
+@keyframes bl{50%{opacity:.2}}
+.ov{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;color:#fff}
+#start{display:flex;background:radial-gradient(ellipse at 50% 70%,rgba(255,150,70,.35),rgba(8,10,20,.92) 70%),#0a0e18}
+#start h1{font:700 4.2cqw Georgia,'Malgun Gothic',serif;margin:0 0 1cqw;letter-spacing:.1cqw;text-shadow:0 0 2cqw rgba(255,180,90,.6)}
+#start p{margin:.3cqw;font-size:1.6cqw;color:#ffe2b0}
+#start .sub{font-size:1.2cqw;color:#bcd}
+button.go{margin-top:2.4cqw;padding:1cqw 4cqw;font:700 1.8cqw 'Malgun Gothic';color:#2a1a08;background:linear-gradient(#ffe08a,#e0a640);border:0;border-radius:5cqw;cursor:pointer;box-shadow:0 0 2cqw rgba(255,190,90,.5)}
+#start .keys{margin-top:2cqw;font-size:1.05cqw;color:#9ab;line-height:1.8}
+#dex{background:rgba(10,8,5,.93);padding:3cqw}
+#dex h2{margin:0 0 .5cqw;font-size:2.4cqw;color:#ffd27a}
+#dex .note{font-size:1.1cqw;color:#a9bfd0;margin-bottom:1.5cqw}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1cqw;width:84%}
+.card{background:rgba(255,235,190,.07);border:.12cqw solid #6c5430;border-radius:.7cqw;padding:1cqw;min-height:11cqw}
+.card.on{border-color:#e0b25a;background:rgba(255,220,140,.12)}
+.card .ic{font-size:3cqw;filter:grayscale(1) brightness(.35)}
+.card.on .ic{filter:none}
+.card h5{margin:.3cqw 0;font-size:1.4cqw;color:#ffe6a8}
+.card p{margin:0;font-size:1.05cqw;color:#cdbf9f;line-height:1.5}
+#end{background:radial-gradient(ellipse at 50% 60%,rgba(255,190,100,.4),rgba(8,10,20,.95) 70%);padding:6cqw}
+#end h2{font:700 3.4cqw Georgia,'Malgun Gothic';margin:0 0 1.5cqw;color:#ffe08a;text-shadow:0 0 2cqw rgba(255,190,90,.8)}
+#end .myth{max-width:64%;font-size:1.7cqw;line-height:1.9;color:#fff0d0}
+#end .stat{margin-top:1.6cqw;font-size:1.2cqw;color:#9ee6b4}
+#end .ai{margin-top:1cqw;font-size:1cqw;color:#9ab}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="c" width="480" height="270"></canvas>
+  <div id="region">JEJU<small>제주 · 성산 가는 길</small></div>
+  <div id="quest"><h4>임무 목록</h4><div class="qt">신의 등불이 있는 곳으로</div><ul id="ql"></ul></div>
+  <div id="mmwrap"><canvas id="mm" width="72" height="48"></canvas><span>제주 지도</span></div>
+  <div id="toast"></div>
+  <div id="chat"></div>
+  <div id="dlg"></div>
+  <div id="hotbar"><div>🎒<b>도감 Tab</b></div><div class="big">🏃<b>달리기 Shift</b></div><div>🤲<b>상호작용 Space</b></div></div>
+  <div id="expt">탐험도 0.00%</div><div id="exp"><i id="expb"></i></div>
+
+  <div id="dex" class="ov"><h2>🎒 신화 도감</h2><div class="note">발견한 생명체와 이야기가 모입니다. (정식판에서는 오름 수채화 20장이 '장소 발견 카드'로 여기에 들어갑니다) · Tab / Esc 로 닫기</div><div id="grid"></div></div>
+  <div id="end" class="ov"><h2>🏮 등불이 켜졌다</h2><div class="myth" id="myth"></div><div class="stat" id="stat"></div><div class="ai">※ 정식판에서는 AI가 여행객의 선택·실제 방문 기록을 읽어 이 신화를 새로 써 줍니다.</div><button class="go" onclick="location.reload()">다시 탐험하기</button></div>
+  <div id="start" class="ov"><h1>제주 미스터리</h1><p style="font-size:2.2cqw;margin-bottom:1.2cqw">사라진 섬의 기억</p><p class="sub">당신이 발견하지 않은 제주는 아직 지도에 존재하지 않는다.</p><button class="go" id="gobtn">탐험 시작</button><div class="keys">이동 방향키 / WASD · 상호작용 Space · 달리기 Shift · 도감 Tab · 쉬기 R (벤치 근처)</div></div>
+</div>
+
+<script>
+'use strict';
+const T=16,W=72,H=48,VW=480,VH=270;
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');
+const $=id=>document.getElementById(id);
+function hs(x,y,s=0){let n=(x*374761393+y*668265263+s*2147483647)|0;n=(n^(n>>>13))*1274126177|0;return((n^(n>>>16))>>>0)/4294967296;}
+function mulberry(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+const rnd=mulberry(20261218);
+
+/* ---------- 맵 생성 ---------- */
+// 0 잔디 1 길 2 바다 3 현무암 돌담 4 귤나무 5 억새 6 절벽(성산) 7 수국 8 집 9 오브젝트
+const map=new Uint8Array(W*H);
+const at=(x,y)=>(x<0||y<0||x>=W||y>=H)?2:map[y*W+x];
+const set=(x,y,v)=>{if(x>=0&&y>=0&&x<W&&y<H)map[y*W+x]=v;};
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  if(y>=15&&x>=54+Math.round(2*Math.sin(y/2.5)))set(x,y,2);
+  if(y>=45+Math.round(Math.sin(x/3)))set(x,y,2);
+}
+// 성산일출봉
+const SC={x:62,y:8,rx:7.5,ry:5};
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const d=((x-SC.x)/SC.rx)**2+((y-SC.y)/SC.ry)**2;
+  if(d<1&&at(x,y)!==2)set(x,y,6);
+}
+// 길
+const wp=[[6,42],[14,40],[20,34],[26,30],[32,30],[38,24],[42,18],[47,11]];
+const pd=new Uint8Array(W*H).fill(9);
+const pathTiles=[];
+for(let i=0;i<wp.length-1;i++){
+  const [x0,y0]=wp[i],[x1,y1]=wp[i+1];const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0))*2;
+  for(let k=0;k<=n;k++){const x=Math.round(x0+(x1-x0)*k/n),y=Math.round(y0+(y1-y0)*k/n);
+    for(const [a,b] of [[0,0],[1,0],[0,1],[1,1]]){const px=x+a,py=y+b;if(at(px,py)===0){set(px,py,1);pathTiles.push([px,py]);}}}
+}
+for(const [px,py] of pathTiles)for(let dy=-6;dy<=6;dy++)for(let dx=-6;dx<=6;dx++){
+  const x=px+dx,y=py+dy;if(x<0||y<0||x>=W||y>=H)continue;const d=Math.max(Math.abs(dx),Math.abs(dy));
+  if(d<pd[y*W+x])pd[y*W+x]=d;}
+const PD=(x,y)=>(x<0||y<0||x>=W||y>=H)?9:pd[y*W+x];
+// 돌담
+for(let i=0;i<46;i++){
+  let x=rnd()*W|0,y=rnd()*H|0;const h=rnd()<.5,len=4+(rnd()*6|0);
+  for(let k=0;k<len;k++){
+    if(at(x,y)===0&&PD(x,y)>=3)set(x,y,3);
+    if(h){x++;if(rnd()<.25)y+=rnd()<.5?-1:1;}else{y++;if(rnd()<.25)x+=rnd()<.5?-1:1;}
+  }
+}
+// 귤나무 숲
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  if(at(x,y)!==0||PD(x,y)<2)continue;
+  const grove=(x>=4&&x<=15&&y>=31&&y<=40);
+  if(hs(x,y,1)<(grove?.34:.05))set(x,y,4);
+}
+// 억새
+for(let y=6;y<=34;y++)for(let x=22;x<=52;x++){
+  if(at(x,y)===0&&hs(x>>1,y>>1,3)<.38&&hs(x,y,4)<.75)set(x,y,5);
+}
+// 수국
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  if(at(x,y)!==0)continue;
+  if((at(x+1,y)===3||at(x-1,y)===3||at(x,y+1)===3||at(x,y-1)===3)&&hs(x,y,5)<.5)set(x,y,7);
+}
+// 집 / NPC / 문 주변 정리
+function clearAround(cx,cy,r){for(let y=cy-r;y<=cy+r;y++)for(let x=cx-r;x<=cx+r;x++){const v=at(x,y);if(v===3||v===4||v===5||v===7)set(x,y,0);}}
+const HOUSE={x:8,y:35,w:5,h:3};
+clearAround(10,36,4);
+for(let y=HOUSE.y;y<HOUSE.y+HOUSE.h;y++)for(let x=HOUSE.x;x<HOUSE.x+HOUSE.w;x++)set(x,y,8);
+const STONE={x:20,y:37},DOL={x:39,y:27},GATE={x:48,y:11},BENCH={x:43,y:12};
+clearAround(STONE.x,STONE.y,2);clearAround(DOL.x,DOL.y,2);clearAround(29,33,2);clearAround(GATE.x,GATE.y-1,3);clearAround(BENCH.x+1,BENCH.y,2);
+set(STONE.x,STONE.y,3);set(STONE.x-1,STONE.y,3);set(STONE.x+1,STONE.y,3);
+set(DOL.x,DOL.y,9);set(46,9,9);set(49,9,9);set(BENCH.x,BENCH.y,9);set(BENCH.x+1,BENCH.y,9);
+// 길 보장 (정리 중 지워지지 않게 재확인)
+for(const [px,py] of pathTiles)if(at(px,py)!==1&&at(px,py)!==9)set(px,py,1);
+
+const SOL={2:1,3:1,4:1,6:1,8:1,9:1};
+const solid=(px,py)=>{const x=Math.floor(px/T),y=Math.floor(py/T);return x<0||y<0||x>=W||y>=H||SOL[map[y*W+x]]===1;};
+
+/* ---------- 정적 지면 레이어 ---------- */
+const ground=document.createElement('canvas');ground.width=W*T;ground.height=H*T;
+const g=ground.getContext('2d');
+function grassTile(x,y){
+  const r=hs(x,y);g.fillStyle=r<.33?'#67a53c':r<.66?'#5f9d37':'#6aa840';g.fillRect(x*T,y*T,T,T);
+  for(let i=0;i<4;i++){const a=hs(x,y,10+i),b=hs(x,y,20+i);g.fillStyle=a<.5?'#4f8a2e':'#82bf4f';g.fillRect(x*T+(a*14|0),y*T+(b*14|0),1+(a*2|0),1);}
+  if(hs(x,y,7)<.07){g.fillStyle='#ffe566';g.fillRect(x*T+5,y*T+6,2,2);g.fillStyle='#fff';g.fillRect(x*T+11,y*T+10,1,1);}
+}
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const v=map[y*W+x];
+  if(v===2){
+    let near=false;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)if(at(x+dx,y+dy)!==2)near=true;
+    g.fillStyle=near?'#4cc0c6':(hs(x,y)<.5?'#2c86b5':'#2a7fae');g.fillRect(x*T,y*T,T,T);
+    g.fillStyle='rgba(255,255,255,.75)';
+    if(at(x,y-1)!==2)g.fillRect(x*T,y*T,T,2);if(at(x,y+1)!==2)g.fillRect(x*T,y*T+T-2,T,2);
+    if(at(x-1,y)!==2)g.fillRect(x*T,y*T,2,T);if(at(x+1,y)!==2)g.fillRect(x*T+T-2,y*T,2,T);
+  }else if(v===6){
+    const d=((x-SC.x)/SC.rx)**2+((y-SC.y)/SC.ry)**2;
+    if(d<.42){g.fillStyle=hs(x,y)<.5?'#5b9a3a':'#64a340';g.fillRect(x*T,y*T,T,T);for(let i=0;i<3;i++){g.fillStyle='#4a8a2e';g.fillRect(x*T+(hs(x,y,i)*14|0),y*T+(hs(x,y,i+3)*14|0),2,1);}}
+    else{g.fillStyle='#8a7a66';g.fillRect(x*T,y*T,T,T);for(let i=0;i<4;i++){g.fillStyle=i%2?'#6d5f4e':'#9c8c76';g.fillRect(x*T+(hs(x,y,i)*8|0),y*T+i*4,6+(hs(x,y,9)*8|0),2);}
+      if(at(x,y-1)!==6){g.fillStyle='#5f9a3a';g.fillRect(x*T,y*T,T,5);}
+      if(at(x,y+1)!==6){g.fillStyle='rgba(0,0,0,.25)';g.fillRect(x*T,y*T+12,T,4);}}
+  }else if(v===1){
+    g.fillStyle=hs(x,y)<.5?'#bd9a62':'#b6935b';g.fillRect(x*T,y*T,T,T);
+    for(let i=0;i<5;i++){const a=hs(x,y,30+i),b=hs(x,y,40+i);g.fillStyle=a<.5?'#a07d49':'#d3b47e';g.fillRect(x*T+(a*14|0),y*T+(b*14|0),2,1);}
+  }else{
+    grassTile(x,y);
+    if(v===3){
+      g.fillStyle='rgba(0,0,0,.28)';g.fillRect(x*T+1,y*T+13,15,3);
+      g.fillStyle='#303036';g.fillRect(x*T+1,y*T+2,14,12);
+      g.fillStyle='#45454e';g.fillRect(x*T+2,y*T+2,12,3);
+      g.fillStyle='#26262b';g.fillRect(x*T+7,y*T+5,1,9);g.fillRect(x*T+1,y*T+9,14,1);
+      g.fillStyle='#7aa24a';if(hs(x,y,2)<.6)g.fillRect(x*T+2+(hs(x,y,3)*8|0),y*T+3,3,2);
+      g.fillStyle='#c4cf8a';if(hs(x,y,4)<.3)g.fillRect(x*T+9,y*T+10,2,2);
+    }else if(v===7){
+      g.fillStyle='#3f7a2c';g.fillRect(x*T+2,y*T+7,12,8);
+      for(let i=0;i<7;i++){const a=hs(x,y,50+i),b=hs(x,y,60+i);g.fillStyle=['#9a7fd1','#b39ae6','#7a5fb5','#c9b5f2'][i%4];g.fillRect(x*T+2+(a*10|0),y*T+3+(b*8|0),3,3);}
+    }
+  }
+}
+// 해안선 위에 약간의 모래
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  if(map[y*W+x]===0||map[y*W+x]===1){
+    if(at(x+1,y)===2||at(x-1,y)===2||at(x,y+1)===2||at(x,y-1)===2){g.fillStyle='rgba(235,215,160,.55)';g.fillRect(x*T,y*T,T,T);}
+  }
+}
+
+/* ---------- 상태 ---------- */
+let state='start';
+const P={x:7*T+8,y:42*T+10,dir:1,anim:0,moving:false};
+const goat={x:29*T+8,y:33*T+8,hx:29*T+8,hy:33*T+8,face:1,t:0};
+const trail=[];
+const F={};          // 선택/진행 플래그
+const expl=new Uint8Array(W*H);
+let landTotal=0;for(let i=0;i<W*H;i++)if(map[i]!==2)landTotal++;
+let landSeen=0,restT=0;
+const keys={};
+const DEX=[
+ {id:'basalt',ic:'🪨',n:'수다쟁이 현무암',d:'돌담 속에서 사는 돌. 천 년 동안 아무도 말을 걸어주지 않아 심심했다.'},
+ {id:'dol',ic:'🗿',n:'돌하르방',d:'섬의 불씨를 기억하는 수호석. 코를 만지면 소원이 이루어진다는 소문.'},
+ {id:'goat',ic:'🐐',n:'장난꾸러기 흑염소',d:'지름길을 아는 길잡이. 감귤 냄새라면 어디서든 맡는다.'},
+ {id:'reed',ic:'🌾',n:'은빛 억새',d:'오름의 바람을 따라 물결치는 풀. 바람의 방향이 곧 길이다.'},
+ {id:'orange',ic:'🍊',n:'감귤나무',d:'돌담 안쪽 작은 과수원. 겨울이면 섬 전체가 주황빛으로 물든다.'},
+ {id:'hydra',ic:'💠',n:'돌담 수국',d:'현무암 틈에서 피어나는 보랏빛 꽃. 여름 제주의 상징.'},
+ {id:'lamp',ic:'🏮',n:'신의 등불',d:'꺼졌던 불씨가 되살아난 문. 제주의 기억이 이곳에서 이어진다.'},
+ {id:'tea',ic:'🍵',n:'식지 않는 찻잔',d:'벤치 위의 찻잔은 언제나 따뜻하다. 주인은 아직 알 수 없다. (숨겨진 사건)'}
+];
+const got=new Set();
+const Q=[{k:'s1',t:'돌담 속 현무암에게 말 걸기'},{k:'s2',t:'돌하르방에게 불씨의 행방 묻기'},{k:'s3',t:'산굼부리 방면의 등불 문에 도착하기'}];
+function renderQuest(){
+  let h='';for(const q of Q)h+=`<li class="${F[q.k]?'done':''}">${F[q.k]?'☑':'☐'} ${q.t}</li>`;
+  if(F.rest)h+=`<li class="hid">✦ 숨겨진 사건: 식지 않는 찻잔의 주인을 찾아라</li>`;
+  $('ql').innerHTML=h;
+}
+function chat(msg,c=''){const d=document.createElement('div');d.textContent=msg;if(c)d.className=c;const el=$('chat');el.appendChild(d);while(el.children.length>4)el.removeChild(el.firstChild);}
+let tt;function toast(m,ms=2600){const e=$('toast');e.textContent=m;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),ms);}
+function discover(id){if(got.has(id))return;got.add(id);const d=DEX.find(x=>x.id===id);toast(`📖 도감 등록 · ${d.ic} ${d.n}`);chat(`[도감] ${d.n} 을(를) 발견했습니다. (${got.size}/${DEX.length})`,'g');}
+function renderDex(){$('grid').innerHTML=DEX.map(d=>`<div class="card ${got.has(d.id)?'on':''}"><div class="ic">${d.ic}</div><h5>${got.has(d.id)?d.n:'???'}</h5><p>${got.has(d.id)?d.d:'아직 발견하지 못했습니다.'}</p></div>`).join('');}
+function toggleDex(){if(state==='dex'){state='play';$('dex').style.display='none';}else if(state==='play'){renderDex();state='dex';$('dex').style.display='flex';}}
+
+/* ---------- 대화 ---------- */
+let dlg=null;
+function say(name,lines,opts={}){dlg={name,lines,idx:0,choices:opts.choices,onEnd:opts.onEnd};state='dlg';renderDlg();}
+function renderDlg(){
+  const d=dlg,last=d.idx>=d.lines.length-1,el=$('dlg');
+  let h=`<b>${d.name}</b><p>${d.lines[d.idx]}</p>`;
+  if(last&&d.choices)h+=d.choices.map((c,i)=>`<button data-i="${i}">${i+1}. ${c.label}</button>`).join('');else h+='<em>Space ▶</em>';
+  el.innerHTML=h;el.style.display='block';
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+}
+function closeDlg(){$('dlg').style.display='none';state='play';}
+function advance(){const d=dlg;if(d.idx<d.lines.length-1){d.idx++;renderDlg();return;}if(d.choices)return;closeDlg();d.onEnd&&d.onEnd();}
+function pick(i){const d=dlg;if(!d||!d.choices||!d.choices[i]||d.idx<d.lines.length-1)return;const c=d.choices[i];closeDlg();c.run&&c.run();}
+
+const N_STONE='돌담 속 현무암',N_DOL='돌하르방',N_GOAT='흑염소';
+function talkStone(){
+  if(F.s1){say(N_STONE,['불씨는 돌하르방이 기억하고 있어. 길을 따라 동쪽으로 가 봐.']);return;}
+  discover('basalt');
+  say(N_STONE,['…쉿. 돌이 말한다고 놀라지 마. 천 년 동안 아무도 안 물어봐서 심심했거든.','너, 육지에서 왔지? 숨소리에 바다 건너온 냄새가 나.','산굼부리 쪽 언덕에서 신의 등불이 꺼졌어. 이 섬의 기억이 하나둘 사라지고 있다고. 도와줄래?'],
+  {choices:[
+    {label:'불씨를 찾으러 가겠다',run:()=>{F.brave=1;F.s1=1;renderQuest();chat('[임무] 돌담 속 현무암에게 말 걸기 완료','y');say(N_STONE,['좋아. 겁 없는 여행자는 오랜만이야. 길을 따라가면 돌하르방이 있어.']);}},
+    {label:'돌이 말하다니… 믿기 어렵다',run:()=>{F.doubt=1;F.s1=1;renderQuest();chat('[임무] 돌담 속 현무암에게 말 걸기 완료','y');say(N_STONE,['의심해도 좋아. 의심하는 여행자가 제일 멀리 가니까. 돌하르방을 찾아가 봐.']);}}
+  ]});
+}
+function talkDol(){
+  if(!F.s1){say(N_DOL,['(돌은 눈을 뜨지 않는다. 먼저 돌담 속 친구에게 사정을 들어야 할 것 같다.)']);return;}
+  if(F.s2){say(N_DOL,['동쪽 오름 아래, 등불 문으로 가거라. 바람이 길을 알려줄 것이다.']);return;}
+  discover('dol');
+  const L=['…내 코를 만져 본 사람은 많았지만, "왜 이 섬에 등불이 있느냐"고 물어본 사람은 네가 처음이구나.','불씨는 사라진 게 아니다. 등불 문 아래에서 잠들어 있지. 억새가 눕는 쪽으로 걸어가거라.'];
+  if(F.goat)L.push('…흑염소 녀석이 같이 왔구나. 저 녀석이 지름길을 안다고 했지? 믿어도 좋다. 감귤만 준다면.');
+  else if(F.goatNo)L.push('길에서 흑염소를 만났거든 감귤 한 쪽쯤 나눠 주어라. 섬에서 가장 오래 살아남는 법이다.');
+  say(N_DOL,L,{onEnd:()=>{F.s2=1;renderQuest();chat('[임무] 돌하르방에게 불씨의 행방 묻기 완료','y');}});
+}
+function talkGoat(){
+  discover('goat');
+  if(F.goat){say(N_GOAT,['메에~ (앞장서서 가볍게 뛴다)']);return;}
+  say(N_GOAT,['메에~ (눈을 가늘게 뜬다) 너 주머니에 감귤 있지?','…아니라고? 거짓말. 냄새가 나는데.'],
+  {choices:[
+    {label:'감귤을 나눠준다',run:()=>{F.goat=1;F.goatNo=0;chat('[동료] 흑염소가 여행에 합류했습니다.','y');toast('🐐 여행 동료 합류 · 흑염소');say(N_GOAT,['메에! (꼬리를 흔든다) 좋아, 따라와. 돌하르방이 숨겨둔 지름길을 알려줄게.']);}},
+    {label:'모른 척 지나간다',run:()=>{F.goatNo=1;say(N_GOAT,['치. 나중에 후회할걸.']);}}
+  ]});
+}
+function interact(){
+  const dist=(x,y)=>Math.hypot(P.x-x,P.y-6-y);
+  const c=[[dist(STONE.x*T+8,STONE.y*T+8),talkStone],[dist(DOL.x*T+8,DOL.y*T+8),talkDol],[dist(goat.x,goat.y),talkGoat]].sort((a,b)=>a[0]-b[0])[0];
+  if(c[0]<30)c[1]();
+}
+function startRest(){
+  if(F.rest||Math.hypot(P.x-(BENCH.x+1)*T,P.y-(BENCH.y*T+14))>34)return;
+  restT=.01;toast('☕ 벤치에 앉아 쉬는 중… 움직이면 취소',3000);
+}
+function endGame(){
+  state='end';discover('lamp');
+  const a=F.brave?'두려움 없이':'의심을 품은 채로';
+  const b=F.goat?'감귤 향기를 나눈 흑염소와 함께':'홀로';
+  const c=F.rest?' 길가 벤치에서 식지 않는 찻잔의 온기를 기억한 그는, 훗날 "쉬어 가는 자"라 불렸다.':' 서두른 걸음 탓에 길가의 찻잔은 끝내 보지 못했다.';
+  $('myth').textContent=`${a} 돌담의 속삭임을 따라 걸은 여행자가 ${b} 등불 문 앞에 섰다. 꺼졌던 불씨가 발끝에서 되살아났고, 섬은 그의 이름을 지도에 한 줄 적어 넣었다.${c}`;
+  $('stat').textContent=`탐험도 ${(landSeen/landTotal*100).toFixed(1)}% · 도감 ${got.size}/${DEX.length} · 다음 지역: 다랑쉬오름 — 사라진 달`;
+  $('end').style.display='flex';
+}
+
+/* ---------- 입력 ---------- */
+addEventListener('keydown',e=>{
+  const k=e.key.toLowerCase();
+  if(['arrowup','arrowdown','arrowleft','arrowright',' ','tab'].includes(k))e.preventDefault();
+  if(state==='start'){if(k==='enter'||k===' ')startGame();return;}
+  if(state==='end')return;
+  if(k==='tab'||k==='b'){toggleDex();return;}
+  if(state==='dex'){if(k==='escape')toggleDex();return;}
+  if(state==='dlg'){if(k===' '||k==='enter'||k==='e')advance();else if(k==='1'||k==='2')pick(+k-1);return;}
+  keys[k]=true;
+  if((k===' '||k==='e'||k==='enter')&&!e.repeat)interact();
+  if(k==='r')startRest();
+});
+addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=false;});
+$('gobtn').onclick=startGame;
+function startGame(){if(state!=='start')return;state='play';$('start').style.display='none';
+  chat('[시스템] 제주의 기억이 흩어졌습니다.');chat('[시스템] 길을 따라 걸으며 안개 속 제주를 밝혀 보세요.','y');}
+
+/* ---------- 업데이트 ---------- */
+const hit=(x,y)=>solid(x-4,y)||solid(x+4,y)||solid(x-4,y-4)||solid(x+4,y-4);
+function update(dt,t){
+  if(state==='play'){
+    const L=keys.arrowleft||keys.a,R=keys.arrowright||keys.d,U=keys.arrowup||keys.w,D=keys.arrowdown||keys.s;
+    let dx=(R?1:0)-(L?1:0),dy=(D?1:0)-(U?1:0);
+    P.moving=!!(dx||dy);
+    if(P.moving){
+      const m=Math.hypot(dx,dy);dx/=m;dy/=m;const sp=(keys.shift?1.7:1)*56;
+      const nx=P.x+dx*sp*dt;if(!hit(nx,P.y))P.x=nx;
+      const ny=P.y+dy*sp*dt;if(!hit(P.x,ny))P.y=ny;
+      if(Math.abs(dx)>Math.abs(dy))P.dir=dx<0?2:3;else P.dir=dy<0?1:0;
+      P.anim+=dt*(keys.shift?12:8);
+      const lt=trail[trail.length-1];if(!lt||Math.hypot(lt[0]-P.x,lt[1]-P.y)>5){trail.push([P.x,P.y]);if(trail.length>40)trail.shift();}
+      if(restT>0){restT=0;toast('쉬기를 멈췄습니다.',900);}
+    }
+    // 쉬기
+    if(restT>0){restT+=dt;if(restT>2.6){restT=0;F.rest=1;discover('tea');renderQuest();toast('✦ 숨겨진 사건 발견 · 식지 않는 찻잔',3400);chat('[숨겨진 퀘스트] 벤치 위의 찻잔이 아직 따뜻합니다…','y');}}
+    // 발견
+    const tx=P.x/T|0,ty=(P.y-2)/T|0;
+    if(at(tx,ty)===5)discover('reed');
+    for(let dy2=-2;dy2<=2;dy2++)for(let dx2=-2;dx2<=2;dx2++){const v=at(tx+dx2,ty+dy2);if(v===4)discover('orange');if(v===7)discover('hydra');}
+    // 도착
+    if(F.s2&&!F.s3&&Math.hypot(P.x-GATE.x*T,P.y-(GATE.y*T+8))<22){F.s3=1;renderQuest();endGame();}
+    else if(!F.s2&&Math.hypot(P.x-GATE.x*T,P.y-(GATE.y*T+8))<22&&!F.warn){F.warn=1;toast('🏮 등불은 아직 잠들어 있다… 먼저 돌하르방을 만나야 한다.',3200);}
+  }
+  // 염소
+  goat.t+=dt;
+  if(F.goat){const tg=trail[Math.max(0,trail.length-6)]||[P.x-10,P.y];const dx=tg[0]-goat.x,dy=tg[1]-goat.y,d=Math.hypot(dx,dy);
+    if(d>3){const sp=Math.min(d*3,70)*dt;goat.x+=dx/d*sp;goat.y+=dy/d*sp;if(Math.abs(dx)>1)goat.face=dx<0?-1:1;}
+  }else{
+    const tx=goat.hx+Math.sin(goat.t*.4)*18,ty=goat.hy+Math.cos(goat.t*.3)*8;const dx=tx-goat.x,dy=ty-goat.y;
+    goat.x+=dx*dt*.6;goat.y+=dy*dt*.6;if(Math.abs(dx)>.3)goat.face=dx<0?-1:1;
+  }
+  // 안개 걷기
+  const ptx=P.x/T,pty=P.y/T,r=7;let ch=false;
+  for(let y=Math.max(0,Math.floor(pty-r));y<=Math.min(H-1,Math.ceil(pty+r));y++)for(let x=Math.max(0,Math.floor(ptx-r));x<=Math.min(W-1,Math.ceil(ptx+r));x++){
+    if(!expl[y*W+x]&&(x+.5-ptx)**2+(y+.5-pty)**2<=r*r){expl[y*W+x]=1;ch=true;if(map[y*W+x]!==2)landSeen++;}}
+  if(ch){drawMini();const p=landSeen/landTotal*100;$('expb').style.width=p+'%';$('expt').textContent=`탐험도 ${p.toFixed(2)}%`;}
+}
+
+/* ---------- 미니맵 ---------- */
+const mm=$('mm'),mx=mm.getContext('2d'),mimg=mx.createImageData(W,H);
+const MC={0:[106,166,62],1:[201,163,102],2:[43,132,179],3:[68,68,76],4:[47,107,42],5:[216,200,154],6:[138,122,102],7:[139,111,196],8:[138,90,58],9:[200,180,120]};
+function drawMini(){
+  for(let i=0;i<W*H;i++){const o=i*4;if(!expl[i]){mimg.data[o]=10;mimg.data[o+1]=18;mimg.data[o+2]=26;mimg.data[o+3]=255;}else{const c=MC[map[i]];mimg.data[o]=c[0];mimg.data[o+1]=c[1];mimg.data[o+2]=c[2];mimg.data[o+3]=255;}}
+  mx.putImageData(mimg,0,0);
+}
+
+/* ---------- 스프라이트 ---------- */
+function drawPlayer(c,x,y,dir,fr,moving){
+  x=Math.round(x);y=Math.round(y);
+  c.fillStyle='rgba(0,0,0,.28)';c.beginPath();c.ellipse(x,y,6,2.5,0,0,7);c.fill();
+  const st=moving?(Math.floor(fr)%2):0;
+  c.fillStyle='#2d3040';c.fillRect(x-3,y-4,3,4-(st?1:0));c.fillRect(x,y-4,3,4-(st?0:1));
+  c.fillStyle='#b8bcc8';c.fillRect(x-4,y-10,8,6);
+  c.fillStyle='#35566f';
+  if(dir===1)c.fillRect(x-3,y-10,6,6);else if(dir===2)c.fillRect(x+1,y-10,4,6);else if(dir===3)c.fillRect(x-5,y-10,4,6);
+  if(dir===1){c.fillStyle='#7aa0bd';c.fillRect(x-1,y-9,2,4);c.fillStyle='#e8f1f7';c.fillRect(x+2,y-8,1,3);}
+  c.fillStyle='#9ea3b2';c.fillRect(x-5,y-9,1,4);c.fillRect(x+4,y-9,1,4);
+  c.fillStyle='#f0c9a0';c.fillRect(x-3,y-15,6,5);
+  c.fillStyle='#2b2025';
+  if(dir===1)c.fillRect(x-3,y-16,6,6);else{c.fillRect(x-3,y-16,6,2);c.fillRect(x-4,y-15,1,3);c.fillRect(x+3,y-15,1,3);if(dir===2)c.fillRect(x+2,y-15,2,4);if(dir===3)c.fillRect(x-4,y-15,2,4);}
+  c.fillStyle='#2b2025';
+  if(dir===0){c.fillRect(x-2,y-12,1,1);c.fillRect(x+1,y-12,1,1);}else if(dir===2)c.fillRect(x-3,y-12,1,1);else if(dir===3)c.fillRect(x+2,y-12,1,1);
+}
+function drawGoat(c,x,y,face,t,follow){
+  x=Math.round(x);y=Math.round(y);const b=Math.round(Math.sin(t*(follow?9:3))*.8);
+  c.fillStyle='rgba(0,0,0,.28)';c.beginPath();c.ellipse(x,y,7,2.5,0,0,7);c.fill();
+  c.save();c.translate(x,y);c.scale(face,1);
+  c.fillStyle='#16161a';c.fillRect(-6,-9+b,11,6);
+  c.fillRect(-6,-3,2,3);c.fillRect(-2,-3,2,3);c.fillRect(2,-3,2,3);
+  c.fillRect(4,-12+b,5,5);c.fillRect(-7,-9+b,2,2);
+  c.fillStyle='#d8d0c0';c.fillRect(5,-14+b,1,3);c.fillRect(8,-14+b,1,3);
+  c.fillStyle='#ffe27a';c.fillRect(7,-10+b,1,1);
+  c.fillStyle='#e9e2d4';c.fillRect(8,-7+b,1,2);
+  c.restore();
+}
+function drawStone(c,t){
+  const bx=STONE.x*T,by=STONE.y*T;
+  c.fillStyle='#2e2e35';c.fillRect(bx+1,by+1,14,14);c.fillStyle='#454550';c.fillRect(bx+2,by+1,12,3);c.fillStyle='#6fa047';c.fillRect(bx+3,by,5,2);c.fillRect(bx+10,by+1,3,1);
+  if((t%3200)>160){c.fillStyle='#ffd54a';c.fillRect(bx+4,by+7,2,3);c.fillRect(bx+10,by+7,2,3);c.fillStyle='rgba(255,213,74,.25)';c.fillRect(bx+3,by+6,4,5);c.fillRect(bx+9,by+6,4,5);}
+  c.fillStyle='#1b1b20';c.fillRect(bx+6,by+11,4,1);
+}
+function drawDol(c,px,py){
+  c.fillStyle='rgba(0,0,0,.28)';c.beginPath();c.ellipse(px,py,7,2.5,0,0,7);c.fill();
+  c.fillStyle='#8b8679';c.fillRect(px-5,py-8,10,8);c.fillStyle='#9d988b';c.fillRect(px-4,py-15,8,8);
+  c.fillStyle='#74705f';c.fillRect(px-6,py-18,12,4);c.fillRect(px-4,py-20,8,2);
+  c.fillStyle='#222';c.fillRect(px-3,py-12,2,2);c.fillRect(px+1,py-12,2,2);c.fillStyle='#6d6a5d';c.fillRect(px-1,py-10,2,3);
+  c.fillStyle='#7d786b';c.fillRect(px-4,py-6,8,2);c.fillStyle='#5b5a50';c.fillRect(px-1,py-4,2,3);
+}
+function drawTree(c,tx,ty,t){
+  const px=tx*T+8,py=ty*T+16;
+  c.fillStyle='rgba(0,0,0,.25)';c.beginPath();c.ellipse(px,py-1,8,3,0,0,7);c.fill();
+  c.fillStyle='#6b4a2b';c.fillRect(px-1.5,py-7,3,7);
+  const sw=Math.sin(t/900+tx)*.5;
+  c.fillStyle='#2f6e2c';c.beginPath();c.arc(px+sw,py-13,9,0,7);c.fill();
+  c.fillStyle='#3f8a37';c.beginPath();c.arc(px-3+sw,py-15,5,0,7);c.fill();c.beginPath();c.arc(px+3+sw,py-12,5,0,7);c.fill();
+  c.fillStyle='#f5a623';for(let i=0;i<4;i++){c.fillRect(px-6+hs(tx,ty,i)*12|0,py-19+hs(tx,ty,i+9)*10|0,2,2);}
+}
+function drawHouse(c){
+  const hx=HOUSE.x*T,hy=HOUSE.y*T;
+  c.fillStyle='rgba(0,0,0,.25)';c.fillRect(hx-2,hy+44,84,5);
+  for(let r=0;r<4;r++)for(let q=0;q<10;q++){c.fillStyle=((q+r)%3===0)?'#3b3b42':((q+r)%3===1)?'#4a4a52':'#33333a';c.fillRect(hx+q*8,hy+24+r*6,8,6);}
+  c.fillStyle='#5a3a22';c.fillRect(hx+30,hy+30,14,18);c.fillStyle='#3a2414';c.fillRect(hx+36,hy+30,1,18);
+  c.fillStyle='#ffd88a';c.fillRect(hx+52,hy+30,12,10);c.fillStyle='#5a3a22';c.fillRect(hx+57,hy+30,1,10);c.fillRect(hx+52,hy+34,12,1);
+  c.fillStyle='#c8a45a';c.beginPath();c.moveTo(hx-5,hy+26);c.lineTo(hx+12,hy+3);c.lineTo(hx+68,hy+3);c.lineTo(hx+85,hy+26);c.closePath();c.fill();
+  for(let i=0;i<6;i++){c.fillStyle=i%2?'#a8853f':'#d8b86a';c.fillRect(hx-5+i*2,hy+8+i*3,90-i*4,1);}
+  c.fillStyle='#7a5a2a';c.fillRect(hx+10,hy+2,60,2);
+  c.fillStyle='#6a4a2a';c.fillRect(hx+2,hy+42,6,6);c.fillRect(hx+9,hy+44,5,4);
+}
+function drawGate(c,t){
+  const y0=10*T;
+  c.fillStyle='rgba(0,0,0,.25)';c.fillRect(46*T+4,y0-1,6,3);c.fillRect(49*T+4,y0-1,6,3);
+  c.fillStyle='#6b4a2b';c.fillRect(46*T+6,y0-38,4,38);c.fillRect(49*T+6,y0-38,4,38);c.fillStyle='#8a6038';c.fillRect(46*T+6,y0-38,1,38);c.fillRect(49*T+6,y0-38,1,38);
+  c.fillRect(46*T+3,y0-38,52,4);c.fillStyle='#caa96a';for(let i=0;i<10;i++)c.fillRect(46*T+8+i*4,y0-38,2,4);
+  const sw=Math.sin(t/700)*1.5;
+  const rb=['#c9d6f0','#f0c9d6','#d6f0c9'];
+  for(let i=0;i<3;i++){c.fillStyle=rb[i];c.fillRect(46*T+8+sw/2,y0-34+i*0,2,10+i*3);c.fillRect(49*T+2+sw/2,y0-34,2,9+i*3);}
+  const lx=48*T,ly=y0-26;
+  c.fillStyle='#caa96a';c.fillRect(lx-0.5,y0-34,1,5);
+  const gl=.75+Math.sin(t/300)*.15;
+  c.fillStyle=`rgba(255,238,170,${gl})`;c.beginPath();c.arc(lx,ly,6,0,7);c.fill();
+  c.fillStyle='#fff7d8';c.beginPath();c.arc(lx,ly,3.5,0,7);c.fill();
+  c.fillStyle='#f4b6c8';for(let i=0;i<5;i++){const a=i*1.2566;c.fillRect(lx+Math.cos(a)*5-1,ly+Math.sin(a)*5-1,2,2);}
+}
+function drawBench(c,t){
+  const bx=BENCH.x*T,by=BENCH.y*T;
+  c.fillStyle='rgba(0,0,0,.25)';c.fillRect(bx,by+13,32,3);
+  c.fillStyle='#8a5a33';c.fillRect(bx,by+5,32,5);c.fillStyle='#a8723f';c.fillRect(bx,by+5,32,2);c.fillStyle='#5a3a22';c.fillRect(bx+3,by+10,3,5);c.fillRect(bx+26,by+10,3,5);
+  c.fillStyle='#f4f0e6';c.fillRect(bx+22,by+2,4,3);c.fillStyle='#fff';
+  for(let i=0;i<3;i++){const p=((t/900)+i*.33)%1;c.fillStyle=`rgba(255,255,255,${.7*(1-p)})`;c.fillRect(bx+23+Math.sin(t/300+i)*1.5,by+1-p*9,1.5,2);}
+}
+function drawMark(c,x,y,t,ch){c.font='bold 11px sans-serif';c.textAlign='center';c.lineWidth=3;c.strokeStyle='#3a2a10';c.fillStyle='#ffe34d';const yy=y-Math.abs(Math.sin(t/260))*3;c.strokeText(ch,x,yy);c.fillText(ch,x,yy);}
+
+/* ---------- 렌더 ---------- */
+const fc=document.createElement('canvas'),FW=Math.ceil(VW/T)+3,FH=Math.ceil(VH/T)+3;fc.width=FW;fc.height=FH;
+const fx=fc.getContext('2d'),fimg=fx.createImageData(FW,FH);
+const parts=[];for(let i=0;i<26;i++)parts.push({a:Math.random()*7,r:4+Math.random()*16,y:Math.random(),s:.12+Math.random()*.25});
+function render(t){
+  ctx.imageSmoothingEnabled=false;
+  const camX=Math.round(Math.max(0,Math.min(W*T-VW,P.x-VW/2))),camY=Math.round(Math.max(0,Math.min(H*T-VH,P.y-VH/2)));
+  ctx.drawImage(ground,camX,camY,VW,VH,0,0,VW,VH);
+  ctx.save();ctx.translate(-camX,-camY);
+  const x0=Math.max(0,camX/T|0),x1=Math.min(W-1,(camX+VW)/T+1|0),y0=Math.max(0,camY/T|0),y1=Math.min(H-1,(camY+VH)/T+2|0);
+  const ents=[];
+  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+    const v=map[y*W+x];
+    if(v===2&&hs(x,y,9)>.55){const ox=((t*.012+hs(x,y,8)*16)%16);ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(x*T+ox-3,y*T+4+(hs(x,y,7)*8|0),6,1);}
+    else if(v===5){
+      for(let i=0;i<5;i++){const bx=x*T+2+i*3,h=9+hs(x,y,i)*4,sw=Math.sin(t/500+x*.7+i)*1.6;
+        ctx.strokeStyle='#d9c991';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(bx,y*T+16);ctx.lineTo(bx+sw,y*T+16-h);ctx.stroke();
+        ctx.fillStyle='#f7f0e0';ctx.fillRect(bx+sw-1,y*T+16-h-1,2,3);}
+    }else if(v===4)ents.push([(y+1)*T,()=>drawTree(ctx,x,y,t)]);
+  }
+  ents.push([(HOUSE.y+HOUSE.h)*T,()=>drawHouse(ctx)]);
+  ents.push([(STONE.y+1)*T-1,()=>{drawStone(ctx,t);if(!F.s1)drawMark(ctx,STONE.x*T+8,STONE.y*T-3,t,'?');}]);
+  ents.push([(DOL.y+1)*T,()=>{drawDol(ctx,DOL.x*T+8,(DOL.y+1)*T);if(F.s1&&!F.s2)drawMark(ctx,DOL.x*T+8,DOL.y*T-12,t,'!');}]);
+  ents.push([goat.y,()=>{drawGoat(ctx,goat.x,goat.y,goat.face,goat.t,!!F.goat);if(!got.has('goat'))drawMark(ctx,goat.x,goat.y-17,t,'?');}]);
+  ents.push([P.y,()=>drawPlayer(ctx,P.x,P.y,P.dir,P.anim,P.moving)]);
+  ents.push([(BENCH.y+1)*T,()=>drawBench(ctx,t)]);
+  ents.push([10*T,()=>drawGate(ctx,t)]);
+  // 등불 문 마법진 (바닥)
+  const gx=GATE.x*T,gy=GATE.y*T+8,pul=.5+Math.sin(t/400)*.2;
+  ctx.strokeStyle=`rgba(255,214,120,${.6+pul*.4})`;ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(gx,gy,18,7,0,0,7);ctx.stroke();
+  ctx.beginPath();ctx.ellipse(gx,gy,11,4.2,0,0,7);ctx.stroke();
+  ctx.fillStyle=`rgba(255,214,120,${.12+pul*.1})`;ctx.beginPath();ctx.ellipse(gx,gy,18,7,0,0,7);ctx.fill();
+  ents.sort((a,b)=>a[0]-b[0]);for(const e of ents)e[1]();
+  // 등불 파티클
+  for(const p of parts){const f=(p.y+t*p.s/1000)%1;const px=gx+Math.cos(p.a+t/1500)*p.r,py=gy-f*60;ctx.fillStyle=`rgba(255,226,140,${(1-f)*.9})`;ctx.fillRect(px,py,1.5,1.5);}
+  // 등불 광원 (가산)
+  ctx.globalCompositeOperation='lighter';
+  const gr=ctx.createRadialGradient(gx,10*T-26,2,gx,10*T-26,60);gr.addColorStop(0,'rgba(255,200,110,.45)');gr.addColorStop(1,'rgba(255,200,110,0)');
+  ctx.fillStyle=gr;ctx.fillRect(gx-70,10*T-90,140,140);
+  ctx.globalCompositeOperation='source-over';
+  ctx.restore();
+  // 석양 톤
+  const sg=ctx.createLinearGradient(0,0,0,VH);sg.addColorStop(0,'rgba(255,150,80,.22)');sg.addColorStop(.6,'rgba(255,190,110,.08)');sg.addColorStop(1,'rgba(70,40,110,.2)');
+  ctx.fillStyle=sg;ctx.fillRect(0,0,VW,VH);
+  // 안개 지도
+  const tx0=Math.floor(camX/T)-1,ty0=Math.floor(camY/T)-1,ptx=P.x/T,pty=P.y/T;
+  for(let j=0;j<FH;j++)for(let i=0;i<FW;i++){
+    const tx=tx0+i,ty=ty0+j;let a;
+    if(tx<0||ty<0||tx>=W||ty>=H)a=1;else if(!expl[ty*W+tx])a=.97;else a=((tx+.5-ptx)**2+(ty+.5-pty)**2>72)?.45:0;
+    const o=(j*FW+i)*4;fimg.data[o]=12;fimg.data[o+1]=16;fimg.data[o+2]=28;fimg.data[o+3]=a*255;}
+  fx.putImageData(fimg,0,0);
+  ctx.imageSmoothingEnabled=true;ctx.drawImage(fc,tx0*T-camX,ty0*T-camY,FW*T,FH*T);ctx.imageSmoothingEnabled=false;
+  // 비네팅
+  const vg=ctx.createRadialGradient(VW/2,VH/2,VH*.45,VW/2,VH/2,VH*.95);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.5)');
+  ctx.fillStyle=vg;ctx.fillRect(0,0,VW,VH);
+  // 미니맵 위치 표시 (CSS 캔버스 위에 그림)
+  mx.putImageData(mimg,0,0);
+  if(Math.floor(t/400)%2===0){mx.fillStyle='#ff3b3b';mx.fillRect(P.x/T-1.5,P.y/T-1.5,3,3);}
+}
+
+let last=performance.now();
+function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;update(dt,now);render(now);requestAnimationFrame(loop);}
+renderQuest();drawMini();requestAnimationFrame(loop);
+// 디버그/스크린샷용 훅
+window.__jeju={P,F,goat,teleport:(x,y)=>{P.x=x*T+8;P.y=y*T+8;},get state(){return state;},start:startGame};
+</script>
+</body>
+</html>

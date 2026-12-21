@@ -48,7 +48,7 @@ function confirmNew(){const m=el('div','position:fixed;inset:0;z-index:60;backgr
   m.innerHTML=`<div style="width:min(380px,88vw);background:linear-gradient(#5a3a1a,#3a2410);border:3px solid #ffd35a;border-radius:20px;padding:22px;color:#fff7e6;font:16px/1.7 Malgun Gothic,sans-serif;text-align:center"><div style="font-weight:800;font-size:19px;color:#ffd35a">⚠ 처음부터 다시 시작할까요?</div><div style="margin:8px 0 14px">저장된 진행은 처음 상태로 돌아가요.<br><span style="font-size:13px;color:#e8d8b8">(이전 저장은 백업 칸에 따로 보관돼요)</span></div><button class="fbtn" id="cY" style="font-size:17px">네, 새로 시작</button><button class="fbtn" id="cN" style="font-size:17px;background:linear-gradient(#e8e0d0,#b9ab90);box-shadow:0 5px 0 #6d6250">취소 (이어하기로 돌아가기)</button></div>`;
   document.body.appendChild(m);m.querySelector('#cN').onclick=()=>m.remove();
   m.querySelector('#cY').onclick=()=>{try{const raw=localStorage.getItem(QKEY);if(raw)localStorage.setItem(QKEY+'_backup_'+Date.now(),raw);localStorage.removeItem(QKEY);sessionStorage.setItem(OPEN_KEY_NEW,'1');}catch(e){}location.reload();};}
-function continueGame(){titleEl.style.display='none';fadeTo(1,500);setTimeout(()=>{flowRestore();ENV.tFreeze=(QS.c2>=3&&QS.c2<=5);window.__cine=null;GAME.phase='play';flowHud(true);tutBegin();renderQHud();fadeTo(0,700);toast('📖 이어서 시작해요',2000);},550);}
+function continueGame(){titleEl.style.display='none';fadeTo(1,500);setTimeout(()=>{flowRestore();ENV.tFreeze=c2Active()&&(QS.c2>=3&&QS.c2<=5);window.__cine=null;GAME.phase='play';flowHud(true);tutBegin();renderQHud();fadeTo(0,700);toast('📖 이어서 시작해요',2000);},550);}
 
 /* ---------------- 오프닝 ---------------- */
 const OP={i:0,t:0,on:false,sc:null,tm:0};
@@ -97,10 +97,14 @@ function beginNew(){titleEl.style.display='none';QS.started=false;startOpening()
 function tutBlock(){return GAME.phase!=='play'||(QS.tut>=1&&QS.tut<5);}
 function tutTarget(){const s=QS.tut;return s===1?TUT_A:s===2?TUT_B:s===3?TUT_C:s===4?CH_POS:null;}
 function tutText(){let t=false;try{t=touchOn();}catch(e){return null;}const s=QS.tut,d=tutTarget();if(!d)return null;const m=Math.round(Math.hypot(player.position.x-d[0],player.position.z-d[1]));
-  if(s===1)return[t?'조이스틱을 밀어 표시된 곳까지 걸어가 보세요':'WASD / 방향키로 표시된 곳까지 걸어가 보세요',`남은 거리 ${m}m`+(t?'':' · 땅을 마우스로 눌러도 이동해요')];
-  if(s===2)return[t?'「달리기」 버튼을 눌러 달리기 모드를 켜고 조이스틱으로 달려 보세요':'Shift 를 누른 채 달려서 다음 표시까지 가 보세요',tutRunT<1?`달리면서 도착해야 해요 · 남은 ${m}m`:`좋아요! 남은 ${m}m`];
+  const pd=SET.pad==='stick'?'조이스틱':'방향키';
+  if(s===1)return[t?pd+'로 표시된 곳까지 걸어가 보세요':'WASD / 방향키로 표시된 곳까지 걸어가 보세요',`남은 거리 ${m}m`+(t?'':' · 땅을 마우스로 눌러도 이동해요')];
+  if(s===2)return[t?'「달리기」 버튼을 켜고 '+pd+'로 달려 보세요':'Shift 를 누른 채 달려서 다음 표시까지 가 보세요',tutRunT<1?`달리면서 도착해야 해요 · 남은 ${m}m`:`좋아요! 남은 ${m}m`];
   if(s===3)return[t?'「점프」 버튼으로 통나무를 넘어가 보세요':'Space 로 점프해서 통나무를 넘어가 보세요',`통나무 건너편 표시까지 · 남은 ${m}m`];
   if(s===4){const near=m<4.5;return[near?(t?'「상호작용」 버튼으로 춘자 할망에게 말을 걸어 보세요':'E 키로 춘자 할망에게 말을 걸어 보세요'):'우물가의 춘자 할망에게 다가가 보세요',near?'바로 앞이에요!':`남은 거리 ${m}m`];}}
+function tutSkip(){if(GAME.phase!=='play'||QD.open||window.__mgActive||!(QS.tut>=1&&QS.tut<5))return;QS.tut=4;qsave();tutRunT=0;tutJumped=false;
+  const[sx,sz]=frontSpot(CH_POS[0],CH_POS[1],2.4),fc=Math.atan2(CH_POS[0]-sx,CH_POS[1]-sz);
+  mgTransition('','',()=>{player.position.set(sx,H(sx,sz),sz);floorY=H(sx,sz);jy=0;vy=0;window.__v.facing=fc;window.__v.yaw=fc;renderQHud();},()=>setTimeout(()=>talkChunja(),150));}
 function tutMarks(){const d=tutTarget();return QS.tut>=1&&QS.tut<5&&d?[[d[0],d[1],'●']]:null;}
 function tutBegin(){tutRunT=0;tutJumped=false;tutLastTxt='';if(tutBeacon)tutBeacon.visible=false;renderQHud();}
 function tutAdvance(){QS.tut++;qsave();SFX.ding();tutRunT=0;tutJumped=false;toast(['','','✔ 걷기 완료!','✔ 달리기 완료!','✔ 점프 완료! 이제 춘자 할망을 만나 볼까요?'][QS.tut]||'✔',2200);renderQHud();}
@@ -133,8 +137,8 @@ function flowUpdate(dt,t,sp,running,moving){
 
 /* ---------------- 퀘스트 목표 / 퀘스트창 ---------------- */
 function currentObjective(){const s=QS.stage;
-  if(QS.tut>=1&&QS.tut<5){const tx=tutText();return{head:'📖 기본 조작 안내 ('+Math.min(QS.tut,4)+'/4)',obj:tx?tx[0]:'',hint:tx?tx[1]:'',go:false};}
-  if(QS.stage>=4&&QS.tut>=5&&CH1_STOP_AT_GATE){try{return c2Objective();}catch(e){}}
+  if(QS.tut>=1&&QS.tut<5){const tx=tutText();return{head:'📖 기본 조작 안내 ('+Math.min(QS.tut,4)+'/4)',obj:tx?tx[0]:'',hint:tx?tx[1]:'',go:false,skip:true};}
+  if(c2Active()){try{return c2Objective();}catch(e){}}
   const n=QS.fp.reduce((a,b)=>a+b,0),H1='📜 제1장 · 사라진 장군이';
   if(s===0)return{head:H1,obj:'춘자 할망에게 말을 걸기',hint:'우물가의 노란 ! 표시',go:true};
   if(s===1)return{head:H1,obj:'농장으로 돌아가 장군이가 서 있던 자리 확인하기',hint:'농장 안쪽 ? 표시',go:true};
@@ -144,13 +148,16 @@ function currentObjective(){const s=QS.stage;
   if(s===5)return{head:H1,obj:'장군이와 함께 춘자 할망에게 돌아가기',hint:'',go:true};
   return null;}
 function chapterSteps(){const s=QS.stage,td=QS.tut>=5||s>=1,st=CH1_STOP_AT_GATE;
-  return[
-   {t:'제주에 온 첫날',d:'기본 조작(걷기·달리기·점프)을 익히고 춘자 할망을 만난다.',s:td?'done':'active'},
-   {t:'춘자 할망의 부탁',d:'우물가의 춘자 할망과 대화하고 퀘스트를 받는다.',s:s>=1?'done':td?'active':'lock',go:true},
-   {t:'장군이의 발자국',d:'농장에서 장군이의 자리를 확인하고 발자국 단서 3개를 찾는다.',s:s>=3?'done':s>=1?'active':'lock',go:true},
-   {t:'수상한 숲으로',d:'발자국을 따라 직접 숲 입구까지 걸어간다.',s:s>=4?'done':s>=3?'active':'lock',go:true},
-   {t:'숲속에서 장군이를 찾다',d:'숲 입구 근처에서 장군이를 찾아 말을 건다.',s:st?'lock':s>=5?'done':s>=4?'active':'lock',lockMsg:'🔒 다음 단계에서 이어져요.',go:!st},
-   {t:'말하는 흑염소',d:'장군이를 데리고 춘자 할망에게 돌아가 보상을 받는다.',s:st?'lock':s>=6?'done':s>=5?'active':'lock',lockMsg:'🔒 다음 단계에서 이어져요. (보상은 장군이를 구출한 뒤에 받아요)',go:!st}];}
+  const L=[
+   {ch:1,t:'제주에 온 첫날',d:'기본 조작(걷기·달리기·점프)을 익히고 춘자 할망을 만난다.',s:td?'done':'active'},
+   {ch:1,t:'춘자 할망의 부탁',d:'우물가의 춘자 할망과 대화하고 퀘스트를 받는다.',s:s>=1?'done':td?'active':'lock',go:true},
+   {ch:1,t:'장군이의 발자국',d:'농장에서 장군이의 자리를 확인하고 발자국 단서 3개를 찾는다.',s:s>=3?'done':s>=1?'active':'lock',go:true},
+   {ch:1,t:'수상한 숲으로',d:'발자국을 따라 직접 숲 입구까지 걸어간다.',s:s>=4?'done':s>=3?'active':'lock',go:true},
+   {ch:1,t:'숲속에서 장군이를 찾다',d:'숲 입구 근처에서 장군이를 찾아 말을 건다.',s:st?'lock':s>=5?'done':s>=4?'active':'lock',lockMsg:'🔒 다음 단계에서 이어져요.',go:!st},
+   {ch:1,t:'말하는 흑염소',d:'장군이를 데리고 춘자 할망에게 돌아가 보상을 받는다.',s:st?'lock':s>=6?'done':s>=5?'active':'lock',lockMsg:'🔒 다음 단계에서 이어져요. (보상은 장군이를 구출한 뒤에 받아요)',go:!st}];
+  if(!CH2_READY)L.push({ch:2,t:'감귤밭의 수상한 삼촌',d:'',s:'lock',lockMsg:'🔒 준비 중인 챕터예요. 지금은 1장을 마치면 3장이 바로 열려요.'});
+  try{L.push(...ch3Steps());}catch(e){}
+  return L;}
 function chapterNote(){const c=el('div','position:fixed;left:50%;top:30%;transform:translate(-50%,-50%);background:linear-gradient(#5a3a1a,#3a2410);border:3px solid #ffd35a;border-radius:20px;padding:18px 28px;text-align:center;color:#fff7e6;font:17px/1.8 Malgun Gothic,sans-serif;z-index:40;box-shadow:0 0 40px rgba(255,200,80,.4);transition:opacity .6s');
   c.innerHTML='🌲 <b>숲 입구에 도착했다</b><br><span style="font-size:14px;color:#e8d8b8">장군이를 찾는 이야기는 다음 단계에서 이어져요.<br>(보상은 장군이를 구출한 뒤에 받아요)</span>';document.body.appendChild(c);setTimeout(()=>c.style.opacity=0,4200);setTimeout(()=>c.remove(),4900);flowSave();}
 
@@ -158,7 +165,7 @@ function chapterNote(){const c=el('div','position:fixed;left:50%;top:30%;transfo
 function frontSpot(tx,tz,r){const px=player.position.x,pz=player.position.z,base=Math.atan2(px-tx,pz-tz);for(let i=0;i<12;i++){const a=base+(i%2?1:-1)*Math.ceil(i/2)*.52;const x=tx+Math.sin(a)*r,z=tz+Math.cos(a)*r;if(!blocked(x,z))return[x,z];}return[tx+r,tz];}
 function questGo(){if(GAME.phase!=='play'||QD.open||window.__mgActive||MG.state!=='hub'||window.__frz)return;
   if(tutBlock()){toast('먼저 안내를 끝까지 따라가 보세요 🙂',1600);return;}
-  if(QS.stage>=4&&CH1_STOP_AT_GATE&&C2.built&&QS.c2<7)return c2Go();
+  if(c2Active()&&C2.built&&QS.c2<7)return c2Go();
   const s=QS.stage;let tg=null,act=null,r=2.4;
   if(s===0){tg=CH_POS;act=()=>talkChunja();}
   else if(s===1){tg=SPOT;act=()=>qAct([0,'q_spot']);}

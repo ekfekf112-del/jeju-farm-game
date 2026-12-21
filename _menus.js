@@ -19,7 +19,9 @@ function renderSet(){const wl=[['auto','🔄 자동'],['clear','☀️ 맑음'],
    +row('시간대 (지금 '+(Math.floor(CLK.hour)+'').padStart(2,'0')+'시)',[['7','🌅 아침'],['12','☀️ 낮'],['18','🌇 저녁'],['22','🌙 밤']].map(([h,l])=>b('hour',h,l,false)).join('')+b('flow','x',SET.timeFlow?'⏱ 시간 흐름: 켜짐':'⏸ 시간 멈춤',!SET.timeFlow))
    +row('그래픽 품질 (현재: '+Q_PRESETS[curQuality()].label+')',[['auto','자동'],['low','낮음'],['mid','보통'],['high','높음']].map(([k,l])=>b('quality',k,l,SET.quality===k)).join(''))
    +row('시점 (V 키로 바꿀 수 있어요)',[['auto','자동'],['chase','캐릭터 시점'],['wide','넓은 시점']].map(([k,l])=>b('cam',k,l,(SET.camMode||'auto')===k)).join(''))
-   +row('터치 조작 UI (조이스틱·버튼)',[['auto','자동'],['on','켜기'],['off','끄기']].map(([k,l])=>b('touch',k,l,SET.touch===k)).join(''))
+   +row('터치 조작 UI (방향키·버튼)',[['auto','자동'],['on','켜기'],['off','끄기']].map(([k,l])=>b('touch',k,l,SET.touch===k)).join(''))
+   +row('모바일 이동 방식',[['dpad','⬆ 방향키'],['stick','🕹 조이스틱']].map(([k,l])=>b('pad',k,l,(SET.pad||'dpad')===k)).join(''))
+   +row('배경음악',b('bgm','x',SET.bgm!==false?'🎵 켜짐':'🔇 꺼짐',SET.bgm!==false)+[['1','작게'],['2','보통'],['3','크게']].map(([k,l])=>b('vol',k,'🔊 '+l,(SET.bgmVol||2)==k)).join(''))
    +`<div style="margin:12px 0 4px;color:#e8c27a;font-size:13px">닉네임 (이 기기에만 저장)</div><input id="nickIn" maxlength="10" value="${PLAYER.nick||''}" placeholder="닉네임" style="padding:8px 10px;border-radius:10px;border:2px solid #e8c27a;font:14px Malgun Gothic,sans-serif;width:60%;box-sizing:border-box">
    <div style="margin-top:12px;font-size:11.5px;color:#b9a47a">플레이어 ID: ${PLAYER.id}</div>`;
   setB.querySelectorAll('button[data-a]').forEach(x=>{x.onclick=()=>{const a=x.dataset.a,v=x.dataset.v;
@@ -29,6 +31,9 @@ function renderSet(){const wl=[['auto','🔄 자동'],['clear','☀️ 맑음'],
     else if(a==='quality'){SET.quality=v;applyQuality();}
     else if(a==='cam'){SET.camMode=v;}
     else if(a==='touch'){SET.touch=v;applyTouchUI();}
+    else if(a==='pad'){SET.pad=v;applyPad();}
+    else if(a==='bgm'){bgmToggle();}
+    else if(a==='vol'){SET.bgmVol=+v;try{bgmApply();}catch(e){}}
     saveSettings();renderSet();};});
   const ni=setB.querySelector('#nickIn');ni.onkeydown=e=>e.stopPropagation();ni.onchange=()=>{nickSave(ni.value);toast('닉네임을 저장했어요 😊',1500);};
   ni.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')ni.blur();};ni.onkeyup=e=>e.stopPropagation();}
@@ -50,7 +55,7 @@ addEventListener('keydown',e=>{if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagNa
   else if(!e.repeat&&k==='i')menuToggle('inv');else if(!e.repeat&&k==='m')menuToggle('map');});
 {const head=mwrap.firstChild;head.style.cssText+=';display:flex;align-items:center;justify-content:space-between';head.innerHTML='<span>🗺️ 지도</span>';
  const g=document.createElement('button');g.textContent='⚙️';g.title='설정 (Esc)';g.style.cssText='border:0;background:#ffd36a;border-radius:12px;font-size:14px;cursor:pointer;min-width:34px;min-height:28px;padding:0 6px';g.onclick=()=>menuToggle('set');g.onkeydown=e=>e.preventDefault();head.appendChild(g);}
-document.getElementById('help').textContent='WASD/방향키 이동 · Shift 달리기 · Space 점프 · E 상호작용 · I 가방 · Q 퀘스트 · M 지도 · Esc 설정 · Z/C 시점 · 휠 줌';
+document.getElementById('help').textContent='WASD/방향키 이동 · Shift 달리기 · Space 점프 · E 상호작용 · I 가방 · Q 퀘스트 · M 지도 · Esc 설정 · N 음악 · Z/C 시점 · 휠 줌';
 /* 저장된 설정 적용 */
 if(SET.weather!=='auto'){ENV.wMode=SET.weather;ENV.weather=SET.weather;ENV.wLeft=999;}
 ENV.tFreeze=!SET.timeFlow;

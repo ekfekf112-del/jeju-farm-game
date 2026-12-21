@@ -77,7 +77,7 @@ function guideUpdate(dt,t){
   _v3.set(g.x,H(g.x,g.z)+1.8,g.z).project(camera);let sx=_v3.x,sy=_v3.y;const behind=_v3.z>1;
   if(behind){sx=-sx;sy=-sy;}
   if(!behind&&Math.abs(sx)<.9&&Math.abs(sy)<.86){gEdge.style.display='none';}
-  else{const m=Math.max(Math.abs(sx),Math.abs(sy))||1;let ex=sx/m*.88,ey=sy/m*.8;ex=Math.max(-.9,Math.min(.9,ex));ey=Math.max(-.8,Math.min(.8,ey));
+  else{const m=Math.max(Math.abs(sx),Math.abs(sy))||1;let ex=sx/m*.88,ey=sy/m*.8;ex=Math.max(-.9,Math.min(.9,ex));ey=Math.max(-.8,Math.min(document.body.classList.contains('touch')&&innerHeight<=480?.55:.8,ey));
     gEdge.style.display='block';gEdge.style.left=((ex*.5+.5)*innerWidth-40)+'px';gEdge.style.top=((-ey*.5+.5)*innerHeight-30)+'px';gEdge.style.width='80px';geA.style.transform=`rotate(${Math.atan2(ex,ey)}rad)`;geT.textContent=`${g.name} ${Math.round(d)}m`;}
 }
 /* 목적지 이름/거리 숫자만 갱신 (퀘스트창 안의 요소) */

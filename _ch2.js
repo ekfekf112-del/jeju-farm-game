@@ -1,5 +1,5 @@
 /* =====================================================================
-   제2장 — 밤마다 움직이는 돌하르방
+   제3장 — 밤마다 움직이는 돌하르방  (파일명·저장 키 QS.c2 는 기존 저장 호환을 위해 그대로 둠)
    (1) 춘자 할망 수락 → (2) 돌하르방 3개 조사 → (3) 밤 전환 → (4) 거리 유지 추적 → (5) 흔적 3개
    → (6) 석상 퍼즐 → (7) 숨겨진 문/비밀 공간 → (8) 보고 → (9) 보상 → (10) 다음 이야기 안내
    상태: QS.c2 (0 대기 · 1 조사 · 2 추적 · 3 흔적 · 4 퍼즐 · 5 비밀공간 · 6 보고 · 7 완료)
@@ -9,7 +9,7 @@ const C2={built:false,S:[],stat:[],D:null,clues:[],pil:[],door:null,inner:null,c
 const C2_WANT=[1,3,0];                    // 정답: ☀️ 동쪽 · 🌙 서쪽 · ⭐ 북쪽
 const C2_ICON=['☀️','🌙','⭐'],DIRN=['북쪽','동쪽','남쪽','서쪽'];
 const C2_CLUE=['해가 뜨는 쪽 — 동쪽을 가리키는 ☀️ 문양','달이 지는 쪽 — 서쪽을 가리키는 🌙 문양','북극성이 있는 쪽 — 북쪽을 가리키는 ⭐ 문양'];
-const c2Active=()=>QS.stage>=4&&QS.tut>=5;
+function c2Active(){return QS.stage>=6&&QS.tut>=5&&ch2Cleared();}   // 1장 완료(+2장 완료) 후 시작 · 다른 모듈이 로드 시점에 부르므로 함수 선언(호이스팅)
 
 function makeHareubang(){const g=new THREE.Group(),m=new THREE.MeshStandardMaterial({color:0x585553,roughness:.95,flatShading:false}),d=new THREE.MeshStandardMaterial({color:0x1d1b1b,roughness:.8});
   const body=new THREE.Mesh(new THREE.CylinderGeometry(.5,.66,1.35,16),m);body.position.y=.68;body.castShadow=true;g.add(body);
@@ -112,14 +112,14 @@ function ch2Act(n){const id=n[1];
       dialogue([{who:'narr',text:'(현무암 열쇠가 딸깍, 하고 돌아가며 안쪽 문이 아래로 스르르 내려갔다.)'},{who:'hero',text:'안쪽에 보물함이 있어!'}]);}
     else dialogue([{who:'narr',text:'(열쇠 구멍에 맞는 현무암 열쇠가 필요하다.)'}]);return true;}
   if(id==='c2_chest'){if(QS.c2chest)return true;QS.c2chest=1;QS.coins+=50;F.feed=Math.min(12,F.feed+6);qsave();SFX.fanfare&&SFX.fanfare();toast('🎁 보물함: 🪙 코인 50 · 🌾 먹이 +6',3200);
-    dialogue([{who:'narr',text:'(보물함 안에는 낡은 지도 한 장이 들어 있었다. 숲 안쪽으로 이어지는 길이 그려져 있다.)'},{who:'hero',text:'장군이가 간 길일지도 몰라… 다음 이야기에서 따라가 보자. (다음 단계에서 이어집니다)'}]);return true;}
+    dialogue([{who:'narr',text:'(보물함 안에는 낡은 지도 한 장이 들어 있었다. 숲 안쪽으로 이어지는 길이 그려져 있다.)'},{who:'hero',text:'장군이가 말한 "숲 깊은 곳의 문"으로 가는 길일지도 몰라… 다음 이야기에서 따라가 보자. (다음 단계에서 이어집니다)'}]);return true;}
   return false;}
 function puzzleSolved(){QS.c2=5;qsave();SFX.fanfare&&SFX.fanfare();toast('🔓 석상이 빛나며 바위 문이 열린다!',3200);C2.openT=0;C2.opening=true;c2Sync();renderQHud();}
 
 /* ---- 보고 / 보상 / 가게 ---- */
 function ch2Talk(){if(!c2Active())return false;const c=QS.c2;
   if(c===0){const acc=()=>{SFX.accept();QS.c2=1;qsave();toast('📜 퀘스트 수락: 밤마다 움직이는 돌하르방',3000);c2Sync();renderQHud();dialogue([{who:'halmang',text:'마을 광장 쪽에 있는 돌하르방 셋을 하나씩 살펴보렴. 어딘가 달라진 데가 있을 거야.'},{who:'halmang',text:'단서가 모이면 밤에 직접 확인해 보고. 조심하거라, 아가.'}]);};
-    dialogue([{who:'halmang',text:'…장군이만이 아니란다. 요즘 밤마다 마을 돌하르방이 자리를 옮긴다는 소문이 돌아.'},{who:'halmang',text:'숲으로 가는 길과 무슨 관계가 있을지도 모르지. 네가 한번 조사해 주겠니?',quest:{name:'밤마다 움직이는 돌하르방',goal:'마을의 돌하르방 3개 조사하기',reward:'🪙 코인 150 · ✨ 경험치 200 · 🍊 황금 감귤 ×1 · 🗝 현무암 열쇠 ×1 (챕터를 끝낸 뒤 받아요)<br>사용처: 코인=할망 가게에서 사료 구입 · 황금 감귤=염소에게 선물 · 열쇠=비밀 공간 안쪽 문',choices:0},choices:[{label:'수락',run:acc},{label:'나중에',run:()=>dialogue([{who:'halmang',text:'그래, 준비되면 다시 오렴.'}])}]}]);return true;}
+    dialogue([{who:'halmang',text:'장군이가 돌아와서 한시름 놓았구나. 그런데 이상한 일이 또 있단다. 요즘 밤마다 마을 돌하르방이 자리를 옮긴다는 소문이 돌아.'},{who:'halmang',text:'숲으로 가는 길과 무슨 관계가 있을지도 모르지. 네가 한번 조사해 주겠니?',quest:{name:'밤마다 움직이는 돌하르방',goal:'마을의 돌하르방 3개 조사하기',reward:'🪙 코인 150 · ✨ 경험치 200 · 🍊 황금 감귤 ×1 · 🗝 현무암 열쇠 ×1 (챕터를 끝낸 뒤 받아요)<br>사용처: 코인=할망 가게에서 사료 구입 · 황금 감귤=염소에게 선물 · 열쇠=비밀 공간 안쪽 문',choices:0},choices:[{label:'수락',run:acc},{label:'나중에',run:()=>dialogue([{who:'halmang',text:'그래, 준비되면 다시 오렴.'}])}]}]);return true;}
   if(c>=1&&c<=5){dialogue([{who:'halmang',text:['','돌하르방 셋을 차근차근 살펴보렴. 이상한 점이 하나쯤은 있을 거야.','밤에는 조심하고, 놓치지 말고 따라가 보거라.','북쪽 바깥에서 뭔가 찾았다고? 흔적을 더 살펴보거라.','돌에 새겨진 문양이 방향을 알려 주지 않을까?','비밀 장소를 찾았구나! 어서 안을 보고 와서 알려다오.'][c]}]);return true;}
   if(c===6){dialogue([{who:'hero',text:'할망, 북쪽 바깥 바위 속에 숨겨진 문이 있었어요. 돌하르방이 거기로 사라졌고요.'},{who:'halmang',text:'…그랬구나. 그곳은 옛날 마을 사람들이 소중한 걸 감춰 두던 곳이란다.'},{who:'halmang',text:'수고했다, 아가. 이건 약속한 보상이다. 현무암 열쇠로 그 안쪽 문을 열 수 있을 게야.'}],payC2);return true;}
   if(c===7){shopMenu();return true;}
@@ -127,7 +127,7 @@ function ch2Talk(){if(!c2Active())return false;const c=QS.c2;
 function payC2(){if(QS.c2>=7)return;QS.c2=7;QS.coins+=150;QS.xp=(QS.xp||0)+200;QS.items.golden=(QS.items.golden||0)+1;QS.items.key=(QS.items.key||0)+1;qsave();c2Sync();renderQHud();SFX.fanfare&&SFX.fanfare();chapterDone();}
 function chapterDone(){const m=el('div','position:fixed;inset:0;z-index:47;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center');
   m.innerHTML=`<div style="width:min(440px,92vw);max-height:92vh;overflow:auto;background:linear-gradient(#5a3a1a,#3a2410);border:3px solid #ffd35a;border-radius:22px;padding:20px 22px;color:#fff7e6;font:15px/1.75 Malgun Gothic,sans-serif;text-align:center;box-shadow:0 0 60px rgba(255,200,80,.5)">
-  <div style="color:#ffd35a;font-weight:800;letter-spacing:3px">CHAPTER CLEAR</div><div style="font:900 22px Malgun Gothic,sans-serif;margin:2px 0 10px">제2장 · 밤마다 움직이는 돌하르방</div>
+  <div style="color:#ffd35a;font-weight:800;letter-spacing:3px">CHAPTER CLEAR</div><div style="font:900 22px Malgun Gothic,sans-serif;margin:2px 0 10px">제3장 · 밤마다 움직이는 돌하르방</div>
   <div style="text-align:left;background:rgba(0,0,0,.25);border-radius:14px;padding:10px 14px">✨ 경험치 +200 (Lv.${1+Math.floor(QS.xp/100)})<br>🪙 코인 +150 <span style="font-size:12px;color:#e8d8b8">→ 춘자 할망 가게에서 사료 구입</span><br>🍊 황금 감귤 ×1 <span style="font-size:12px;color:#e8d8b8">→ 염소 돌보기 창에서 선물</span><br>🗝 현무암 열쇠 ×1 <span style="font-size:12px;color:#e8d8b8">→ 비밀 공간 안쪽 문</span></div>
   <div style="margin:10px 0 2px;text-align:left"><b style="color:#9dffb0">🔓 새로 열린 것</b><br>· 비밀 공간 안쪽 문과 보물함<br>· 춘자 할망의 가게 (사료 판매)</div>
   <div style="margin:8px 0;text-align:left;font-size:13px;color:#bfe3ff">📌 다음 이야기: 숲 안쪽 길 (준비 중)<br>시작 NPC: 춘자 할망 · 마을 우물 앞</div>
@@ -156,7 +156,7 @@ function c2Guide(){if(!c2Active()||!C2.built)return undefined;const c=QS.c2;if(c
   if(c===4){const p=C2.pil[1];return{key:'c2p',name:'세 개의 석상',place:'북쪽 바위 문 앞',x:p.x,z:p.z,radius:3};}
   if(c===5)return{key:'c2r',name:'비밀 공간',place:'북쪽 바위 문 안쪽',x:C2.D[0],z:C2.D[1]-4,radius:2.6};
   return null;}
-function c2Objective(){const c=QS.c2,H2='📜 제2장 · 밤마다 움직이는 돌하르방',n=a=>a.reduce((x,y)=>x+y,0);
+function c2Objective(){const c=QS.c2,H2='📜 제3장 · 밤마다 움직이는 돌하르방',n=a=>a.reduce((x,y)=>x+y,0);
   if(c===0)return{head:H2,obj:'춘자 할망과 대화하기',hint:'우물가의 노란 ! 표시',go:true};
   if(c===1)return{head:H2,obj:`마을의 돌하르방 조사하기 (${n(QS.hr)}/3)`,hint:'광장 근처의 돌하르방 앞에서 상호작용',go:true};
   if(c===2)return{head:H2,obj:'움직이는 돌하르방을 들키지 않게 따라가기',hint:`거리 ${CHASE_MIN}~${CHASE_MAX}m 유지`,go:false};
@@ -164,7 +164,7 @@ function c2Objective(){const c=QS.c2,H2='📜 제2장 · 밤마다 움직이는 
   if(c===4){const f=QS.cl.map((v,i)=>v?C2_ICON[i]+DIRN[C2_WANT[i]]:'').filter(Boolean).join(' · ');return{head:H2,obj:'석상 3개를 단서대로 돌리기',hint:`단서: ${f}`,go:true};}
   if(c===5)return{head:H2,obj:'열린 문 안쪽의 비밀 공간 들어가기',hint:'',go:true};
   if(c===6)return{head:H2,obj:'춘자 할망에게 보고하기',hint:'',go:true};
-  return{head:'📜 제2장 완료 ✅',obj:'다음 이야기: 숲 안쪽 길 (준비 중)',hint:'춘자 할망 가게 · 비밀 공간 보물함 이용 가능',go:false};}
+  return{head:'📜 제3장 완료 ✅',obj:'다음 이야기: 숲 안쪽 길 (준비 중)',hint:'춘자 할망 가게 · 비밀 공간 보물함 이용 가능',go:false};}
 function c2Go(){const g=guideInfo();if(!g)return true;if(QS.c2===2){toast('추적 중에는 이동할 수 없어요',1600);return true;}
   const[sx,sz]=openSpot(g.x+Math.sin(0.4)*2.4,g.z+Math.cos(0.4)*2.4,.6),fc=Math.atan2(g.x-sx,g.z-sz),c=QS.c2;
   mgTransition('','',()=>{player.position.set(sx,H(sx,sz),sz);floorY=H(sx,sz);jy=0;vy=0;window.__v.facing=fc;window.__v.yaw=fc+Math.PI;toast('📍 목표 앞으로 이동했어요',1800);},()=>{
@@ -183,4 +183,15 @@ function ch2Tick(dt,t){if(GAME.phase!=='play'||!c2Active()){if(C2.bar&&GAME.phas
   /* 아침이 되었는데도 밤이 고정된 상태 방지 (이어하기) */
   if(QS.c2>=6&&ENV.tFreeze&&!window.__frz&&C2.built&&GAME.phase==='play'&&!QD.open&&CLK.hour<7)ENV.tFreeze=false;
   C2.stat.forEach((m,i)=>{if(!(C2.chase&&C2.chase.on&&i===1)&&m.visible){m.position.y=H(m.position.x,m.position.z);}});}
+/* ---- 퀘스트 창(Q) 메인 탭: 제3장 단계 ---- */
+function ch3Steps(){const on=c2Active(),c=QS.c2,st=(i)=>!on?'lock':c>i?'done':c===i?'active':'lock';
+  const lk=QS.stage<6?'🔒 1장 「사라진 장군이」를 완료하면 열려요.':'🔒 앞 단계를 마치면 열려요.';
+  return[
+   {ch:3,t:'할망의 이상한 소문',d:'우물가의 춘자 할망에게 돌하르방 이야기를 듣고 퀘스트를 받는다.',s:st(0),go:true,lockMsg:lk},
+   {ch:3,t:'마을의 돌하르방 조사',d:'마을의 돌하르방 3개를 하나씩 살펴본다.',s:st(1),go:true,lockMsg:lk},
+   {ch:3,t:'밤의 추적',d:'밤에 움직이는 돌하르방을 들키지 않게 따라간다. 실패하면 다시 도전할 수 있다.',s:st(2),lockMsg:lk},
+   {ch:3,t:'남겨진 흔적',d:'돌하르방이 사라진 곳 근처에서 빛나는 흔적 3개를 찾는다.',s:st(3),go:true,lockMsg:lk},
+   {ch:3,t:'석상 퍼즐',d:'흔적의 문양대로 석상 3개의 방향을 맞춘다.',s:st(4),go:true,lockMsg:lk},
+   {ch:3,t:'숨겨진 비밀 공간',d:'열린 바위 문 안쪽으로 들어가 본다.',s:st(5),go:true,lockMsg:lk},
+   {ch:3,t:'할망에게 보고',d:'춘자 할망에게 알리고 보상을 받는다.',s:st(6),go:true,lockMsg:lk}];}
 window.__c2={C2,QS,ch2Act,c2Guide,c2Objective,chaseStart,chaseTick,payC2,puzzleSolved,c2Init};
