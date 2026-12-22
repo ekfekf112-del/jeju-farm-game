@@ -35,11 +35,11 @@ function c2Init(){if(C2.built)return;C2.built=true;if(!GRID.blk)gridBuild();
   const rm=rockMat;
   /* 바위 벽 + 문 + 방 */
   C2.chamber={x:dx,z:dz-5.2};
-  const wall=(w,d,x,z,h=3.6)=>{slab(w,h,d,x,gy+h/2,z,rm);rects.push({x,z,hw:w/2,hd:d/2,rot:0});};
-  wall(3.2,1,dx-3.4,dz);wall(3.2,1,dx+3.4,dz);                  // 문 양옆 (문 폭 3.6)
+  const wall=(w,d,x,z,h=3.6)=>{const m=slab(w,h,d,x,gy+h/2,z,rm);rects.push({x,z,hw:w/2,hd:d/2,rot:0});return m;};
+  C2.front=[wall(3.2,1,dx-3.4,dz),wall(3.2,1,dx+3.4,dz)];C2.frontMat=new THREE.MeshStandardMaterial({color:0x6a6a70,roughness:.95,transparent:true,opacity:.28,depthWrite:false});                  // 문 양옆 (문 폭 3.6)
   wall(1,9,dx-4.9,dz-4.5);wall(1,9,dx+4.9,dz-4.5);wall(10.8,1,dx,dz-9);   // 방 옆/뒤
-  slab(10.8,.8,10.2,dx,gy+3.9,dz-4.5,rm);                         // 지붕 (돌무지)
-  const fl=slab(8.8,.15,8.4,dx,gy+.06,dz-4.5,new THREE.MeshStandardMaterial({color:0x2a2a30,roughness:1}));fl.castShadow=false;
+  C2.roof=slab(10.8,.8,10.2,dx,gy+3.9,dz-4.5,rm);                 // 지붕 (돌무지) — 안에 들어가면 숨김(8단계)
+  const fl=slab(8.8,.15,8.4,dx,gy+.06,dz-4.5,new THREE.MeshStandardMaterial({color:0x6a5c4c,roughness:1}));fl.castShadow=false;
   C2.door=slab(3.6,3.4,.9,dx,gy+1.7,dz,new THREE.MeshStandardMaterial({color:0x3a3a40,roughness:.8,emissive:0x1a2a55,emissiveIntensity:.35}));C2.doorRect={x:dx,z:dz,hw:1.8,hd:.5,rot:0};if(QS.c2<5)rects.push(C2.doorRect);else C2.door.position.y=gy-2.4;
   const rune=new THREE.Sprite(new THREE.SpriteMaterial({map:icon('🗿'),transparent:true,depthTest:true}));rune.scale.set(1.3,1.3,1);rune.position.set(dx,gy+2.2,dz+.55);scene.add(rune);C2.rune=rune;
   /* 안쪽(잠긴) 문 + 보물함 */
@@ -47,6 +47,7 @@ function c2Init(){if(C2.built)return;C2.built=true;if(!GRID.blk)gridBuild();
   const key=new THREE.Sprite(new THREE.SpriteMaterial({map:icon('🗝'),transparent:true}));key.scale.set(.9,.9,1);key.position.set(dx,gy+2.0,dz-6.2);scene.add(key);C2.keyS=key;
   C2.chest=new THREE.Mesh(new THREE.BoxGeometry(1.1,.7,.8),new THREE.MeshStandardMaterial({color:0x7a4f2b,roughness:.7,emissive:0x442200,emissiveIntensity:.4}));C2.chest.position.set(dx,gy+.4,dz-8.1);scene.add(C2.chest);
   const lamp=new THREE.PointLight(0x8fb0ff,1.6,12);lamp.position.set(dx,gy+2.6,dz-4.5);scene.add(lamp);C2.lamp=lamp;
+  const warm=new THREE.PointLight(0xffd9a0,0,16);warm.position.set(dx,gy+3.2,dz-3.5);scene.add(warm);C2.warm=warm;   /* 안에 들어가면 켜지는 따뜻한 등 */
   /* 석상 퍼즐 (문 앞) */
   const px=[-3.2,0,3.2];px.forEach((o,i)=>{const x=dx+o,z=dz+5.2,g=new THREE.Group();const base=new THREE.Mesh(new THREE.CylinderGeometry(.55,.7,1.2,10),rm);base.position.y=.6;base.castShadow=true;g.add(base);
     const ar=new THREE.Mesh(new THREE.ConeGeometry(.35,.9,3),new THREE.MeshStandardMaterial({color:0xffd35a,emissive:0xaa7a10,emissiveIntensity:.6}));ar.rotation.x=Math.PI/2;ar.position.set(0,1.45,0);const pv=new THREE.Group();pv.add(ar);pv.position.y=0;g.add(pv);
@@ -114,19 +115,19 @@ function ch2Act(n){const id=n[1];
   if(id==='c2_chest'){if(QS.c2chest)return true;QS.c2chest=1;QS.coins+=50;F.feed=Math.min(12,F.feed+6);qsave();SFX.fanfare&&SFX.fanfare();toast('🎁 보물함: 🪙 코인 50 · 🌾 먹이 +6',3200);
     dialogue([{who:'narr',text:'(보물함 안에는 낡은 지도 한 장이 들어 있었다. 숲 안쪽으로 이어지는 길이 그려져 있다.)'},{who:'hero',text:'장군이가 말한 "숲 깊은 곳의 문"으로 가는 길일지도 몰라… 다음 이야기에서 따라가 보자. (다음 단계에서 이어집니다)'}]);return true;}
   return false;}
-function puzzleSolved(){QS.c2=5;qsave();SFX.fanfare&&SFX.fanfare();toast('🔓 석상이 빛나며 바위 문이 열린다!',3200);C2.openT=0;C2.opening=true;c2Sync();renderQHud();}
+function puzzleSolved(){QS.c2=5;qsave();SFX.fanfare&&SFX.fanfare();toast('🔓 석상이 빛나며 바위 문이 열린다!',3200);C2.openT=0;C2.opening=true;{const i=rects.indexOf(C2.doorRect);if(i>=0)rects.splice(i,1);}c2Sync();renderQHud();}
 
 /* ---- 보고 / 보상 / 가게 ---- */
 function ch2Talk(){if(!c2Active())return false;const c=QS.c2;
   if(c===0){const acc=()=>{SFX.accept();QS.c2=1;qsave();toast('📜 퀘스트 수락: 밤마다 움직이는 돌하르방',3000);c2Sync();renderQHud();dialogue([{who:'halmang',text:'마을 광장 쪽에 있는 돌하르방 셋을 하나씩 살펴보렴. 어딘가 달라진 데가 있을 거야.'},{who:'halmang',text:'단서가 모이면 밤에 직접 확인해 보고. 조심하거라, 아가.'}]);};
-    dialogue([{who:'halmang',text:'장군이가 돌아와서 한시름 놓았구나. 그런데 이상한 일이 또 있단다. 요즘 밤마다 마을 돌하르방이 자리를 옮긴다는 소문이 돌아.'},{who:'halmang',text:'숲으로 가는 길과 무슨 관계가 있을지도 모르지. 네가 한번 조사해 주겠니?',quest:{name:'밤마다 움직이는 돌하르방',goal:'마을의 돌하르방 3개 조사하기',reward:'🪙 코인 150 · ✨ 경험치 200 · 🍊 황금 감귤 ×1 · 🗝 현무암 열쇠 ×1 (챕터를 끝낸 뒤 받아요)<br>사용처: 코인=할망 가게에서 사료 구입 · 황금 감귤=염소에게 선물 · 열쇠=비밀 공간 안쪽 문',choices:0},choices:[{label:'수락',run:acc},{label:'나중에',run:()=>dialogue([{who:'halmang',text:'그래, 준비되면 다시 오렴.'}])}]}]);return true;}
-  if(c>=1&&c<=5){dialogue([{who:'halmang',text:['','돌하르방 셋을 차근차근 살펴보렴. 이상한 점이 하나쯤은 있을 거야.','밤에는 조심하고, 놓치지 말고 따라가 보거라.','북쪽 바깥에서 뭔가 찾았다고? 흔적을 더 살펴보거라.','돌에 새겨진 문양이 방향을 알려 주지 않을까?','비밀 장소를 찾았구나! 어서 안을 보고 와서 알려다오.'][c]}]);return true;}
+    dialogue([{who:'halmang',text:'삼촌한테 오래된 지도를 받았다고? 지도에 없는 오름이라… 그런데 이상한 일이 또 있단다. 요즘 밤마다 마을 돌하르방이 자리를 옮긴다는 소문이 돌아.'},{who:'halmang',text:'숲으로 가는 길과 무슨 관계가 있을지도 모르지. 네가 한번 조사해 주겠니?',quest:{name:'밤마다 움직이는 돌하르방',goal:'마을의 돌하르방 3개 조사하기',reward:'🪙 코인 150 · ✨ 경험치 200 · 🍊 황금 감귤 ×1 · 🗝 현무암 열쇠 ×1 (챕터를 끝낸 뒤 받아요)<br>사용처: 코인=할망 가게에서 사료 구입 · 황금 감귤=염소에게 선물 · 열쇠=비밀 공간 안쪽 문',choices:0},choices:[{label:'수락',run:acc},{label:'나중에',run:()=>dialogue([{who:'halmang',text:'그래, 준비되면 다시 오렴.'}])}]}]);return true;}
+  if(c>=1&&c<=5){halmangHint(['','돌하르방 셋을 차근차근 살펴보렴. 이상한 점이 하나쯤은 있을 거야.','밤에는 조심하고, 놓치지 말고 따라가 보거라.','북쪽 바깥에서 뭔가 찾았다고? 흔적을 더 살펴보거라.','돌에 새겨진 문양이 방향을 알려 주지 않을까?','비밀 장소를 찾았구나! 어서 안을 보고 와서 알려다오.'][c]);return true;}
   if(c===6){dialogue([{who:'hero',text:'할망, 북쪽 바깥 바위 속에 숨겨진 문이 있었어요. 돌하르방이 거기로 사라졌고요.'},{who:'halmang',text:'…그랬구나. 그곳은 옛날 마을 사람들이 소중한 걸 감춰 두던 곳이란다.'},{who:'halmang',text:'수고했다, 아가. 이건 약속한 보상이다. 현무암 열쇠로 그 안쪽 문을 열 수 있을 게야.'}],payC2);return true;}
   if(c===7){shopMenu();return true;}
   return false;}
 function payC2(){if(QS.c2>=7)return;QS.c2=7;QS.coins+=150;QS.xp=(QS.xp||0)+200;QS.items.golden=(QS.items.golden||0)+1;QS.items.key=(QS.items.key||0)+1;qsave();c2Sync();renderQHud();SFX.fanfare&&SFX.fanfare();chapterDone();}
 function chapterDone(){const m=el('div','position:fixed;inset:0;z-index:47;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center');
-  m.innerHTML=`<div style="width:min(440px,92vw);max-height:92vh;overflow:auto;background:linear-gradient(#5a3a1a,#3a2410);border:3px solid #ffd35a;border-radius:22px;padding:20px 22px;color:#fff7e6;font:15px/1.75 Malgun Gothic,sans-serif;text-align:center;box-shadow:0 0 60px rgba(255,200,80,.5)">
+  m.innerHTML=`<div style="width:min(440px,calc(var(--gw)*92));max-height:calc(var(--gh)*92);overflow:auto;background:linear-gradient(#5a3a1a,#3a2410);border:3px solid #ffd35a;border-radius:22px;padding:20px 22px;color:#fff7e6;font:15px/1.75 Malgun Gothic,sans-serif;text-align:center;box-shadow:0 0 60px rgba(255,200,80,.5)">
   <div style="color:#ffd35a;font-weight:800;letter-spacing:3px">CHAPTER CLEAR</div><div style="font:900 22px Malgun Gothic,sans-serif;margin:2px 0 10px">제3장 · 밤마다 움직이는 돌하르방</div>
   <div style="text-align:left;background:rgba(0,0,0,.25);border-radius:14px;padding:10px 14px">✨ 경험치 +200 (Lv.${1+Math.floor(QS.xp/100)})<br>🪙 코인 +150 <span style="font-size:12px;color:#e8d8b8">→ 춘자 할망 가게에서 사료 구입</span><br>🍊 황금 감귤 ×1 <span style="font-size:12px;color:#e8d8b8">→ 염소 돌보기 창에서 선물</span><br>🗝 현무암 열쇠 ×1 <span style="font-size:12px;color:#e8d8b8">→ 비밀 공간 안쪽 문</span></div>
   <div style="margin:10px 0 2px;text-align:left"><b style="color:#9dffb0">🔓 새로 열린 것</b><br>· 비밀 공간 안쪽 문과 보물함<br>· 춘자 할망의 가게 (사료 판매)</div>
@@ -135,10 +136,7 @@ function chapterDone(){const m=el('div','position:fixed;inset:0;z-index:47;backg
   document.body.appendChild(m);m.querySelector('#cdA').onclick=()=>{m.remove();warpFront(C2.D[0],C2.D[1]+4,C2.D[0],C2.D[1]);};m.querySelector('#cdB').onclick=()=>{m.remove();warpFront(30,-.3,30,-8);};}
 function warpFront(x,z,tx,tz){mgTransition('','',()=>{const[sx,sz]=openSpot(x,z,.8),fc=Math.atan2(tx-sx,tz-sz);player.position.set(sx,H(sx,sz),sz);floorY=H(sx,sz);jy=0;vy=0;window.__v.facing=fc;window.__v.yaw=fc+Math.PI;});}
 function buy(cost,fn,msg){if(QS.coins<cost){toast('🪙 코인이 부족해요',1800);return;}QS.coins-=cost;fn();qsave();SFX.accept&&SFX.accept();toast(msg,2200);}
-function shopMenu(){dialogue([{who:'halmang',text:`뭐 필요한 거 있수과? (🪙 ${QS.coins})`,choices:[
-  {label:'🌾 사료 사기 — 30코인 (염소 먹이 +3)',run:()=>{buy(30,()=>{F.feed=Math.min(12,F.feed+3);},'🌾 먹이 +3');setTimeout(shopMenu,50);}},
-  {label:'🥬 채소 묶음 — 15코인 (채소 +2)',run:()=>{buy(15,()=>{F.veg=Math.min(8,(F.veg||0)+2);},'🥬 채소 +2');setTimeout(shopMenu,50);}},
-  {label:'그만 볼게요',run:()=>{}}]}]);}
+function shopMenu(){openShop();}   /* 8단계: 가게는 _shop.js 의 openShop() (꾸미기·레벨 해금 포함) */
 
 /* ---- 지도에 돌하르방/비밀 장소 표시 ---- */
 function c2MapDraw(x){if(!C2.built||!c2Active())return;x.save();x.font='bold 8.5px Malgun Gothic,sans-serif';x.textAlign='center';x.lineWidth=3;x.strokeStyle='rgba(255,255,255,.9)';x.fillStyle='#3a2410';
@@ -176,6 +174,9 @@ function ch2Tick(dt,t){if(GAME.phase!=='play'||!c2Active()){if(C2.bar&&GAME.phas
   if(!C2.built)c2Init();
   if(QS.c2===2&&!C2.chase&&!C2.starting&&!QD.open&&!window.__frz){C2.starting=true;toNight(()=>{C2.starting=false;chaseStart();});}   // 이어하기로 돌아온 경우 추적 처음부터
   chaseTick(dt,t);
+  if(C2.roof){const p=player.position,inside=QS.c2>=5&&Math.abs(p.x-C2.D[0])<4.6&&p.z<C2.D[1]+.6&&p.z>C2.D[1]-9;
+    if(inside!==C2._in){C2._in=inside;C2.roof.visible=!inside;{const v=window.__v;if(inside){C2._cam=[v.pitch,v.dist,v.cPitch,v.cDist];v.pitch=1.05;v.dist=9;v.cPitch=.85;v.cDist=7;}else if(C2._cam){v.pitch=C2._cam[0];v.dist=C2._cam[1];v.cPitch=C2._cam[2];v.cDist=C2._cam[3];C2._cam=null;}}C2.front.forEach(m=>{if(!m.userData.m0)m.userData.m0=m.material;m.material=inside?C2.frontMat:m.userData.m0;m.castShadow=!inside;});}
+    C2.warm.intensity+=((inside?3.2:0)-C2.warm.intensity)*Math.min(1,dt*4);}
   if(C2.opening){C2.openT+=dt;const gy=H(C2.D[0],C2.D[1]);C2.door.position.y=gy+1.7-Math.min(1,C2.openT/2.2)*4.1;if(C2.openT>2.2){C2.opening=false;const i=rects.indexOf(C2.doorRect);if(i>=0)rects.splice(i,1);}}
   /* 비밀 공간 입장 */
   if(QS.c2===5&&!C2.opening&&Math.hypot(player.position.x-C2.D[0],player.position.z-(C2.D[1]-4.5))<2.6&&!QD.open){QS.c2=6;qsave();c2Sync();renderQHud();SFX.found&&SFX.found();

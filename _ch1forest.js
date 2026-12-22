@@ -39,7 +39,7 @@ const FOREST={id:'forest',title:'숲속에서 장군이 잡기',icon:'🌲',
     api.hint(touchOn()?'방향키로 따라가요 · 「달리기」를 켜면 빨라요 · 장군이에게 닿으면 잡혀요!':'방향키/WASD로 따라가요 · Shift 달리기 · 장군이에게 닿으면 잡혀요!');
     try{if(touchOn()&&!TOUCH.run){TOUCH.run=true;window.__runSync&&window.__runSync();}}catch(e){}
     forSay('🐐 "메에~ 잡아 보라게!"');},
-  update(dt,t,api){if(!FOR.on||FOR.over)return;const F2=FOR,gt=F2.goat,p=player.position;F2.t+=dt;
+  update(dt,t,api){if(!FOR.on)return;if(FOR.over){forBasaltTick(dt,t,api);return;}const F2=FOR,gt=F2.goat,p=player.position;F2.t+=dt;
     /* 오래 걸리면 점점 쉬워짐 (20초마다 10%씩 느려짐, 최대 45%) */
     F2.ease=Math.max(.55,1-Math.floor(F2.t/20)*.1);
     const pdx=gt.x-p.x,pdz=gt.z-p.z,pd=Math.hypot(pdx,pdz)||.001;
@@ -86,12 +86,24 @@ function forestStart(){if(MG.state!=='hub'||QS.stage!==4)return;MG.state='starti
   mgTransition('🌲 수상한 숲 속','도망친 장군이를 따라가 붙잡아요!',()=>{window.__mgActive=true;hubHud(false);mgBox.style.display='block';mgHint.style.display='block';MG.state='play';MG.active=FOREST;FOREST.enter(MGAPI);},null);}
 function forestWin(){if(FOR.over)return;FOR.over=true;FOR.goat.g.userData.legs.forEach(l=>l.rotation.x=0);forSay('🐐 "으악! 잡혔다게!"');SFX.fanfare&&SFX.fanfare();toast('🎉 장군이를 붙잡았다!',2200);
   try{if(touchOn()){TOUCH.run=false;window.__runSync&&window.__runSync();}}catch(e){}
-  setTimeout(()=>{mgTransition('🐐 장군이를 붙잡았다!','숲 입구로 돌아가요…',()=>{try{FOREST.exit(MGAPI);}catch(e){}window.__mgBlocked=null;window.__mgFloor=undefined;window.__mgActive=false;MG.state='hub';MG.active=null;hubHud(true);mgBox.style.display='none';mgHint.style.display='none';
+  /* 빛나는 현무암: 장군이가 숨어 있던 자리에서 푸르게 빛남 */
+  const gt=FOR.goat,bx=gt.x+Math.sin(gt.g.rotation.y)*-1.8,bz=gt.z+Math.cos(gt.g.rotation.y)*-1.8;
+  const rk=new THREE.Mesh(new THREE.DodecahedronGeometry(.6,0),new THREE.MeshStandardMaterial({color:0x2c2c34,roughness:.8,emissive:0x3a6aff,emissiveIntensity:1.2}));rk.scale.set(1.2,.65,1);rk.position.set(bx,.3,bz);rk.castShadow=true;FOR.G.add(rk);FOR.rock=rk;
+  FOR.rl=new THREE.PointLight(0x7fa8ff,2.2,8);FOR.rl.position.set(bx,1.2,bz);FOR.G.add(FOR.rl);FOR.bDone=false;FOR.bT=0;
+  setTimeout(()=>{forSay('🐐 "헉헉… 저기, 저 돌… 빛난다게…"');MGAPI.hint('💡 장군이 옆에서 무언가 파랗게 빛나요! 가까이 가 보세요');},900);}
+function forBasaltTick(dt,t,api){if(!FOR.rock||FOR.bDone)return;FOR.bT+=dt;FOR.rock.material.emissiveIntensity=1+Math.sin(t*3)*.4;FOR.rl.intensity=1.8+Math.sin(t*3)*.6;
+  if(FOR.sayLeft>0){FOR.sayLeft-=dt;if(FOR.sayLeft<=0)FOR.sayS.visible=false;}
+  const p=player.position,d=Math.hypot(p.x-FOR.rock.position.x,p.z-FOR.rock.position.z);
+  api.hud(`<div style="font-weight:800;color:#ffd35a;font-size:16px">🐐 장군이를 잡았다!</div><div style="font-size:14px">💠 빛나는 현무암까지 <b>${Math.round(d)}m</b></div>`);
+  if(d<2.3&&!QD.open){FOR.bDone=true;SFX.found&&SFX.found();
+    dialogue([{who:'narr',text:'(장군이가 숨어 있던 바위 밑에서, 현무암 하나가 푸르게 빛나고 있다. 손을 대자 따뜻한 기운이 퍼진다.)'},{who:'voice',text:'"…아가, 내 이야기를 기억해 주렴. 이 섬 곳곳에 조각조각 남겨 두었단다…"'},
+      {who:'narr',text:'(빛이 사그라들고, 손바닥 위에 작은 돌 조각 하나가 남았다.)'}],()=>{QS.items.myth=(QS.items.myth||0)+1;qsave();toast('🧩 신화 조각을 얻었다! (가방에서 볼 수 있어요)',2600);setTimeout(forestLeave,900);});}}
+function forestLeave(){{mgTransition('🐐 장군이를 붙잡았다!','숲 입구로 돌아가요…',()=>{try{FOREST.exit(MGAPI);}catch(e){}window.__mgBlocked=null;window.__mgFloor=undefined;window.__mgActive=false;MG.state='hub';MG.active=null;hubHud(true);mgBox.style.display='none';mgHint.style.display='none';
       /* 숲 입구, 바위 앞에 장군이와 나란히 */
       const[sx,sz]=frontSpot(GOAT_HIDE[0],GOAT_HIDE[1],2.6),fc=Math.atan2(GOAT_HIDE[0]-sx,GOAT_HIDE[1]-sz);player.position.set(sx,H(sx,sz),sz);floorY=H(sx,sz);jy=0;vy=0;window.__v.facing=fc;window.__v.yaw=fc;MGAPI.setCamera({pitch:.5,dist:11});
       gj.away=false;gj.hideTag=false;gj.g.visible=true;gj.g.position.set(GOAT_HIDE[0],H(GOAT_HIDE[0],GOAT_HIDE[1]),GOAT_HIDE[1]);gj.g.rotation.y=Math.atan2(sx-GOAT_HIDE[0],sz-GOAT_HIDE[1]);renderQHud();},
-    ()=>setTimeout(talkingGoat,250));},1100);}
+    ()=>setTimeout(talkingGoat,250));}}
 /* 장군이가 말을 하는 장면 → 5단계(할망에게 데려가기) */
-function talkingGoat(){dialogue([{who:'narr',text:'(장군이가 숨을 몰아쉬며 풀썩 주저앉는다. 그러더니 당신을 빤히 쳐다본다.)'},{who:'goat',text:'"아이고, 다리 아프다게. 너 생각보다 빠르다게?"'},{who:'hero',text:'……?! 방금… 말한 거 너야?!'},{who:'goat',text:'"쉿! 목소리 낮추라게. 일단 배고프니까 집에 가자게. 설명은 그다음이라."'},{who:'narr',text:'(장군이는 아무 일 없다는 듯 당신 옆에 와서 선다.)'},{who:'hero',text:'(정말로 염소가 말을 했어…) 일단 할망이 걱정하시니까 같이 돌아가자.'}],
+function talkingGoat(){dialogue([{who:'narr',text:'(장군이가 숨을 몰아쉬며 풀썩 주저앉는다. 그러더니 당신을 빤히 쳐다본다.)'},{who:'goat',text:'"아이고, 다리 아프다게. 너 생각보다 빠르다게?"'},{who:'hero',text:'……?! 방금… 말한 거 너야?!'},{who:'goat',text:'"응, 나라게. 그 빛나는 돌… 저게 날 숲으로 불렀다게. 할망… 아니, 아주 오래된 할망 냄새가 났다게."'},{who:'goat',text:'"쉿! 목소리 낮추라게. 일단 배고프니까 집에 가자게. 설명은 그다음이라."'},{who:'narr',text:'(장군이는 아무 일 없다는 듯 당신 옆에 와서 선다.)'},{who:'hero',text:'(정말로 염소가 말을 했어…) 일단 할망이 걱정하시니까 같이 돌아가자.'}],
   ()=>{gj.away=false;gj.hideTag=false;gj.follow=true;gj.bond=Math.max(gj.bond,75);gj.st='follow';gj.g.visible=true;qStage(5);toast('🐐 장군이가 따라와요! 춘자 할망에게 데려가세요',3200);});}
 window.__for={FOR,FOREST,forestStart,forestWin,talkingGoat};

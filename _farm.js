@@ -48,7 +48,7 @@ function goatLabel(gt){const hl=gt.hunger>75?'배고픔!':gt.hunger>45?'출출':
 
 /* ===== 염소 돌보기 화면 ===== */
 let panelG=null;
-const pbox=el('div','position:fixed;left:50%;bottom:78px;transform:translateX(-50%);width:min(460px,92vw);display:none;background:rgba(48,32,18,.95);border:2px solid #e8c27a;border-radius:18px;padding:14px 18px;color:#fff7e6;box-shadow:0 8px 30px rgba(0,0,0,.5)');
+const pbox=el('div','position:fixed;left:50%;bottom:78px;transform:translateX(-50%);width:min(460px,calc(var(--gw)*92));display:none;background:rgba(48,32,18,.95);border:2px solid #e8c27a;border-radius:18px;padding:14px 18px;color:#fff7e6;box-shadow:0 8px 30px rgba(0,0,0,.5)');
 function bar(label,val,col){return `<div style="display:flex;align-items:center;gap:8px;font-size:12.5px;margin:3px 0"><span style="width:56px">${label}</span><div style="flex:1;height:10px;background:rgba(255,255,255,.18);border-radius:6px;overflow:hidden"><div style="width:${Math.max(0,Math.min(100,val))}%;height:100%;background:${col}"></div></div><span style="width:30px;text-align:right">${Math.floor(val)}</span></div>`;}
 const SPEAK={'의젓함':['음, 오늘도 풀이 맛있구나.','네가 왔구나. 든든하다.','배고프다… 하지만 참을 수 있어.'],'먹보':['뭐 먹을 거 없어요? 😋','킁킁, 간식 냄새가 나는데!','배고파요오… 안아주지 말고 먹이 주세요!'],'겁쟁이':['…가까이 와도 돼요?','(몸을 웅크리고 쳐다본다)','배가 고픈데… 말은 못 하겠어요…'],'장난꾸러기':['놀자놀자! 폴짝폴짝!','나 잡아 봐라~ 메에!','배고프면 심심해요! 놀아 주세요!'],'호기심쟁이':['그건 뭐예요? 냄새 맡아 봐도 돼요?','오늘은 어디 가요? 따라가고 싶어요!','배고파요… 주머니에서 좋은 냄새가 나요.']};
 function speech(gt){const L=SPEAK[gt.p];if(gt.hunger>70)return L[2];if(gt.bond>=60)return '😊 '+L[1];return gt.bond>=25?L[1]:L[0];}
@@ -208,7 +208,7 @@ function drawMap(x=mctx,k=1,bg=bgc){x.save();x.clearRect(0,0,MW*k,MH*k);x.drawIm
  for(const g of goats){x.fillStyle=g.follow?'#ffd23a':g.lost?'#ff5a5a':'#222';x.beginPath();x.arc(mx(g.g.position.x),mz(g.g.position.z),g.kid?2.2:3,0,6.3);x.fill();x.strokeStyle='#fff';x.lineWidth=.8;x.stroke();}
  x.fillStyle='#ffe14a';x.beginPath();x.arc(mx(BARN_IN[0]),mz(BARN_IN[1]),0,0,6.3);x.fill();
  if(typeof questMapMarks==='function')questMapMarks(x,mx,mz);
- if(typeof c2MapDraw==='function')c2MapDraw(x);
+ if(typeof c2MapDraw==='function')c2MapDraw(x);if(typeof orMapDraw==='function')orMapDraw(x);
  if(typeof guideMapDraw==='function')guideMapDraw(x);
  const px=mx(player.position.x),pz=mz(player.position.z),a=player.rotation.y;x.save();x.translate(px,pz);x.rotate(-a+Math.PI);x.fillStyle='#ffffff';x.strokeStyle='#1f63d6';x.lineWidth=2;x.beginPath();x.moveTo(0,-8);x.lineTo(5.5,6);x.lineTo(0,3);x.lineTo(-5.5,6);x.closePath();x.fill();x.stroke();x.restore();
  x.fillStyle='#fff';x.font='bold 10px Malgun Gothic,sans-serif';x.textAlign='left';x.strokeStyle='rgba(0,0,0,.7)';x.lineWidth=3;x.strokeText('나',px+9,pz-7);x.fillText('나',px+9,pz-7);x.restore();}

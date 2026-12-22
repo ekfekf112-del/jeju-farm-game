@@ -10,7 +10,7 @@
 
 ## 빌드/실행
 - 소스는 `_*.js` 모듈. `python _build.py` 로 `village3d.html` 생성 (직접 수정 금지, 수정 후 항상 재빌드).
-- 모듈 연결 순서(_build.py): _village_body.js 안의 마커에 `_env → _farm → _story → [_data,_quest,_mg_core,_mg_escape,_ui,_view,_touch,_menus,_flow,_guide,_ch2,_bgm,_ch1forest,_ux]`.
+- 모듈 연결 순서(_build.py): _village_body.js 안의 마커에 `_env → _farm → _story → [_data,_quest,_mg_core,_mg_escape,_ui,_view,_touch,_menus,_flow,_guide,_ch2,_bgm,_ch1forest,_ux,_ch2orchard,_ch2catch,_shop]`.
 - claude.ai 미리보기 링크(아티팩트): village3d.html 복사본에서 three.js 경로만 jsDelivr three@0.160.0 으로 바꿔 올림. 저장소 파일은 로컬 lib/ 그대로.
 - 같은 스크립트 스코프라 **다른 파일의 `const/let` 은 로드 시점에 접근하면 TDZ 오류**. 함수 선언은 호스팅됨. 로드 시점 코드에서는 뒤 모듈 변수를 쓰지 말 것(try/catch 또는 지연 초기화).
 - 로컬 서버: `python -m http.server 8765` (.claude/launch.json "jeju"). 디버그 URL `?dev=1` (개발 메뉴, 미니게임 해금).
@@ -22,7 +22,7 @@
 - 길 안내: `_guide.js` 의 `guideInfo()` 가 단일 목적지 데이터 → 퀘스트창/바닥 빨간 화살표/미니맵/전체지도/화면 가장자리 표시가 공유. 격자 A* (`findPath`).
 - 챕터 순서는 기획서 기준: 1장 사라진 장군이 → 2장 감귤밭의 수상한 삼촌(미구현) → 3장 밤마다 움직이는 돌하르방.
 - 제1장 `CH1_STOP_AT_GATE=false`(5단계부터): 숲 입구→바위 뒤 장군이 발견(말하는 반전)→할망에게 귀환→보상→비밀 대화→클리어 카드. QS.stage 6 = 1장 완료.
-- 제2장: `CH2_READY=false`(_data.js). false 동안 `ch2Cleared()` 가 true 라서 1장 완료 후 3장이 바로 열림. 2장을 만들면 true 로 바꾸고 완료 시 `QS.ch2done=1`.
+- 제2장(8단계 구현, `_ch2orchard.js`·`_ch2catch.js`): `CH2_READY=true`. QS.ch2s 0~5, 완료 시 `QS.ch2done=1` → 3장 열림.
 - 제3장(`_ch2.js`, 저장 키는 호환 위해 QS.c2 유지): `c2Active()` = stage>=6 && 튜토리얼 완료 && ch2Cleared(). QS.c2 0~7. 돌하르방 조사→밤→추적→흔적→석상 퍼즐→비밀공간→보고→보상(코인150·XP200·황금감귤·현무암열쇠).
 
 ## 현재 상태 (마지막 작업 시점)
@@ -33,3 +33,5 @@
 - 7단계 테스트함(휴대폰 가로 크기): 새 게임→1장 완료까지 상호작용 버튼 없이 다가가기만으로 진행, 장군이 잡기, 염소 행동 버튼, 화살표 방향.
 - 미구현: 씨앗/텃밭 심기, 염소 꾸미기·농장 꾸미기, 감귤나무 흔들기 모바일 버튼 점검, 상점 건물/NPC, 지역 분할 월드, NPC 마을주민 스케줄, 공용 대기실/서버, 전투.
 - 알려진 이슈: 오프닝 1장면 풀잎이 화면을 가림, 4장면 어두움. 실제 폰 기기 미테스트.
+
+- 8단계 테스트함(휴대폰 가로/세로 크기): 1장(빛나는 현무암 포함)→2장 전체→3장 시작, 가게 구입·염소 꾸미기, 세로 배치·화면 회전 시 방향키, 비밀 공간 걸어 들어가기, 음악.

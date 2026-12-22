@@ -14,7 +14,16 @@ Store.write('jeju_player_v1',PLAYER);
 const SPACES={personal:{id:'personal',label:'개인 게임(제주 RPG 본편)',ready:true},lobby:{id:'lobby',label:'공용 대기실',ready:false}};
 const GAME={phase:'boot'};          // 'title' | 'opening' | 'play'  (공용 대기실 → 개인 게임 입장 시 이 흐름의 타이틀로 연결)
 const CH1_STOP_AT_GATE=false;        // 5단계: 1장을 장군이 구출·보상까지 진행. true 로 바꾸면 숲 입구에서 멈춥니다.
-const CH2_READY=false;               // 제2장(감귤밭의 수상한 삼촌) 구현 여부. false 인 동안은 1장 완료 후 제3장이 바로 열립니다. 2장을 만들면 true 로 바꾸고 QS.ch2done 으로 완료를 기록.
+const CH2_READY=true;                // 제2장(감귤밭의 수상한 삼촌) 구현 여부. false 인 동안은 1장 완료 후 제3장이 바로 열립니다. 2장을 만들면 true 로 바꾸고 QS.ch2done 으로 완료를 기록.
 function ch2Cleared(){return CH2_READY?!!QS.ch2done:true;}
-const SET=Object.assign({quality:'auto',touch:'auto',weather:'auto',timeFlow:true,camMode:'auto',guide:true,pad:'dpad',bgm:true,bgmVol:2},Store.read('jeju_settings_v1')||{});
+const SET=Object.assign({quality:'auto',touch:'auto',weather:'auto',timeFlow:true,camMode:'auto',guide:true,pad:'dpad',bgm:true,bgmVol:2,orient:'auto'},Store.read('jeju_settings_v1')||{});
 const saveSettings=()=>Store.write('jeju_settings_v1',SET);
+
+/* ---- 8단계: 화면 가로/세로 전환 (휴대폰 회전 잠금이어도 게임 화면 자체를 90° 돌림) ----
+   ROT: 0 = 그대로, 1 = 시계 방향 90°(세로로 든 폰에서 가로 화면), -1 = 반시계 90°(가로로 든 폰에서 세로 화면)
+   VW/VH: 게임 기준 화면 크기, LX/LY: 터치·마우스 좌표를 게임 기준으로 바꿈 */
+let ROT=0;
+function VW(){return ROT?innerHeight:innerWidth;}function VH(){return ROT?innerWidth:innerHeight;}
+function toLoc(x,y){return ROT===1?[y,innerWidth-x]:ROT===-1?[innerHeight-y,x]:[x,y];}
+function ptrX(e){return toLoc(e.clientX,e.clientY)[0];}function ptrY(e){return toLoc(e.clientX,e.clientY)[1];}
+function locRect(el){const r=el.getBoundingClientRect(),a=toLoc(r.left,r.top),b=toLoc(r.right,r.bottom);return{left:Math.min(a[0],b[0]),top:Math.min(a[1],b[1]),right:Math.max(a[0],b[0]),bottom:Math.max(a[1],b[1]),width:Math.abs(a[0]-b[0]),height:Math.abs(a[1]-b[1])};}

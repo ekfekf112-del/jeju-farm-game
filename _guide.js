@@ -11,6 +11,7 @@ function guideInfo(){
   if(GAME.phase!=='play')return null;
   if(QS.tut>=1&&QS.tut<5){const d=tutTarget();if(!d)return null;const nm=['','표시된 지점','표시된 지점','통나무 건너편 지점','춘자 할망'][QS.tut],pl=['','농장 앞 길','농장 동쪽 길','농장 동쪽 길 (통나무 너머)','마을 우물 앞'][QS.tut];
     const tgt=QS.tut===4?[chunja.position.x,chunja.position.z]:d;return{key:'tut'+QS.tut,name:nm,place:pl,x:tgt[0],z:tgt[1],radius:2.4};}
+  {let o;try{o=orGuide();}catch(e){}if(o!==undefined)return o;}
   {let c2;try{c2=c2Guide();}catch(e){}if(c2!==undefined)return c2;}
   const s=QS.stage;
   if(s===0||s===5)return{key:'s'+s,name:'춘자 할망',place:'마을 우물 앞',x:chunja.position.x,z:chunja.position.z,radius:3};
@@ -46,7 +47,7 @@ const NARR=4,arrowShape=new THREE.Shape();arrowShape.moveTo(0,.62);arrowShape.li
 const arrowGeo=new THREE.ShapeGeometry(arrowShape).rotateX(-Math.PI/2);
 const arrowMat=new THREE.MeshBasicMaterial({color:0xff1e1e,transparent:true,opacity:.95,depthWrite:false,fog:false,polygonOffset:true,polygonOffsetFactor:-6,polygonOffsetUnits:-6,side:THREE.DoubleSide});
 const arrowEdge=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.9,depthWrite:false,fog:false,polygonOffset:true,polygonOffsetFactor:-5,polygonOffsetUnits:-5,side:THREE.DoubleSide});
-const arrows=[];for(let i=0;i<NARR;i++){const g=new THREE.Group(),e=new THREE.Mesh(arrowGeo,arrowEdge);e.scale.set(1.28,1,1.28);e.position.y=-.01;const m=new THREE.Mesh(arrowGeo,arrowMat);g.add(e,m);g.visible=false;g.renderOrder=6;scene.add(g);arrows.push(g);}
+const arrows=[];for(let i=0;i<NARR;i++){const g=new THREE.Group(),e=new THREE.Mesh(arrowGeo,arrowEdge);e.scale.set(1.28,1,1.28);e.position.y=-.01;const m=new THREE.Mesh(arrowGeo,arrowMat);e.renderOrder=6;m.renderOrder=7;g.add(e,m);g.visible=false;g.renderOrder=6;scene.add(g);arrows.push(g);}
 const destFx=new THREE.Group();{const cy=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,9,18,1,true),new THREE.MeshBasicMaterial({color:0xff2a2a,transparent:true,opacity:.3,depthWrite:false,side:THREE.DoubleSide,fog:false}));cy.position.y=4.5;const rg=new THREE.Mesh(new THREE.RingGeometry(1.1,1.6,28).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xff3030,transparent:true,opacity:.9,depthWrite:false,fog:false}));rg.position.y=.12;destFx.add(cy,rg);destFx.visible=false;scene.add(destFx);}
 /* 화면 가장자리 표시 */
 const gEdge=el('div','position:fixed;z-index:6;display:none;pointer-events:none;text-align:center;color:#fff;font:800 13px Malgun Gothic,sans-serif;text-shadow:0 2px 4px #000,0 0 8px #000');
@@ -77,8 +78,8 @@ function guideUpdate(dt,t){
   _v3.set(g.x,H(g.x,g.z)+1.8,g.z).project(camera);let sx=_v3.x,sy=_v3.y;const behind=_v3.z>1;
   if(behind){sx=-sx;sy=-sy;}
   if(document.body.classList.contains('touch')||(!behind&&Math.abs(sx)<.9&&Math.abs(sy)<.86)){gEdge.style.display='none';}   // 모바일은 지도 아래 방향 안내로 대신함
-  else{const m=Math.max(Math.abs(sx),Math.abs(sy))||1;let ex=sx/m*.88,ey=sy/m*.8;ex=Math.max(-.9,Math.min(.9,ex));ey=Math.max(-.8,Math.min(document.body.classList.contains('touch')&&innerHeight<=480?.55:.8,ey));
-    gEdge.style.display='block';gEdge.style.left=((ex*.5+.5)*innerWidth-40)+'px';gEdge.style.top=((-ey*.5+.5)*innerHeight-30)+'px';gEdge.style.width='80px';geA.style.transform=`rotate(${Math.atan2(ex,ey)}rad)`;geT.textContent=`${g.name} ${Math.round(d)}m`;}
+  else{const m=Math.max(Math.abs(sx),Math.abs(sy))||1;let ex=sx/m*.88,ey=sy/m*.8;ex=Math.max(-.9,Math.min(.9,ex));ey=Math.max(-.8,Math.min(document.body.classList.contains('touch')&&VH()<=480?.55:.8,ey));
+    gEdge.style.display='block';gEdge.style.left=((ex*.5+.5)*VW()-40)+'px';gEdge.style.top=((-ey*.5+.5)*VH()-30)+'px';gEdge.style.width='80px';geA.style.transform=`rotate(${Math.atan2(ex,ey)}rad)`;geT.textContent=`${g.name} ${Math.round(d)}m`;}
 }
 /* 목적지 이름/거리 숫자만 갱신 (퀘스트창 안의 요소) */
 let _gdN=0;function guideNames(g,d){const e=document.getElementById('qdist');if(e)e.textContent=g?Math.round(d)+'m':'';}

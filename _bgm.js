@@ -1,24 +1,24 @@
 /* =====================================================================
    배경음악 (6단계) — 음악 파일 없이 WebAudio 로 직접 연주
-   - 낮: 밝은 5음계 멜로디(마림바 느낌) + 부드러운 화음 + 베이스 + 셰이커
-   - 밤: 느린 단조 5음계 종소리 + 화음
+   - 8단계: 평화롭고 단조롭게 바꿈 — 낮 58BPM, 밤 50BPM, 긴 음 위주, 타악기 없음, 두 번째 반복은 화음만
+   - 낮: 부드러운 말렛 멜로디 + 따뜻한 화음 / 밤: 드문 종소리 + 화음
    - 추적 중(제3장 밤): 밤 음악 + 심장 박동 같은 낮은 베이스
    - 설정: SET.bgm (켜기/끄기), SET.bgmVol (1 작게 · 2 보통 · 3 크게). 모바일 메뉴 줄의 🎵 버튼, 설정(Esc) 메뉴에서 바꿀 수 있음
    - 브라우저 정책상 첫 터치/클릭/키 입력 이후에 소리가 나기 시작함
    ===================================================================== */
 const BGM={ctx:null,master:null,bus:null,mood:'',bar:0,step:0,next:0,timer:null,noise:null};
-const BGM_VOL=[0,.05,.09,.14];
+const BGM_VOL=[0,.035,.06,.09];
 const mtof=m=>440*Math.pow(2,(m-69)/12);
-/* 곡 데이터: 마디당 8분음표 8칸, 0 = 쉼표 */
+/* 곡 데이터 (8단계: 평화롭고 단조롭게) — 마디당 8칸, 0 = 쉼표. 멜로디는 2박 간격의 긴 음만, 두 번째 반복은 화음만 */
 const SONGS={
-  day:{bpm:84,
-    mel:[[76,0,79,0,81,79,76,0],[74,0,76,0,72,0,0,0],[69,0,72,0,74,0,72,69],[67,0,69,0,74,0,0,0],
-         [76,79,81,0,79,76,74,0],[72,0,74,76,0,0,69,0],[69,72,74,0,76,0,74,72],[74,0,0,0,72,0,0,0]],
-    chords:[[60,64,67],[57,60,64],[53,57,60],[55,59,62]],bass:[48,45,41,43]},
-  night:{bpm:64,
-    mel:[[81,0,0,0,76,0,0,0],[79,0,0,0,0,0,74,0],[72,0,0,0,74,0,76,0],[0,0,0,0,0,0,0,0],
-         [81,0,0,0,84,0,0,0],[79,0,76,0,0,0,0,0],[74,0,72,0,69,0,0,0],[0,0,0,0,0,0,0,0]],
-    chords:[[57,60,64],[52,55,59],[53,57,60],[55,59,62]],bass:[45,40,41,43]}};
+  day:{bpm:58,
+    mel:[[76,0,0,0,74,0,0,0],[72,0,0,0,0,0,0,0],[69,0,0,0,72,0,0,0],[74,0,0,0,0,0,0,0],
+         [76,0,0,0,79,0,0,0],[76,0,0,0,74,0,0,0],[72,0,0,0,69,0,0,0],[72,0,0,0,0,0,0,0]],
+    chords:[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,67]],bass:[48,45,41,43]},
+  night:{bpm:50,
+    mel:[[76,0,0,0,0,0,0,0],[0,0,0,0,74,0,0,0],[72,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],
+         [69,0,0,0,0,0,0,0],[0,0,0,0,72,0,0,0],[71,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0]],
+    chords:[[57,60,64,67],[52,55,59,62],[53,57,60,64],[55,59,62,65]],bass:[45,40,41,43]}};
 
 function bgmCtx(){if(BGM.ctx)return BGM.ctx;
   try{/* 효과음과 같은 오디오 장치를 함께 씀 (_quest.js 의 _ac) */
@@ -36,13 +36,13 @@ function bgmMood(){
   try{if(C2.chase&&C2.chase.on)return'chase';}catch(e){}
   const h=CLK.hour;return(h>=19||h<5.5)?'night':'day';}
 /* ----- 악기 ----- */
-function nMallet(t,m,v){const c=BGM.ctx,o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain();o.type='sine';o2.type='sine';o.frequency.value=mtof(m);o2.frequency.value=mtof(m)*4.01;
-  const g2=c.createGain();g2.gain.value=.12;o2.connect(g2);g2.connect(g);o.connect(g);g.connect(BGM.bus);
-  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.9);o.start(t);o2.start(t);o.stop(t+1);o2.stop(t+1);}
+function nMallet(t,m,v){const c=BGM.ctx,o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain();o.type='sine';o2.type='sine';o.frequency.value=mtof(m);o2.frequency.value=mtof(m)*2;
+  const g2=c.createGain();g2.gain.value=.08;o2.connect(g2);g2.connect(g);o.connect(g);g.connect(BGM.bus);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.06);g.gain.exponentialRampToValueAtTime(.0001,t+2.4);o.start(t);o2.start(t);o.stop(t+2.5);o2.stop(t+2.5);}
 function nBell(t,m,v){const c=BGM.ctx,o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain();o.type='sine';o2.type='triangle';o.frequency.value=mtof(m);o2.frequency.value=mtof(m)*2.76;
   const g2=c.createGain();g2.gain.value=.07;o2.connect(g2);g2.connect(g);o.connect(g);g.connect(BGM.bus);
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+2.6);o.start(t);o2.start(t);o.stop(t+2.7);o2.stop(t+2.7);}
-function nPad(t,notes,dur,v){const c=BGM.ctx,lp=c.createBiquadFilter(),g=c.createGain();lp.type='lowpass';lp.frequency.value=780;lp.connect(g);g.connect(BGM.master);
+function nPad(t,notes,dur,v){const c=BGM.ctx,lp=c.createBiquadFilter(),g=c.createGain();lp.type='lowpass';lp.frequency.value=560;lp.connect(g);g.connect(BGM.master);
   g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(v,t+dur*.35);g.gain.linearRampToValueAtTime(.0001,t+dur*1.02);
   for(const m of notes)for(const det of[-6,6]){const o=c.createOscillator();o.type='sawtooth';o.frequency.value=mtof(m);o.detune.value=det;o.connect(lp);o.start(t);o.stop(t+dur*1.05);}}
 function nBass(t,m,dur,v){const c=BGM.ctx,o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=mtof(m);o.connect(g);g.connect(BGM.master);
@@ -52,12 +52,11 @@ function nShaker(t,v){const c=BGM.ctx,s=c.createBufferSource(),hp=c.createBiquad
 /* ----- 한 칸(8분음표) 연주 ----- */
 function bgmStep(t){const mood=BGM.mood,S=SONGS[mood==='day'?'day':'night'],e8=60/S.bpm/2,b=BGM.bar%8,st=BGM.step,ci=b%4;
   const loop2=Math.floor(BGM.bar/8)%2===1;
-  if(st===0){nPad(t,S.chords[ci],e8*8,mood==='day'?.05:.06);}
-  if(mood==='day'){if(st===0||st===4)nBass(t,S.bass[ci],e8*3,.22);if(st%2===1)nShaker(t,st===3||st===7?.05:.03);}
-  else if(mood==='night'){if(st===0)nBass(t,S.bass[ci],e8*6,.16);}
-  else{/* chase: 심장 박동 */if(st===0||st===4){nBass(t,S.bass[ci]-12,.25,.3);nBass(t+.18,S.bass[ci]-12,.2,.2);}}
+  if(st===0){nPad(t,S.chords[ci],e8*8,mood==='day'?.04:.045);nBass(t,S.bass[ci],e8*6,mood==='chase'?.2:.1);}
+  if(mood==='chase'&&(st===0||st===4)){nBass(t,S.bass[ci]-12,.3,.22);nBass(t+.22,S.bass[ci]-12,.25,.14);}
   const m=S.mel[b][st];
-  if(m){if(mood==='day'){if(!loop2||st%2===0)nMallet(t,m,.2);if(loop2&&st===0)nBell(t,m+12,.05);}else nBell(t,m,mood==='chase'?.1:.14);}
+  if(m&&!loop2){if(mood==='day')nMallet(t,m,.11);else nBell(t,m,.08);}
+  if(loop2&&st===0&&b%2===0)nBell(t,S.chords[ci][3]+12,.035);
   BGM.step++;if(BGM.step>=8){BGM.step=0;BGM.bar++;const nm=bgmMood();if(nm!==BGM.mood&&(b%4===3||nm==='chase'||BGM.mood==='chase')){BGM.mood=nm;BGM.bar=0;}}
   return e8;}
 function bgmTick(){const c=BGM.ctx;if(!c)return;if(SET.bgm===false||document.hidden||c.state!=='running')return;

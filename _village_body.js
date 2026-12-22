@@ -285,19 +285,19 @@ addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 function releaseInputs(){for(const k in keys)keys[k]=false;TOUCH.sx=TOUCH.sz=0;TOUCH.run=false;TOUCH.jump=false;if(window.__touchReset)window.__touchReset();}
 addEventListener('blur',releaseInputs);addEventListener('pagehide',releaseInputs);document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseInputs();});
 const ptrs=new Map();let pinch0=0;
-renderer.domElement.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0)clickDown={x:e.clientX,y:e.clientY,t:performance.now()};ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y);}drag=true;});
+renderer.domElement.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0)clickDown={x:ptrX(e),y:ptrY(e),t:performance.now()};ptrs.set(e.pointerId,{x:ptrX(e),y:ptrY(e)});if(ptrs.size===2){const[a,b]=[...ptrs.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y);}drag=true;});
 const endPtr=e=>{ptrs.delete(e.pointerId);if(!ptrs.size)drag=false;};addEventListener('pointerup',endPtr);addEventListener('pointercancel',endPtr);
-addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p)return;const dx=ptrX(e)-p.x,dy=ptrY(e)-p.y;p.x=ptrX(e);p.y=ptrY(e);
   if(ptrs.size>=2){const[a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);dist=clampV(dist-(d-pinch0)*.05,CTRL.distMin,CTRL.distMax);pinch0=d;return;}
   yaw-=dx*.006;if(camBlend>.5)cPitch=clampV(cPitch+dy*.005,.12,.85);else pitch=clampV(pitch+dy*.005,CTRL.pitchMin,CTRL.pitchMax);});
-addEventListener('pointerup',e=>{if(!clickDown||e.pointerType!=='mouse'||e.button!==0)return;const c=clickDown;clickDown=null;if(Math.hypot(e.clientX-c.x,e.clientY-c.y)<6&&performance.now()-c.t<400&&e.target===renderer.domElement)groundClick(e.clientX,e.clientY);});
+addEventListener('pointerup',e=>{if(!clickDown||e.pointerType!=='mouse'||e.button!==0)return;const c=clickDown;clickDown=null;if(Math.hypot(ptrX(e)-c.x,ptrY(e)-c.y)<6&&performance.now()-c.t<400&&e.target===renderer.domElement)groundClick(ptrX(e),ptrY(e));});
 addEventListener('wheel',e=>{if(camBlend>.5)cDist=clampV(cDist+e.deltaY*.009,CTRL.chaseDistMin,CTRL.chaseDistMax);else dist=clampV(dist+e.deltaY*.012,CTRL.distMin,CTRL.distMax);},{passive:true});
 /* 마우스로 땅을 누르면 그곳으로 걸어가기 (PC) */
 const clickRing=new THREE.Mesh(new THREE.RingGeometry(.35,.55,24).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffe08a,transparent:true,opacity:.9,depthWrite:false,fog:false}));clickRing.visible=false;scene.add(clickRing);
 const rayC=new THREE.Raycaster(),ndc=new THREE.Vector2();
 function clickCancel(){CLICKT=null;clickRing.visible=false;}
 function groundClick(cx,cy){if(GAME.phase!=='play'||window.__frz||QD.open||dlgOpen||nameOpen||(typeof menuOpen==='function'&&menuOpen()))return;
-  ndc.set(cx/innerWidth*2-1,-(cy/innerHeight)*2+1);rayC.setFromCamera(ndc,camera);const o=rayC.ray.origin,d=rayC.ray.direction;let prev=0,hit=null;
+  ndc.set(cx/VW()*2-1,-(cy/VH())*2+1);rayC.setFromCamera(ndc,camera);const o=rayC.ray.origin,d=rayC.ray.direction;let prev=0,hit=null;
   for(let t=1;t<220;t+=.7){const x=o.x+d.x*t,y=o.y+d.y*t,z=o.z+d.z*t;if(y<H(x,z)){let a=prev,c=t;for(let i=0;i<8;i++){const m=(a+c)/2;(o.y+d.y*m<H(o.x+d.x*m,o.z+d.z*m))?c=m:a=m;}hit=[o.x+d.x*c,o.z+d.z*c];break;}prev=t;}
   if(!hit||blocked(hit[0],hit[1])){toast('그쪽으로는 갈 수 없어요',1100);return;}
   CLICKT={x:hit[0],z:hit[1],stuck:0,lx:player.position.x,lz:player.position.z,lt:0};clickRing.position.set(hit[0],H(hit[0],hit[1])+.08,hit[1]);clickRing.visible=true;}
@@ -363,5 +363,5 @@ const GLB={player:null,goat:null,house:null,barn:null};   // 예: player:'assets
 const glbLoader=new GLTFLoader();
 function swapGLB(key,target,{scale=1,y=0,rotY=0}={}){const url=GLB[key];if(!url)return;glbLoader.load(url,gl=>{const m=gl.scene;m.scale.setScalar(scale);m.position.y=y;m.rotation.y=rotY;m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});target.children.slice().forEach(c=>target.remove(c));target.add(m);if(gl.animations.length){const mx=new THREE.AnimationMixer(m);gl.animations.forEach(a=>mx.clipAction(a).play());target.userData.mixer=mx;}},undefined,()=>console.warn('GLB 로드 실패 (절차 모델 유지):',url));}
 swapGLB('player',player,{scale:1});
-window.__v={player,houses,doors:[door1,door2,door3,doorB],tp:(x,z)=>{player.position.x=x;player.position.z=z;},set yaw(v){yaw=v;},set facing(v){facing=v;player.rotation.y=v;},get facing(){return facing;},set pitch(v){pitch=v;},set dist(v){dist=v;},get yaw(){return yaw;},get pitch(){return pitch;},get dist(){return dist;},CTRL,TOUCH,keys,S:()=>S,say,interact,get camBlend(){return camBlend;},get CLICKT(){return CLICKT;},groundClick,player_pos:()=>player.position};
+window.__v={player,houses,doors:[door1,door2,door3,doorB],tp:(x,z)=>{player.position.x=x;player.position.z=z;},set yaw(v){yaw=v;},set facing(v){facing=v;player.rotation.y=v;},get facing(){return facing;},set pitch(v){pitch=v;},set dist(v){dist=v;},get yaw(){return yaw;},get pitch(){return pitch;},get dist(){return dist;},CTRL,TOUCH,keys,S:()=>S,say,interact,get camBlend(){return camBlend;},get cPitch(){return cPitch;},set cPitch(v){cPitch=v;},get cDist(){return cDist;},set cDist(v){cDist=v;},get CLICKT(){return CLICKT;},groundClick,player_pos:()=>player.position};
 loop();

@@ -9,7 +9,9 @@ const OPEN_KEY_NEW='jeju_flow_newstory';
 let FI=false,tutRunT=0,tutJumped=false,tutLastTxt='',saveT=0,tutBeacon=null,openEl=null;
 const flowCss=document.createElement('style');flowCss.textContent=`.flow-hide #help,.flow-hide .tbar,.flow-hide #prompt{display:none!important}
 .fbtn{display:block;width:100%;margin:9px 0;padding:14px 18px;font:800 20px Malgun Gothic,sans-serif;color:#3a2410;background:linear-gradient(#ffe9a6,#f1b94e);border:3px solid #fff3c9;border-radius:18px;cursor:pointer;box-shadow:0 5px 0 #a96d1b,0 10px 24px rgba(0,0,0,.35);min-height:52px}
-.fbtn:active{transform:translateY(3px);box-shadow:0 2px 0 #a96d1b}.fbtn[disabled]{filter:grayscale(.85) brightness(.8);cursor:not-allowed;opacity:.6}`;document.head.appendChild(flowCss);
+.fbtn:active{transform:translateY(3px);box-shadow:0 2px 0 #a96d1b}.fbtn[disabled]{filter:grayscale(.85) brightness(.8);cursor:not-allowed;opacity:.6}
+/* 가로로 든 휴대폰: 타이틀을 한 화면에 (버튼 2열) */
+html.land #tBox{width:min(560px,calc(var(--gw)*88))!important;padding:4px!important;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}html.land #tBox>div{width:100%;margin:0!important}html.land #tBox br{display:none}html.land #tBox>.fbtn{width:calc(50% - 4px);margin:0 0 4px;font-size:17px;padding:8px 12px;min-height:48px}html.land #tNick{padding:9px 12px!important;margin:4px 0!important}`;document.head.appendChild(flowCss);
 const flowFade=el('div','position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .6s;z-index:44');
 const hasSave=()=>!!(QS.started||QS.stage>0||QS.coins>0);
 /* 예전 저장(오프닝 없던 버전) 호환: 이미 진행한 저장은 오프닝/튜토리얼을 본 것으로 처리 */
@@ -34,18 +36,18 @@ function cineTitle(dt,t){const a=t*.07+.6,cx=29,cz=-7,r=26;const x=cx+Math.cos(a
 function showTitle(){GAME.phase='title';window.__cine=cineTitle;flowHud(false);ENV.tFreeze=true;CLK.hour=10.2;setWeather('clear');
   if(!titleEl){titleEl=el('div','position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 30%,rgba(20,12,4,.55) 100%);font-family:Malgun Gothic,sans-serif;color:#fff7e6');}
   const can=hasSave();
-  titleEl.innerHTML=`<div style="width:min(420px,88vw);text-align:center;padding:14px"><div style="font:700 15px Malgun Gothic,sans-serif;color:#ffe08a;text-shadow:0 2px 6px #000;letter-spacing:2px">서귀포 표선 · 며늘아기농장</div>
-  <div style="font:900 clamp(30px,6.2vw,50px)/1.2 Malgun Gothic,sans-serif;margin:8px 0 22px;text-shadow:0 3px 0 #7a4a12,0 6px 18px rgba(0,0,0,.7);color:#fff3c9">제주살이,<br>뭔가 이상하다</div>
-  <input id="tNick" maxlength="12" placeholder="닉네임을 입력하세요 (캐릭터 위에 표시)" value="${(PLAYER.nick||'').replace(/"/g,'')}" style="width:100%;box-sizing:border-box;padding:12px 14px;margin-bottom:6px;font:700 17px Malgun Gothic,sans-serif;text-align:center;border:3px solid #fff3c9;border-radius:16px;background:rgba(255,250,235,.95);color:#3a2410"><button class="fbtn" id="tNew">🌱 새로운 이야기</button><button class="fbtn" id="tCont" ${can?'':'disabled'}>📖 이어하기${can?'':' (저장 없음)'}</button><button class="fbtn" id="tSet">⚙ 설정</button>
-  <div style="margin-top:12px;font-size:12px;color:#e8d8b8;text-shadow:0 1px 3px #000">PC: WASD·마우스 · 모바일: 조이스틱 터치</div></div>`;
+  titleEl.innerHTML=`<div id="tBox" style="width:min(420px,calc(var(--gw)*88));text-align:center;padding:14px"><div style="font:700 15px Malgun Gothic,sans-serif;color:#ffe08a;text-shadow:0 2px 6px #000;letter-spacing:2px">서귀포 표선 · 며늘아기농장</div>
+  <div style="font:900 clamp(30px,calc(var(--gw)*6.2),50px)/1.2 Malgun Gothic,sans-serif;margin:8px 0 22px;text-shadow:0 3px 0 #7a4a12,0 6px 18px rgba(0,0,0,.7);color:#fff3c9">제주살이,<br>뭔가 이상하다</div>
+  <input id="tNick" maxlength="12" placeholder="닉네임을 입력하세요 (캐릭터 위에 표시)" value="${(PLAYER.nick||'').replace(/"/g,'')}" style="width:100%;box-sizing:border-box;padding:12px 14px;margin-bottom:6px;font:700 17px Malgun Gothic,sans-serif;text-align:center;border:3px solid #fff3c9;border-radius:16px;background:rgba(255,250,235,.95);color:#3a2410"><button class="fbtn" id="tNew">🌱 새로운 이야기</button><button class="fbtn" id="tCont" ${can?'':'disabled'}>📖 이어하기${can?'':' (저장 없음)'}</button><button class="fbtn" id="tSet">⚙ 설정</button><button class="fbtn orientBtn" id="tOri">🔄 가로로</button>
+  <div style="margin-top:12px;font-size:12px;color:#e8d8b8;text-shadow:0 1px 3px #000">PC: WASD·마우스 · 모바일: 방향키 터치</div></div>`;
   titleEl.style.display='flex';if(!titleEl.parentNode)document.body.appendChild(titleEl);
   const tn=titleEl.querySelector('#tNick');tn.onkeydown=e=>e.stopPropagation();tn.oninput=()=>nickSave(tn.value);
   titleEl.querySelector('#tNew').onclick=()=>{nickSave(tn.value);can?confirmNew():beginNew();};
   titleEl.querySelector('#tCont').onclick=()=>{nickSave(tn.value);if(can)continueGame();};
-  titleEl.querySelector('#tSet').onclick=()=>menuToggle('set',true);
+  titleEl.querySelector('#tSet').onclick=()=>menuToggle('set',true);titleEl.querySelector('#tOri').onclick=()=>orientToggle();try{applyOrient();}catch(e){}
   fadeTo(0,700);}
 function confirmNew(){const m=el('div','position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center');
-  m.innerHTML=`<div style="width:min(380px,88vw);background:linear-gradient(#5a3a1a,#3a2410);border:3px solid #ffd35a;border-radius:20px;padding:22px;color:#fff7e6;font:16px/1.7 Malgun Gothic,sans-serif;text-align:center"><div style="font-weight:800;font-size:19px;color:#ffd35a">⚠ 처음부터 다시 시작할까요?</div><div style="margin:8px 0 14px">저장된 진행은 처음 상태로 돌아가요.<br><span style="font-size:13px;color:#e8d8b8">(이전 저장은 백업 칸에 따로 보관돼요)</span></div><button class="fbtn" id="cY" style="font-size:17px">네, 새로 시작</button><button class="fbtn" id="cN" style="font-size:17px;background:linear-gradient(#e8e0d0,#b9ab90);box-shadow:0 5px 0 #6d6250">취소 (이어하기로 돌아가기)</button></div>`;
+  m.innerHTML=`<div style="width:min(380px,calc(var(--gw)*88));background:linear-gradient(#5a3a1a,#3a2410);border:3px solid #ffd35a;border-radius:20px;padding:22px;color:#fff7e6;font:16px/1.7 Malgun Gothic,sans-serif;text-align:center"><div style="font-weight:800;font-size:19px;color:#ffd35a">⚠ 처음부터 다시 시작할까요?</div><div style="margin:8px 0 14px">저장된 진행은 처음 상태로 돌아가요.<br><span style="font-size:13px;color:#e8d8b8">(이전 저장은 백업 칸에 따로 보관돼요)</span></div><button class="fbtn" id="cY" style="font-size:17px">네, 새로 시작</button><button class="fbtn" id="cN" style="font-size:17px;background:linear-gradient(#e8e0d0,#b9ab90);box-shadow:0 5px 0 #6d6250">취소 (이어하기로 돌아가기)</button></div>`;
   document.body.appendChild(m);m.querySelector('#cN').onclick=()=>m.remove();
   m.querySelector('#cY').onclick=()=>{try{const raw=localStorage.getItem(QKEY);if(raw)localStorage.setItem(QKEY+'_backup_'+Date.now(),raw);localStorage.removeItem(QKEY);sessionStorage.setItem(OPEN_KEY_NEW,'1');}catch(e){}location.reload();};}
 function continueGame(){titleEl.style.display='none';fadeTo(1,500);setTimeout(()=>{flowRestore();ENV.tFreeze=c2Active()&&(QS.c2>=3&&QS.c2<=5);window.__cine=null;GAME.phase='play';flowHud(true);tutBegin();renderQHud();fadeTo(0,700);toast('📖 이어서 시작해요',2000);},550);}
@@ -57,7 +59,7 @@ const OPEN_SCENES=[
  {txt:'내가 도착한 곳은 서귀포 표선의 작은 흑염소 농장.<br>앞으로 이곳에서 새로운 생활을 시작할 예정이다.',dur:9,hour:11.2,c0:[23,2.6,5],c1:[27,2.4,3.4],l0:[30,2.2,-3.5],l1:[30,1.8,-2.5],pp:[31.8,1.2],pf:Math.PI},
  {txt:'그런데 한 마리가 계속 나를 빤히 쳐다본다. 이름은 장군이.<br>기분 탓인가? 방금 웃은 것 같은데.',dur:9,hour:15.3,goat:1},
  {txt:'제주에 온 첫날 밤. 아무도 열지 않은 축사의 문이 열려 있었다.<br>그리고 장군이가 사라졌다.',dur:9.5,hour:22.4,c0:[23,6.2,-12],c1:[25,4.8,-18],l0:[26,1.6,-30],l1:[26,1.4,-31],barn:1}];
-const opSub=el('div','position:fixed;left:50%;bottom:9%;transform:translateX(-50%);width:min(760px,92vw);text-align:center;color:#fff;font:700 clamp(15px,2.6vw,22px)/1.75 Malgun Gothic,sans-serif;text-shadow:0 2px 6px #000,0 0 14px #000;background:rgba(0,0,0,.42);border-radius:14px;padding:12px 18px;z-index:43;display:none;transition:opacity .5s');
+const opSub=el('div','position:fixed;left:50%;bottom:9%;transform:translateX(-50%);width:min(760px,calc(var(--gw)*92));text-align:center;color:#fff;font:700 clamp(15px,calc(var(--gw)*2.6),22px)/1.75 Malgun Gothic,sans-serif;text-shadow:0 2px 6px #000,0 0 14px #000;background:rgba(0,0,0,.42);border-radius:14px;padding:12px 18px;z-index:43;display:none;transition:opacity .5s');
 const opSkip=el('button','position:fixed;right:14px;top:calc(12px + env(safe-area-inset-top));z-index:46;display:none;padding:9px 16px;border:2px solid #fff3c9;border-radius:16px;background:rgba(0,0,0,.55);color:#fff;font:700 15px Malgun Gothic,sans-serif;cursor:pointer;min-height:40px');opSkip.textContent='건너뛰기 ▶▶';
 const opHint=el('div','position:fixed;left:50%;bottom:calc(2.5% );transform:translateX(-50%);color:#ffe9a6;font:12px Malgun Gothic,sans-serif;z-index:43;display:none;text-shadow:0 1px 3px #000');opHint.textContent='클릭 · 터치 · Enter 로 다음 장면';
 opSkip.onclick=e=>{e.stopPropagation();endOpening();};
@@ -89,7 +91,7 @@ function endOpening(){if(GAME.phase!=='opening')return;GAME.phase='chapter';OP.o
     player.position.set(FARM_FRONT[0],H(FARM_FRONT[0],FARM_FRONT[1]),FARM_FRONT[1]);floorY=H(FARM_FRONT[0],FARM_FRONT[1]);jy=0;vy=0;window.__v.facing=Math.PI/2;window.__v.yaw=Math.PI*1.5;
     qsave();showChapter('제1장','— 사라진 장군이',()=>{GAME.phase='play';flowHud(true);tutBegin();renderQHud();flowSave();});},560);}
 function showChapter(a,b,done){const c=el('div','position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff3c9;font-family:Malgun Gothic,sans-serif;text-shadow:0 3px 14px #000;pointer-events:none;opacity:0;transition:opacity .9s');
-  c.innerHTML=`<div style="font:700 clamp(18px,3vw,26px)/1.4 Malgun Gothic,sans-serif;letter-spacing:6px;color:#ffd35a">${a}</div><div style="font:900 clamp(30px,6vw,56px)/1.3 Malgun Gothic,sans-serif">${b}</div>`;
+  c.innerHTML=`<div style="font:700 clamp(18px,calc(var(--gw)*3),26px)/1.4 Malgun Gothic,sans-serif;letter-spacing:6px;color:#ffd35a">${a}</div><div style="font:900 clamp(30px,calc(var(--gw)*6),56px)/1.3 Malgun Gothic,sans-serif">${b}</div>`;
   setTimeout(()=>c.style.opacity=1,50);setTimeout(()=>{c.style.opacity=0;fadeTo(0,1400);},2900);setTimeout(()=>{c.remove();done&&done();},3900);}
 function beginNew(){titleEl.style.display='none';QS.started=false;startOpening();}
 
@@ -132,12 +134,13 @@ function flowUpdate(dt,t,sp,running,moving){
   nickUpdate();nickPlace();guideUpdate(dt,t);mapLive(dt);
   if(GAME.phase==='title')return;
   if(GAME.phase!=='play')return;
-  tutTick(dt,running);ch2Tick(dt,t);try{uxTick(dt,t);}catch(e){console.warn(e);}
+  tutTick(dt,running);ch2Tick(dt,t);try{uxTick(dt,t);}catch(e){console.warn(e);}try{orTick(dt,t);}catch(e){console.warn(e);}try{shopTick();}catch(e){console.warn(e);}
   saveT+=dt;if(saveT>2){saveT=0;flowSave();}}
 
 /* ---------------- 퀘스트 목표 / 퀘스트창 ---------------- */
 function currentObjective(){const s=QS.stage;
   if(QS.tut>=1&&QS.tut<5){const tx=tutText();return{head:'📖 기본 조작 안내 ('+Math.min(QS.tut,4)+'/4)',obj:tx?tx[0]:'',hint:tx?tx[1]:'',go:false,skip:true};}
+  if(orActive()){try{return orObjective();}catch(e){}}
   if(c2Active()){try{return c2Objective();}catch(e){}}
   const n=QS.fp.reduce((a,b)=>a+b,0),H1='📜 제1장 · 사라진 장군이';
   if(s===0)return{head:H1,obj:'춘자 할망에게 말을 걸기',hint:'우물가의 노란 ! 표시',go:true};
@@ -155,7 +158,7 @@ function chapterSteps(){const s=QS.stage,td=QS.tut>=5||s>=1,st=CH1_STOP_AT_GATE;
    {ch:1,t:'수상한 숲으로',d:'발자국을 따라 직접 숲 입구까지 걸어간다.',s:s>=4?'done':s>=3?'active':'lock',go:true},
    {ch:1,t:'숲속에서 장군이를 찾다',d:'숲 속으로 도망친 장군이를 따라가 붙잡는다.',s:st?'lock':s>=5?'done':s>=4?'active':'lock',lockMsg:'🔒 다음 단계에서 이어져요.',go:!st},
    {ch:1,t:'말하는 흑염소',d:'장군이를 데리고 춘자 할망에게 돌아가 보상을 받는다.',s:st?'lock':s>=6?'done':s>=5?'active':'lock',lockMsg:'🔒 다음 단계에서 이어져요. (보상은 장군이를 구출한 뒤에 받아요)',go:!st}];
-  if(!CH2_READY)L.push({ch:2,t:'감귤밭의 수상한 삼촌',d:'',s:'lock',lockMsg:'🔒 준비 중인 챕터예요. 지금은 1장을 마치면 3장이 바로 열려요.'});
+  if(!CH2_READY)L.push({ch:2,t:'감귤밭의 수상한 삼촌',d:'',s:'lock',lockMsg:'🔒 준비 중인 챕터예요. 지금은 1장을 마치면 3장이 바로 열려요.'});else try{L.push(...orSteps());}catch(e){}
   try{L.push(...ch3Steps());}catch(e){}
   return L;}
 function chapterNote(){const c=el('div','position:fixed;left:50%;top:30%;transform:translate(-50%,-50%);background:linear-gradient(#5a3a1a,#3a2410);border:3px solid #ffd35a;border-radius:20px;padding:18px 28px;text-align:center;color:#fff7e6;font:17px/1.8 Malgun Gothic,sans-serif;z-index:40;box-shadow:0 0 40px rgba(255,200,80,.4);transition:opacity .6s');
@@ -165,6 +168,7 @@ function chapterNote(){const c=el('div','position:fixed;left:50%;top:30%;transfo
 function frontSpot(tx,tz,r){const px=player.position.x,pz=player.position.z,base=Math.atan2(px-tx,pz-tz);for(let i=0;i<12;i++){const a=base+(i%2?1:-1)*Math.ceil(i/2)*.52;const x=tx+Math.sin(a)*r,z=tz+Math.cos(a)*r;if(!blocked(x,z))return[x,z];}return[tx+r,tz];}
 function questGo(){if(GAME.phase!=='play'||QD.open||window.__mgActive||MG.state!=='hub'||window.__frz)return;
   if(tutBlock()){toast('먼저 안내를 끝까지 따라가 보세요 🙂',1600);return;}
+  if(orActive())return orGo();
   if(c2Active()&&C2.built&&QS.c2<7)return c2Go();
   const s=QS.stage;let tg=null,act=null,r=2.4;
   if(s===0){tg=CH_POS;act=()=>talkChunja();}

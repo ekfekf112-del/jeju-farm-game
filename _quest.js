@@ -34,10 +34,10 @@ function portraitURL(kind){const c=document.createElement('canvas');c.width=c.he
     E(80,126,24,18,'#3a3036');E(70,122,3.5,3,'#111');E(90,122,3.5,3,'#111');A(80,132,10,.1*Math.PI,.9*Math.PI,'#a05050',3);}
   return c.toDataURL();}
 /* ----- 대화창 ----- */
-const WHO={halmang:['춘자 할망','#ffd77a'],hero:['나 (며늘아기)','#bfe3ff'],goat:['장군이','#ffc7c7'],narr:['','#dddddd']};
+const WHO={halmang:['춘자 할망','#ffd77a'],hero:['나 (며늘아기)','#bfe3ff'],goat:['장군이','#ffc7c7'],narr:['','#dddddd'],samchon:['감귤밭 삼촌','#ffc98a'],voice:['??? 먼 곳의 목소리','#bfe8ff']};
 const PORT={};for(const k of['halmang','hero','goat'])PORT[k]=portraitURL(k);
 const QD={open:false,lines:[],i:0,full:'',pos:0,typing:false,onEnd:null,gotChoices:false};
-const qdbox=el('div','position:fixed;left:50%;bottom:34px;transform:translateX(-50%);width:min(800px,94vw);display:none;gap:14px;align-items:stretch;background:rgba(40,26,14,.95);border:3px solid #e8c27a;border-radius:20px;padding:14px;color:#fff7e6;box-shadow:0 10px 40px rgba(0,0,0,.55);z-index:30');
+const qdbox=el('div','position:fixed;left:50%;bottom:34px;transform:translateX(-50%);width:min(800px,calc(var(--gw)*94));display:none;gap:14px;align-items:stretch;background:rgba(40,26,14,.95);border:3px solid #e8c27a;border-radius:20px;padding:14px;color:#fff7e6;box-shadow:0 10px 40px rgba(0,0,0,.55);z-index:30');
 qdbox.innerHTML='<div id="qdp" style="flex:0 0 122px;height:122px;border-radius:14px;border:3px solid #e8c27a;background-size:cover;background-position:center"></div><div style="flex:1;display:flex;flex-direction:column;min-width:0"><div id="qdn" style="font:700 17px Malgun Gothic,sans-serif;margin-bottom:6px"></div><div id="qdt" style="font:17px/1.65 Malgun Gothic,sans-serif;min-height:56px"></div><div id="qdc" style="margin-top:8px"></div><div id="qdh" style="text-align:right;font-size:12px;color:#e8c27a;margin-top:auto">E ▶</div></div>';
 const qdp=qdbox.querySelector('#qdp'),qdn=qdbox.querySelector('#qdn'),qdt=qdbox.querySelector('#qdt'),qdc=qdbox.querySelector('#qdc'),qdh=qdbox.querySelector('#qdh');
 function dialogue(lines,onEnd){QD.lines=lines;QD.i=0;QD.onEnd=onEnd||null;QD.open=true;window.__frz=1;qdbox.style.display='flex';showLine();}
@@ -64,13 +64,13 @@ const QOBJ=()=>{const s=QS.stage,n=QS.fp.reduce((a,b)=>a+b,0);return[
   ['장군이를 데리고 춘자 할망에게 돌아가기','👵 장군이가 따라오는지 확인하며 걸으세요.']][s]||null;};
 let _qk='';
 function renderQHud(){const o=typeof currentObjective==='function'?currentObjective():null,g=typeof guideInfo==='function'?guideInfo():null;
-  if(!o)qhud.innerHTML=`<div style="color:#ffd35a;font-weight:700">📜 메인 퀘스트</div><div style="color:#a9e0a0">✅ 1장 완료 · 다음 챕터 준비 중</div>`;
+  if(!o)qhud.innerHTML=`<div style="color:#a0521a;font-weight:800">📜 메인 퀘스트</div><div style="color:#2e7d32">✅ 1장 완료 · 다음 챕터 준비 중</div>`;
   else{const gOn=SET.guide!==false;
-    qhud.innerHTML=`<div style="color:#ffd35a;font-weight:700;font-size:12px">${o.head}</div><div style="margin-top:3px;font-size:1.12em;font-weight:700"><span style="color:#ffb3a8">👉 지금 할 일</span> · ${o.obj}</div>`
-    +(g?`<div class="qh-loc" style="font-size:12px;margin-top:3px">📍 <b>${g.name}</b><br class="qh-br"><span class="qh-place" style="color:#bfe3ff">장소 · ${g.place}</span><br class="qh-br"><span class="qh-dist" style="color:#ffb3a8">남은 거리 · <b id="qdist">${Math.round(guideDist(g))}m</b></span></div>`:'')
-    +(o.hint?`<div class="qh-hint" style="font-size:11.5px;color:#bfe3ff;margin-top:2px">${o.hint}</div>`:'')
-    +(g?`<div class="qh-red" style="font-size:11.5px;color:#ff8a80;margin-top:2px">${gOn?'빨간 화살표를 따라 이동하세요.':'길 안내가 꺼져 있어요.'}</div>`:'')
-    +`<div style="display:flex;gap:5px;margin-top:5px;flex-wrap:wrap">${g?`<button id="qguide" style="padding:5px 9px;border:0;border-radius:12px;background:${gOn?'#ff5a4a':'#8a7a6a'};color:#fff;font:700 12px Malgun Gothic,sans-serif;cursor:pointer;min-height:30px">🧭 길 안내 ${gOn?'ON':'OFF'}</button>`:''}${o.skip?'<button id="qskip" style="padding:5px 9px;border:0;border-radius:12px;background:#e8e0d0;color:#3a2410;font:700 12px Malgun Gothic,sans-serif;cursor:pointer;min-height:30px">⏭ 안내 건너뛰기</button>':''}<button id="qall" style="padding:5px 9px;border:0;border-radius:12px;background:#bfe3ff;color:#1f3a5a;font:700 12px Malgun Gothic,sans-serif;cursor:pointer;min-height:30px">📜 전체 퀘스트</button>${o.go?'<button id="qgo" style="padding:5px 9px;border:0;border-radius:12px;background:#ffd36a;color:#3a2410;font:700 12px Malgun Gothic,sans-serif;cursor:pointer;min-height:30px">📍 목적지로 이동</button>':''}</div><div class="qh-q" style="font-size:10.5px;opacity:.65;margin-top:2px">Q · 전체 퀘스트</div>`;}
+    try{uxObjChanged(o);}catch(e){}qhud.innerHTML=`<div style="color:#a0521a;font-weight:800;font-size:12px">${o.head}</div><div style="margin-top:3px;font-size:1.12em;font-weight:700"><span style="color:#d2302a">👉 지금 할 일</span> · ${o.obj}</div>`
+    +(g?`<div class="qh-loc" style="font-size:12px;margin-top:3px">📍 <b>${g.name}</b><br class="qh-br"><span class="qh-place" style="color:#2a6aa0">장소 · ${g.place}</span><br class="qh-br"><span class="qh-dist" style="color:#c0392b">남은 거리 · <b id="qdist">${Math.round(guideDist(g))}m</b></span></div>`:'')
+    +(o.hint?`<div class="qh-hint" style="font-size:11.5px;color:#2a6aa0;margin-top:2px">${o.hint}</div>`:'')
+    +(g?`<div class="qh-red" style="font-size:11.5px;color:#c0392b;margin-top:2px">${gOn?'빨간 화살표를 따라 이동하세요.':'길 안내가 꺼져 있어요.'}</div>`:'')
+    +`<div style="display:flex;gap:5px;margin-top:5px;flex-wrap:wrap">${g?`<button id="qguide" style="padding:5px 9px;border:0;border-radius:12px;background:${gOn?'#ff5a4a':'#8a7a6a'};color:#fff;font:700 12px Malgun Gothic,sans-serif;cursor:pointer;min-height:30px">🧭 길 안내 ${gOn?'ON':'OFF'}</button>`:''}${o.skip?'<button id="qskip" style="padding:5px 9px;border:1px solid #c9b48a;border-radius:12px;background:#efe4cc;color:#3a2410;font:700 12px Malgun Gothic,sans-serif;cursor:pointer;min-height:30px">⏭ 안내 건너뛰기</button>':''}<button id="qall" style="padding:5px 9px;border:0;border-radius:12px;background:#2a6aa0;color:#fff;font:700 12px Malgun Gothic,sans-serif;cursor:pointer;min-height:30px">📜 전체 퀘스트</button>${o.go?'<button id="qgo" style="padding:5px 9px;border:0;border-radius:12px;background:#e0641a;color:#fff;font:700 12px Malgun Gothic,sans-serif;cursor:pointer;min-height:30px">📍 목적지로 이동</button>':''}</div><div class="qh-q" style="font-size:10.5px;opacity:.65;margin-top:2px">Q · 전체 퀘스트</div>`;}
   const k=o?o.head+o.obj:'done';if(k!==_qk&&_qk!==''){qhud.animate([{transform:'scale(1.07)',boxShadow:'0 0 22px #ffd35a'},{transform:'scale(1)',boxShadow:'none'}],{duration:700});}_qk=k;
   const g4=qhud.querySelector('#qall');if(g4){g4.onclick=()=>qwToggle(true);g4.onkeydown=e=>e.preventDefault();}const g3=qhud.querySelector('#qskip');if(g3){g3.onclick=()=>tutSkip();g3.onkeydown=e=>e.preventDefault();}const g1=qhud.querySelector('#qgo');if(g1){g1.onclick=()=>questGo();g1.onkeydown=e=>e.preventDefault();}
   const g2=qhud.querySelector('#qguide');if(g2){g2.onclick=()=>{SET.guide=SET.guide===false;saveSettings();renderQHud();};g2.onkeydown=e=>e.preventDefault();}}
@@ -130,13 +130,14 @@ function qSync(){const s=QS.stage;
   if(s>=5&&!gj.follow&&s===5){gj.away=false;gj.follow=true;gj.bond=Math.max(gj.bond,75);gj.st='follow';}}
 if(QS.stage===5){gj.follow=true;gj.bond=Math.max(gj.bond,75);}
 /* ----- 상호작용 ----- */
-function qNear(L){if(typeof ch2Near==='function')ch2Near(L);if(typeof npcNear==='function')npcNear(L);if(typeof mgNear==='function')mgNear(L);return qNear0(L);}
+function qNear(L){if(typeof orNear==='function')orNear(L);if(typeof ch2Near==='function')ch2Near(L);if(typeof npcNear==='function')npcNear(L);if(typeof mgNear==='function')mgNear(L);return qNear0(L);}
 function qNear0(L){if(QD.open)return;const px=player.position.x,pz=player.position.z,d=(x,z)=>Math.hypot(px-x,pz-z),s=QS.stage;
   {const dd=d(CH_POS[0],CH_POS[1]);if(dd<3.6&&QS.tut>=4)L.push([dd*.4-2,'q_chunja','E — 대화하기']);}
   if(s===1){const dd=d(SPOT[0],SPOT[1]);if(dd<3.4)L.push([dd*.4-2,'q_spot','E · 장군이의 자리 살펴보기']);}
   if(s===2)fpG.forEach((o,i)=>{if(QS.fp[i])return;const dd=d(o.p[0],o.p[1]);if(dd<2.6)L.push([dd*.4-2,'q_fp','E · 발자국 살펴보기',i]);});
   if(s===4&&!CH1_STOP_AT_GATE){const p=gj.g.position,dd=d(p.x,p.z);if(dd<3.6)L.push([dd*.4-2,'q_goat','E · 바위 뒤의 장군이에게 다가가기']);}}
 function qAct(n){
+  if(typeof orAct==='function'&&orAct(n))return true;
   if(typeof ch2Act==='function'&&ch2Act(n))return true;
   if(typeof npcAct==='function'&&npcAct(n))return true;
   if(typeof mgAct==='function'&&mgAct(n))return true;
@@ -147,7 +148,7 @@ function qAct(n){
     else{renderQHud();qSync();if(c===1)dialogue([{who:'hero',text:'장군이의 발굽 자국이야. 아직 새로 난 거야. 다음 자국을 찾아보자.'}]);}return true;}
   if(n[1]==='q_goat'){if(QS.stage!==4)return true;dialogue([{who:'narr',text:'(바위 뒤에서 커다란 검은 염소가 고개를 쏙 내민다. 풀을 질겅질겅 씹으며 당신을 쳐다본다.)'},{who:'hero',text:'장군이! 여기 있었구나! 이리 와!'},{who:'narr',text:'(장군이가 "메에~" 하고 울더니, 숲 안쪽으로 쏜살같이 달아난다!)'},{who:'hero',text:'앗, 거기 서! 따라가서 붙잡아야겠어!'}],()=>forestStart());return true;}
   return false;}
-function talkChunja(){const s=QS.stage;SFX.talk();if(typeof ch2Talk==='function'&&ch2Talk())return;
+function talkChunja(){const s=QS.stage;SFX.talk();if(typeof orHalmang==='function'&&orHalmang())return;if(typeof ch2Talk==='function'&&ch2Talk())return;
   if(QS.tut===4){QS.tut=5;qsave();SFX.ding();toast('✔ 안내 완료! 이제 직접 모험을 시작해 보세요.',2600);renderQHud();}
   if(s===0){const accept=()=>{SFX.accept();toast('📜 퀘스트 수락: 사라진 장군이',3000);qStage(1,true);SFX.accept();renderQHud();dialogue([{who:'halmang',text:'고맙구나, 아가. 장군이가 늘 서 있던 자리부터 한번 살펴보렴.'},{who:'halmang',text:'그 녀석은 겉은 우락부락해도 속은 여린 놈이란다. 어서 가 보거라.'}]);};
     const later=()=>dialogue([{who:'halmang',text:'그래… 바쁜 게지. 마음이 정해지면 언제든 오너라. 할망은 우물가에 있을 테니.'}]);
@@ -167,7 +168,7 @@ function giveReward(){QS.coins+=300;QS.items.golden=(QS.items.golden||0)+1;F.fee
 function secretScene(){if(QS.secret)return;QS.secret=true;qsave();
   dialogue([{who:'narr',text:'(할망이 우물가로 돌아서 멀어지자, 장군이가 슬쩍 고개를 돌려 당신을 똑바로 쳐다본다.)'},{who:'goat',text:'"쉿, 할망한테는 비밀이야. 내가 말한다는 거."'},{who:'hero',text:'…알았어. 근데 왜 비밀이야? 그리고 넌 대체 정체가 뭐야?'},{who:'goat',text:'"그건 나도 잘 몰라서 찾는 중이라게. 숲 깊은 곳에, 나만 아는 문이 있어. 다음에 알려 줄게. 일단 감귤 하나만 줘."'},{who:'narr',text:'(장군이는 아무 일 없었다는 듯 풀을 뜯기 시작한다.)'}],chapterCard);}
 function chapterCard(){const b=el('div','position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(rgba(255,200,120,.35),rgba(15,10,28,.93));color:#fff7e6;padding:40px;z-index:50;opacity:0;transition:opacity .8s');
-  b.innerHTML='<div style="font-size:15px;color:#e8c27a;letter-spacing:4px">CHAPTER 1 CLEAR</div><h2 style="font-size:38px;color:#ffe08a;margin:10px 0">사라진 장군이</h2><p style="max-width:560px;font:18px/1.9 Malgun Gothic,sans-serif">장군이는 돌아왔다. 하지만 그가 입을 연 순간, 제주의 이야기는 이제 막 시작되었다.</p><p style="color:#a9e0a0;font:700 17px/1.7 Malgun Gothic,sans-serif">'+(CH2_READY?'다음 챕터 · 제2장 감귤밭의 수상한 삼촌':'다음 챕터 · 제2장 감귤밭의 수상한 삼촌 (준비 중)<br><span style="color:#bfe3ff">지금 열린 이야기 · 제3장 밤마다 움직이는 돌하르방 — 우물가의 춘자 할망에게 가 보세요</span>')+'</p><button style="margin-top:18px;padding:10px 32px;font:700 18px Malgun Gothic,sans-serif;background:#ffd36a;border:0;border-radius:30px;cursor:pointer;color:#3a2410">계속 플레이하기</button>';
+  b.innerHTML='<div style="font-size:15px;color:#e8c27a;letter-spacing:4px">CHAPTER 1 CLEAR</div><h2 style="font-size:38px;color:#ffe08a;margin:10px 0">사라진 장군이</h2><p style="max-width:560px;font:18px/1.9 Malgun Gothic,sans-serif">장군이는 돌아왔다. 하지만 그가 입을 연 순간, 제주의 이야기는 이제 막 시작되었다.</p><p style="color:#a9e0a0;font:700 17px/1.7 Malgun Gothic,sans-serif">'+(CH2_READY?'다음 챕터 · 제2장 감귤밭의 수상한 삼촌<br><span style="color:#bfe3ff">우물가의 춘자 할망에게 가 보세요 · 🪙 코인으로 할망 가게에서 🎀 리본을 살 수 있어요</span>':'다음 챕터 · 제2장 감귤밭의 수상한 삼촌 (준비 중)<br><span style="color:#bfe3ff">지금 열린 이야기 · 제3장 밤마다 움직이는 돌하르방 — 우물가의 춘자 할망에게 가 보세요</span>')+'</p><button style="margin-top:18px;padding:10px 32px;font:700 18px Malgun Gothic,sans-serif;background:#ffd36a;border:0;border-radius:30px;cursor:pointer;color:#3a2410">계속 플레이하기</button>';
   requestAnimationFrame(()=>b.style.opacity=1);b.querySelector('button').onclick=()=>{b.style.opacity=0;setTimeout(()=>b.remove(),800);};}
 /* ----- 미니맵 목적지 ----- */
 function qMarks(){if(typeof tutMarks==='function'){const m=tutMarks();if(m)return m;}if(QS.tracked&&QS.tracked!=='main'&&typeof sideMarks==='function'){const m=sideMarks();if(m)return m;}const s=QS.stage,px=player.position.x,pz=player.position.z;
