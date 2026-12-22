@@ -280,6 +280,7 @@ const TOUCH={sx:0,sz:0,run:false,jump:false};   // 모바일 조이스틱/버튼
 const clampV=(v,a,b)=>Math.max(a,Math.min(b,v));
 let camBlend=0,lastMove=-99,cPitch=CTRL.chasePitch,cDist=CTRL.chaseDist,CLICKT=null,clickDown=null;
 let yaw=0,pitch=CTRL.camPitch,dist=CTRL.camDist,drag=false,facing=Math.PI,pvx=0,pvz=0,walk=0,vy=0,jy=0,grounded=true,floorY=0;const keys={};
+let moveYaw=0,inAng=null;   // 9단계: 방향키를 누른 순간의 카메라 방향을 기준으로 곧게 걷고, 카메라가 등 뒤로 따라 돎
 addEventListener('keydown',e=>{if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toLowerCase();keys[k]=true;if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if(k==='e')interact();});
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
 function releaseInputs(){for(const k in keys)keys[k]=false;TOUCH.sx=TOUCH.sz=0;TOUCH.run=false;TOUCH.jump=false;if(window.__touchReset)window.__touchReset();}
@@ -316,7 +317,9 @@ function loop(){
   const m0=Math.hypot(ix,iz);if(m0>1){ix/=m0;iz/=m0;}const mag=Math.min(1,m0);
   const wantRun=!FZ&&(keys.shift||TOUCH.run)&&mag>0,spd=wantRun?CTRL.run:CTRL.walk*Math.max(.55,mag);
   let tvx=0,tvz=0,movingIn=mag>0,autoMoving=false;if(mag>0&&CLICKT)clickCancel();
-  if(mag>0){const m=Math.hypot(ix,iz),fx=-Math.sin(yaw),fz=-Math.cos(yaw),rx=Math.cos(yaw),rz=-Math.sin(yaw),dx=(rx*ix-fx*iz)/m,dz=(rz*ix-fz*iz)/m;tvx=dx*spd;tvz=dz*spd;facing=Math.atan2(dx,dz);}
+  {const camFree=(SET.camMode||'auto')==='wide'||window.__mgActive||drag||keys.z||keys.c;   /* 넓은 시점·미니게임·직접 돌리는 중에는 카메라를 자동으로 돌리지 않음 */
+   if(mag>0){const a=Math.atan2(ix,-iz),d=inAng===null?9:Math.abs(Math.atan2(Math.sin(a-inAng),Math.cos(a-inAng)));if(camFree||d>.3){moveYaw=yaw;inAng=a;}}else inAng=null;}
+  if(mag>0){const m=Math.hypot(ix,iz),fx=-Math.sin(moveYaw),fz=-Math.cos(moveYaw),rx=Math.cos(moveYaw),rz=-Math.sin(moveYaw),dx=(rx*ix-fx*iz)/m,dz=(rz*ix-fz*iz)/m;tvx=dx*spd;tvz=dz*spd;facing=Math.atan2(dx,dz);}
   else if(CLICKT&&!FZ){const ddx=CLICKT.x-player.position.x,ddz=CLICKT.z-player.position.z,dd=Math.hypot(ddx,ddz);CLICKT.lt+=dt;
     if(CLICKT.lt>.3){if(Math.hypot(player.position.x-CLICKT.lx,player.position.z-CLICKT.lz)<.35)CLICKT.stuck++;else CLICKT.stuck=0;CLICKT.lx=player.position.x;CLICKT.lz=player.position.z;CLICKT.lt=0;}
     if(dd<.6||CLICKT.stuck>=3)clickCancel();else{const rs=keys.shift?CTRL.run:CTRL.walk;tvx=ddx/dd*rs;tvz=ddz/dd*rs;facing=Math.atan2(ddx,ddz);movingIn=true;autoMoving=true;}}
@@ -345,7 +348,7 @@ function loop(){
   else{
   if(movingIn)lastMove=t;const camMode=SET.camMode||'auto',wantChase=camMode==='chase'||(camMode==='auto'&&t-lastMove<CTRL.idleBack);
   camBlend+=((wantChase?1:0)-camBlend)*(1-Math.exp(-CTRL.camBlendRate*dt));
-  if(wantChase&&camBlend>.3&&!drag&&movingIn&&(autoMoving||(Math.abs(ix)<.35&&iz<0))){let dy=(facing+Math.PI)-yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));yaw+=dy*(1-Math.exp(-CTRL.yawFollow*dt));}
+  if(wantChase&&!window.__mgActive&&!drag&&!keys.z&&!keys.c&&movingIn){let dy=(facing+Math.PI)-yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));const st=dy*(1-Math.exp(-CTRL.yawFollow*dt)),mx1=2.6*dt;yaw+=Math.max(-mx1,Math.min(mx1,st));}
   const mixP=pitch+(cPitch-pitch)*camBlend,mixD=dist+(cDist-dist)*camBlend;
   const tp=inH?Math.max(mixP,.85):mixP,td=inH?Math.min(mixD,7.5):mixD;effPitch+=(tp-effPitch)*Math.min(1,dt*5);effDist+=(td-effDist)*Math.min(1,dt*5);
   const ft=tmp.set(player.position.x,player.position.y+1.8,player.position.z);if(camFocus.distanceTo(ft)>25)camFocus.copy(ft);else camFocus.lerp(ft,1-Math.exp(-CTRL.camFollow*dt));   // 프레임과 무관하게 부드럽게 따라오는 카메라

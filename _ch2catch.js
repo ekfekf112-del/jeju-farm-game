@@ -32,11 +32,11 @@ const ORCH={id:'orchard',title:'감귤 받기',icon:'🍊',
       if(f.st==='fall'){f.vy-=14*dt;f.y+=f.vy*dt;f.m.position.set(f.x,f.y,f.z);f.mk.material.opacity=.35+.5*(1-f.y/6);
         if(f.y<2.1&&f.y>.2&&Math.hypot(p.x-f.x,p.z-f.z)<1.35){orcGot(f,i,true);continue;}
         if(f.y<=.18){f.y=.18;f.st='ground';f.life=6;f.m.position.y=.18;scene.remove(f.mk);}}
-      else if(f.st==='ground'){f.life-=dt;f.m.visible=f.life>1.5||Math.sin(t*20)>0;if(Math.hypot(p.x-f.x,p.z-f.z)<1.1){orcGot(f,i,false);continue;}if(f.life<=0){scene.remove(f.m);ORC.fr.splice(i,1);}}}
+      else if(f.st==='ground'){if(!f.gold)f.life-=dt;/* 황금 감귤은 주울 때까지 사라지지 않음 */f.m.visible=f.life>1.5||Math.sin(t*20)>0;if(Math.hypot(p.x-f.x,p.z-f.z)<1.1){orcGot(f,i,false);continue;}if(f.life<=0){scene.remove(f.m);ORC.fr.splice(i,1);}}}
     if(ORC.goldM){ORC.goldM.rotation.y+=dt*3;}
     ORC.tip-=dt;if(ORC.tip<=0){ORC.tip=1;const falling=ORC.fr.length>0;
-      api.hint(ORC.over?'🎉 황금 감귤을 받았다!':ORC.gold?'✨ 황금 감귤이 떨어진다! 노란 원으로 가요!':!falling?(nearTree?'「🌳 흔들기」를 눌러 나무를 흔들어요!':'가운데 큰 나무 곁으로 가서 「🌳 흔들기」를 눌러요'):'🟡 노란 원 = 감귤이 떨어질 곳! 그 위에 서 있으면 바구니에 쏙!');}
-    api.hud(`<div style="font-weight:800;color:#ffd35a;font-size:16px">🍊 할아버지 감귤나무 수확</div><div style="font-size:15px">🧺 바구니 <b style="color:#ffe08a;font-size:18px">${Math.min(ORC.n,ORC_GOAL)}</b> / ${ORC_GOAL}${ORC.n>=ORC_GOAL?' · <span style="color:#ffd35a">✨ 황금 감귤을 받아요!</span>':''}</div>`);},
+      api.hint(ORC.over?'🎉 황금 감귤을 받았다!':ORC.gold?'✨ 반짝이는 황금 감귤에 다가가면 끝! (사라지지 않아요)':!falling?(nearTree?'「🌳 흔들기」를 눌러 나무를 흔들어요!':'가운데 큰 나무 곁으로 가서 「🌳 흔들기」를 눌러요'):'🟡 노란 원 = 감귤이 떨어질 곳! 그 위에 서 있으면 바구니에 쏙!');}
+    api.hud(`<div style="font-weight:800;color:#ffd35a;font-size:16px">🍊 할아버지 감귤나무 수확</div><div style="font-size:15px">🧺 바구니 <b style="color:#ffe08a;font-size:18px">${Math.min(ORC.n,ORC_GOAL)}</b> / ${ORC_GOAL}${ORC.n>=ORC_GOAL?` · <span style="color:#ffd35a">✨ 황금 감귤까지 ${ORC.goldM?Math.round(Math.hypot(p.x-ORC.goldM.position.x,p.z-ORC.goldM.position.z)):0}m</span>`:''}</div>`);},
   exit(){ORC.on=false;orcBtn.style.display='none';for(const f of ORC.fr){scene.remove(f.m);if(f.mk)scene.remove(f.mk);}ORC.fr=[];if(ORC.basket)scene.remove(ORC.basket);if(ORC.G)scene.remove(ORC.G);ORC.G=null;ORC.goldM=null;}};
 /* 흔들기 버튼 */
 const orcBtn=el('div','position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:27;display:none;pointer-events:none');
@@ -47,8 +47,8 @@ addEventListener('keydown',e=>{if(ORC.on&&(e.key==='e'||e.key==='E'||e.key===' '
 function orcUpd(){}
 function orcShake(){if(!ORC.on||ORC.over)return;const p=player.position;if(Math.hypot(p.x-ORC.cx,p.z-ORC.cz)>3.4){toast('🌳 가운데 큰 나무 곁으로 가세요',1400);return;}if(ORC.shakeCd>0)return;
   ORC.shakeCd=1.6;ORC.wob=1;SFX.found&&SFX.found();
-  const want=ORC.n>=ORC_GOAL?2:5;for(let k=0;k<want;k++)orcDrop(false,k*.35+Math.random()*.25);
-  if(ORC.n>=ORC_GOAL&&!ORC.gold){ORC.gold=true;orcDrop(true,1.1);toast('✨ 반짝! 황금 감귤이 떨어진다!',2000);}}
+  if(ORC.gold){toast('✨ 반짝이는 황금 감귤을 주우러 가요!',1500);return;}const want=5;for(let k=0;k<want;k++)orcDrop(false,k*.35+Math.random()*.25);
+  }
 function orcDrop(gold,wait){const a=Math.random()*Math.PI*2,r=2.6+Math.random()*(gold?3:5.5),x=ORC.cx+Math.cos(a)*r,z=ORC.cz+Math.sin(a)*r;
   const m=new THREE.Mesh(new THREE.SphereGeometry(gold?.32:.22,14,10),new THREE.MeshStandardMaterial({color:gold?0xffd23a:0xff9a1c,roughness:.4,emissive:gold?0xffaa00:0x552200,emissiveIntensity:gold?.9:.2,metalness:gold?.4:0}));m.position.set(x,6,z);m.castShadow=true;scene.add(m);
   const mk=new THREE.Mesh(new THREE.RingGeometry(.75,1.05,28).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:gold?0xffe14a:0xffd35a,transparent:true,opacity:.4,depthWrite:false,fog:false}));mk.position.set(x,.05,z);scene.add(mk);
@@ -56,7 +56,7 @@ function orcDrop(gold,wait){const a=Math.random()*Math.PI*2,r=2.6+Math.random()*
 function orcGot(f,i,air){scene.remove(f.m);if(f.mk)scene.remove(f.mk);ORC.fr.splice(i,1);
   if(f.gold){ORC.over=true;SFX.fanfare&&SFX.fanfare();toast('✨ 황금 감귤을 받았다!',2200);QS.items.golden=(QS.items.golden||0)+1;qsave();setTimeout(orcWin,1300);return;}
   ORC.n++;SFX.coin?SFX.coin():(SFX.accept&&SFX.accept());if(air&&ORC.n%3===0)toast('🍊 나이스 캐치!',800);
-  if(ORC.n===ORC_GOAL)toast('🧺 바구니가 가득! 한 번 더 흔들어 보세요',2200);}
+  if(ORC.n>=ORC_GOAL&&!ORC.gold){ORC.gold=true;ORC.wob=1;orcDrop(true,1);toast('🧺 바구니가 가득! ✨ 황금 감귤이 떨어진다!',2400);}}
 function orchardStart(){if(MG.state!=='hub'||!orActive()||QS.ch2s!==2)return;MG.state='starting';SFX.found&&SFX.found();
   dialogue([{who:'samchon',text:'자, 바구니 받아! 나무를 흔들면 감귤이 떨어진다. 바닥에 노란 원이 생기는 곳으로 떨어지니까, 그 위에서 받으라게.'},{who:'samchon',text:'감귤 12개를 모으면… 글쎄, 뭔가 특별한 게 떨어질지도 모르지.'}],
     ()=>mgTransition('🍊 할아버지 감귤나무','나무를 흔들고 떨어지는 감귤을 받아요!',()=>{window.__mgActive=true;hubHud(false);mgBox.style.display='block';mgHint.style.display='block';MG.state='play';MG.active=ORCH;ORCH.enter(MGAPI);},null));
