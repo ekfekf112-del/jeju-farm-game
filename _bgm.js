@@ -33,7 +33,7 @@ function bgmCtx(){if(BGM.ctx)return BGM.ctx;
   return BGM.ctx;}
 function bgmMood(){
   if(GAME.phase==='title'||GAME.phase==='boot'||GAME.phase==='opening')return'day';
-  try{if(C2.chase&&C2.chase.on)return'chase';}catch(e){}
+  try{if(C2.chase&&C2.chase.on)return'chase';if(LV.on&&LV.boss&&!LV.over)return'chase';}catch(e){}
   const h=CLK.hour;return(h>=19||h<5.5)?'night':'day';}
 /* ----- 악기 ----- */
 function nMallet(t,m,v){const c=BGM.ctx,o=c.createOscillator(),o2=c.createOscillator(),g=c.createGain();o.type='sine';o2.type='sine';o.frequency.value=mtof(m);o2.frequency.value=mtof(m)*2;

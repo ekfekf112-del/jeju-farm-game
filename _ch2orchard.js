@@ -75,7 +75,7 @@ function orHalmang(){if(!orActive())return false;const s=QS.ch2s;
       {who:'hero',text:'할망, 숲에서 이런 빛나는 현무암 조각도 주웠어요.'},{who:'halmang',text:'오, 신기한 돌이구나. 옛이야기를 잘 아는 삼촌한테 그 돌을 보여 주렴. 수확 일도 좀 도와주고.',choices:[{label:'✅ 수락 · 감귤밭 삼촌에게 가 볼게요',run:()=>{SFX.accept&&SFX.accept();QS.ch2s=1;qsave();toast('📜 퀘스트 수락: 감귤밭의 수상한 삼촌',3000);renderQHud();}},{label:'조금 이따가요',run:()=>{}}]}]);return true;}
   halmangHint(['','감귤밭 입구에 삼촌이 있을 거야. 마을 광장에서 서쪽 길로 가면 돼.','할아버지 감귤나무 감귤이 아주 달다더라. 열심히 받아 보렴.','삼촌이 뭔가 숨기고 있었다고? 가서 들어 보렴.','삼촌한테 다시 가 보렴. 뭔가 보여 줄 게 있다던데.','삼촌한테 가 보렴.'][s]||'');return true;}
 function halmangHint(text){dialogue([{who:'halmang',text,choices:[{label:'🛒 할망 가게 구경하기',run:()=>setTimeout(()=>{try{shopMenu();}catch(e){}},60)},{label:'알겠어요',run:()=>{}}]}]);}
-function orTalk(){SFX.talk&&SFX.talk();const s=QS.ch2s;
+function orTalk(){SFX.talk&&SFX.talk();if(c5Uncle())return;const s=QS.ch2s;
   if(!orActive()){if(QS.ch2done){dialogue([{who:'samchon',text:['감귤 많이 따 가라게. 할아버지 나무는 하루에도 몇 번씩 감귤을 내준다니까.','그 지도… 언젠가 그 오름을 찾으면 나한테도 알려 줘.','장군아, 오늘은 감귤 껍질 먹지 마라잉.'][(Math.random()*3)|0]}]);}else dialogue([{who:'samchon',text:'어서 와. 감귤 맛 좀 볼래? …아, 지금은 바쁘다고? 허허.'}]);return;}
   if(s===0){dialogue([{who:'samchon',text:'어서 와. 감귤밭은 처음이지? 춘자 할망한테 먼저 인사드리고 오라게.'}]);return;}
   if(s===1){dialogue([{who:'samchon',text:'오, 네가 새로 온 며늘아기농장 주인이구나. 어쩐 일이야?'},{who:'hero',text:'삼촌, 숲에서 주운 돌인데요. 혹시 이게 뭔지 아세요?'},{who:'narr',text:'(빛나는 현무암을 보여 주자, 삼촌의 얼굴이 하얗게 질린다. 그러더니 뭔가를 황급히 등 뒤로 숨긴다.)'},

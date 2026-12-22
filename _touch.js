@@ -26,6 +26,7 @@ html.port body.touch #qhud button{min-height:34px!important;font-size:12px!impor
 html.land body.touch .tbar{left:var(--tbx,50%);gap:4px}html.land body.touch .tmenu{padding:5px 8px;font-size:12px}
 html.port body.touch #mgHint{bottom:calc(var(--js) * 1.12 + 40px + env(safe-area-inset-bottom))!important;width:max-content;max-width:88%;text-align:center}
 html.port body.touch #orcBtn{bottom:calc(var(--js) * 1.12 + 100px + env(safe-area-inset-bottom))!important}
+html.land body.touch #mgBox{left:calc(12px + env(safe-area-inset-left))!important;top:10px!important;transform:none!important;min-width:0!important;padding:6px 14px!important;text-align:left!important}html.land body.touch.mg #toast{top:calc(12px + env(safe-area-inset-top))!important}
 html.port #mgBox{min-width:0!important;width:86%}
 html.port body.touch .tbar{left:8px;right:8px;transform:none;flex-wrap:wrap;justify-content:center;gap:5px;white-space:normal;bottom:calc(var(--js) * 1.12 + 34px + env(safe-area-inset-bottom))}
 html.port body.touch .tmenu{padding:5px 9px;font-size:12px;min-height:40px}

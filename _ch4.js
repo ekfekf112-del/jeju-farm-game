@@ -39,7 +39,7 @@ function c4Talk(){if(!c4Active())return false;const c=QS.c4;
   return false;}
 function payC4(){if(QS.c4>=3)return;QS.c4=3;QS.coins+=250;QS.xp=(QS.xp||0)+250;QS.items.pebble=1;qsave();renderQHud();SFX.fanfare();
   clearCard({no:4,title:'현무암 요정들의 소동',rows:[`✨ 경험치 +250 (Lv.${1+Math.floor(QS.xp/100)})`,'🪙 코인 +250','🏮 감귤 등불 · 「번쩍!」 기술','💎 요정의 조약돌 <small>→ 까망이의 우정 선물</small>'],
-    open:['할망 가게에 새 물건 「💎 빛나는 목걸이」 (Lv.6)','비밀 통로에서 돌요정과 다시 놀기 (코인 60)'],next:'제5장 「용암동굴의 심장」은 다음에 이어져요',btn:'계속 플레이하기',go:null});}
+    open:['할망 가게에 새 물건 「💎 빛나는 목걸이」 (Lv.6)','비밀 통로에서 돌요정과 다시 놀기 (코인 60)'],next:'약해지는 「제주의 심장」!<br>할망에게 한 번 더 말을 걸면 제5장이 시작돼요!',btn:'👵 바로 이어서 듣기',go:goHalmang});}
 /* ---- 장 클리어 카드 (공통) : 다음에 할 일을 크게, 버튼 하나로 바로 이동 ---- */
 function clearCard(o){const m=el('div','position:fixed;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;background:radial-gradient(rgba(255,190,90,.35),rgba(15,10,28,.93));opacity:0;transition:opacity .5s');m.className='clearCard';
   m.innerHTML=`<div class="ccBox"><div class="ccA"><div style="font-size:13px;color:#b5651d;font-weight:800">🏆 제${o.no}장 완료!</div><div style="font-size:21px;font-weight:800;margin:0 0 6px;line-height:1.25">${o.title}</div>
@@ -55,7 +55,7 @@ function clearCard(o){const m=el('div','position:fixed;inset:0;z-index:55;displa
 body.mg #toast{top:calc(92px + env(safe-area-inset-top))!important}`;document.head.appendChild(st);}
 /* ---- 다음 장을 아직 시작하지 않았으면 할망에게 가라고 가끔 다시 알려 줌 ---- */
 let _nudgeT=8;
-function nudgeTick(dt){let n=0;if(orActive()&&QS.ch2s===0)n=2;else if(!orActive()&&c2Active()&&QS.c2===0)n=3;else if(c4Active()&&QS.c4===0)n=4;
+function nudgeTick(dt){let n=0;if(orActive()&&QS.ch2s===0)n=2;else if(!orActive()&&c2Active()&&QS.c2===0)n=3;else if(c4Active()&&QS.c4===0)n=4;else if(c5Active()&&QS.c5===0)n=5;
   if(!n||uxBusy()||document.querySelector('.clearCard')){_nudgeT=Math.max(_nudgeT,4);return;}
   if(Math.hypot(player.position.x-CH_POS[0],player.position.z-CH_POS[1])<6)return;
   _nudgeT-=dt;if(_nudgeT>0)return;_nudgeT=30;
@@ -109,7 +109,7 @@ const BASALT={id:'basalt',title:'돌요정의 밤',icon:'💎',
     BA.it=[];[[-12,2],[12,1],[-8,-11],[9,-11],[0,-8],[0,-15.5],[-14.5,-5],[14.5,-5]].forEach(([x,z],i)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:icon(BA_ITEM[i][0]),transparent:true,fog:false}));s.scale.set(1.5,1.5,1);const b=new THREE.Mesh(new THREE.CylinderGeometry(.5,.8,7,14,1,true),new THREE.MeshBasicMaterial({color:0xfff0b0,transparent:true,opacity:.22,depthWrite:false,side:THREE.DoubleSide,fog:false}));b.position.set(cx+x,3.5,cz+z);s.position.set(cx+x,1.4,cz+z);scene.add(s,b);BA.it.push({s,b,x:cx+x,z:cz+z,i});});
     /* 가까운 조각을 가리키는 발밑 화살표 */
     const ar=new THREE.Mesh(arrowGeo,new THREE.MeshBasicMaterial({color:0xffe14a,transparent:true,opacity:.95,depthWrite:false,fog:false,side:THREE.DoubleSide}));ar.renderOrder=7;scene.add(ar);BA.ar=ar;
-    BA.n=0;BA.hp=5;BA.inv=2;BA.cd=0;BA.t=0;BA.slow=1;BA.ph=1;BA.over=false;BA.boss=null;BA.tip=0;BA.on=true;
+    BA.n=0;BA.hp=lvMax();BA.inv=2;BA.cd=0;BA.t=0;BA.slow=1;BA.ph=1;BA.over=false;BA.boss=null;BA.tip=0;BA.on=true;
     api.setFloor(0);api.setBlocked((x,z)=>{if(Math.hypot(x-cx,z-cz)>BA_R-.4)return true;for(const o of BA.obs)if(Math.hypot(x-o.x,z-o.z)<o.r+.45)return true;return false;});
     api.placePlayer(cx,cz+15,Math.PI);api.setCamera({yaw:0,pitch:.92,dist:VH()>VW()?25:touchOn()?18:20});baBtn.style.display='block';
     setTimeout(()=>dialogue([{who:'narr',text:'(캄캄한 돌의 방. 알록달록 빛나는 돌덩이들이 데굴데굴 굴러다닌다!)'},{who:'goat',text:'"부딪히면 아프다게! 피해 다니면서 노란 빛기둥에 있는 물건을 찾으라게."'},{who:'goat',text:'"위험하면 「번쩍!」 버튼이라게. 빛을 보면 돌요정이 잠든다게!"'}]),700);},
@@ -117,7 +117,7 @@ const BASALT={id:'basalt',title:'돌요정의 밤',icon:'💎',
     BA.lamp.position.set(p.x,p.y+2.4,p.z);BA.lm.position.set(p.x+Math.sin(player.rotation.y+.9)*.6,p.y+1,p.z+Math.cos(player.rotation.y+.9)*.6);
     for(const o of BA.it){o.s.position.y=1.4+Math.sin(t*3+o.i)*.18;}
     if(BA.waveT>0){BA.waveT-=dt;const k=1-BA.waveT/.45;BA.wave.scale.setScalar(.5+k*BA.waveR);BA.wave.material.opacity=Math.max(0,.9*(1-k));}else BA.wave.material.opacity=0;
-    if(QD.open||BA.over){BA.ar.visible=false;return;}
+    if(QD.open||BA.over){BA.ar.visible=false;player.visible=true;return;}
     BA.t+=dt;BA.cd=Math.max(0,BA.cd-dt);BA.inv=Math.max(0,BA.inv-dt);player.visible=BA.inv<=0||Math.sin(t*28)>-.2;
     baB.innerHTML=BA.cd>0?`🏮<br>${Math.ceil(BA.cd)}초`:'🏮<br>번쩍!';baB.style.opacity=BA.cd>0?.5:1;
     /* 돌덩이 움직임 */
@@ -131,7 +131,7 @@ const BASALT={id:'basalt',title:'돌요정의 밤',icon:'💎',
     /* 1단계: 기억 조각 모으기 */
     if(BA.ph===1){let b=null,bd=1e9;for(const o of BA.it.slice()){const d=Math.hypot(p.x-o.x,p.z-o.z);if(d<1.5){scene.remove(o.s,o.b);BA.it.splice(BA.it.indexOf(o),1);BA.n++;SFX.found();toast(`${BA_ITEM[o.i][0]} ${BA_ITEM[o.i][1]}을(를) 찾았다! (${BA.n}/${BA_N})`,1500);continue;}if(d<bd){bd=d;b=o;}}
       if(b){const a=Math.atan2(b.x-p.x,b.z-p.z);BA.ar.visible=true;BA.ar.position.set(p.x+Math.sin(a)*1.7,.12,p.z+Math.cos(a)*1.7);BA.ar.rotation.y=a+Math.PI;}
-      api.hud(`<div style="font-weight:800;color:#ffd35a;font-size:15px">💎 기억 조각 ${BA.n}/${BA_N}${b?` · 가까운 조각 ${Math.round(bd)}m`:''}</div><div>${'❤️'.repeat(BA.hp)}${'🖤'.repeat(5-BA.hp)}</div>`);
+      api.hud(`<div style="font-weight:800;color:#ffd35a;font-size:15px">💎 기억 조각 ${BA.n}/${BA_N}${b?` · 가까운 조각 ${Math.round(bd)}m`:''}</div><div>${'❤️'.repeat(BA.hp)}${'🖤'.repeat(lvMax()-BA.hp)}</div>`);
       BA.tip-=dt;if(BA.tip<=0){BA.tip=5;BA.tk=(BA.tk||0)+1;api.hint(['노란 화살표를 따라가면 조각이 있어요','빛나는 돌덩이는 피해요! 점프로 넘을 수도 있어요','위험하면 🏮 번쩍! → 돌요정이 잠들어요'][BA.tk%3]);}
       if(BA.n>=BA_N)baBoss();return;}
     /* 2단계: 대장 까망이 */
@@ -143,12 +143,12 @@ const BASALT={id:'basalt',title:'돌요정의 밤',icon:'💎',
     else if(B.st==='dizzy'){g.face.rotation.y+=dt*4;if(B.t<=0){B.st='aim';B.t=1.5;}}
     g.position.set(B.x,1.6+(B.st==='dizzy'?0:Math.abs(Math.sin(t*5))*.15),B.z);g.halo.position.set(B.x,.05,B.z);B.star.visible=B.st==='dizzy';B.star.position.set(B.x,4.3,B.z);
     if(B.st==='dizzy'){const a=Math.atan2(B.x-p.x,B.z-p.z);if(d>4){BA.ar.visible=true;BA.ar.position.set(p.x+Math.sin(a)*1.7,.12,p.z+Math.cos(a)*1.7);BA.ar.rotation.y=a+Math.PI;}}
-    api.hud(`<div style="font-weight:800;color:#ffd35a;font-size:15px">👑 대장 까망이 ${'⭐'.repeat(B.hits)}${'☆'.repeat(3-B.hits)}</div><div>${'❤️'.repeat(BA.hp)}${'🖤'.repeat(5-BA.hp)}</div>`);
+    api.hud(`<div style="font-weight:800;color:#ffd35a;font-size:15px">👑 대장 까망이 ${'⭐'.repeat(B.hits)}${'☆'.repeat(3-B.hits)}</div><div>${'❤️'.repeat(BA.hp)}${'🖤'.repeat(lvMax()-BA.hp)}</div>`);
     api.hint(B.st==='dizzy'?'💫 지금! 까망이에게 다가가 🏮 번쩍!':B.st==='aim'?'🔴 빨간 길에서 옆으로 비켜요!':'피해요! 💨');},
   exit(){BA.on=false;player.visible=true;baBtn.style.display='none';CLK.hour=BA.hour0;for(const f of BA.f||[])scene.remove(f.g,f.g.halo);for(const o of BA.it||[])scene.remove(o.s,o.b);if(BA.boss)scene.remove(BA.boss.g,BA.boss.g.halo,BA.boss.line,BA.boss.star);scene.remove(BA.lamp,BA.lm,BA.wave,BA.ar);if(BA.G){scene.remove(BA.G);BA.G.traverse(o=>{if(o.geometry)o.geometry.dispose();});}BA.G=null;BA.f=[];BA.it=[];BA.boss=null;}};
 /* 부딪힘: 하트 -1, 잠깐 무적. 다 잃으면 시작 자리로(조각은 그대로) + 돌덩이가 느려짐 */
 function baHit(){if(BA.inv>0||BA.over)return;BA.hp--;BA.inv=2;SFX.meh();
-  if(BA.hp<=0){BA.hp=5;BA.inv=3;BA.slow=Math.max(.5,BA.slow-.15);MGAPI.placePlayer(BA_C[0],BA_C[1]+15,Math.PI);toast('💫 정신이 번쩍! 처음 자리에서 다시 (모은 조각은 그대로예요)',2600);}
+  if(BA.hp<=0){BA.hp=lvMax();BA.inv=3;BA.slow=Math.max(.5,BA.slow-.15);MGAPI.placePlayer(BA_C[0],BA_C[1]+15,Math.PI);toast('💫 정신이 번쩍! 처음 자리에서 다시 (모은 조각은 그대로예요)',2600);}
   else toast('💥 쿵! 돌덩이를 피해요',900);}
 /* 번쩍! */
 const baBtn=el('div','position:fixed;right:calc(170px + env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom));z-index:27;display:none');baBtn.id='baBtn';
@@ -159,7 +159,7 @@ addEventListener('keydown',e=>{if(BA.on&&(e.key==='e'||e.key==='E')&&!e.repeat&&
 function baFlash(){if(!BA.on||BA.over||QD.open||BA.cd>0)return;const p=player.position;BA.waveR=6.5;BA.waveT=.45;BA.wave.position.set(p.x,.2,p.z);SFX.ding();
   if(BA.ph===1){BA.cd=5;for(const f of BA.f)if(Math.hypot(p.x-f.x,p.z-f.z)<6.8)f.sleep=3.5;return;}
   BA.cd=1.2;const B=BA.boss;if(B.st==='dizzy'&&Math.hypot(p.x-B.x,p.z-B.z)<6.8){B.hits++;SFX.found();if(B.hits>=3){baWin();return;}toast(`✨ 통했다! ${3-B.hits}번 더`,1400);B.st='aim';B.t=1.9;}}
-function baBoss(){BA.ph=2;BA.hp=5;BA.inv=2;BA.cd=0;for(const f of BA.f)f.sleep=9999;
+function baBoss(){BA.ph=2;BA.hp=lvMax();BA.inv=2;BA.cd=0;for(const f of BA.f)f.sleep=9999;
   const cx=BA_C[0],cz=BA_C[1],g=makeFairy(0xff5ad0,1.6);const cr=new THREE.Mesh(new THREE.CylinderGeometry(.85,.7,.6,7,1,true),new THREE.MeshBasicMaterial({color:0xffd23a,side:THREE.DoubleSide,fog:false}));cr.position.y=1.65;g.add(cr);scene.add(g,g.halo);
   const line=new THREE.Mesh(new THREE.PlaneGeometry(2.6,16).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xff2a2a,transparent:true,opacity:.4,depthWrite:false,fog:false}));line.visible=false;scene.add(line);
   const star=new THREE.Sprite(new THREE.SpriteMaterial({map:icon('💫'),transparent:true,depthTest:false}));star.scale.set(1.8,1.8,1);star.visible=false;scene.add(star);

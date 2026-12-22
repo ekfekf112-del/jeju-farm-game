@@ -12,6 +12,7 @@ function guideInfo(){
   if(QS.tut>=1&&QS.tut<5){const d=tutTarget();if(!d)return null;const nm=['','표시된 지점','표시된 지점','통나무 건너편 지점','춘자 할망'][QS.tut],pl=['','농장 앞 길','농장 동쪽 길','농장 동쪽 길 (통나무 너머)','마을 우물 앞'][QS.tut];
     const tgt=QS.tut===4?[chunja.position.x,chunja.position.z]:d;return{key:'tut'+QS.tut,name:nm,place:pl,x:tgt[0],z:tgt[1],radius:2.4};}
   {let o;try{o=orGuide();}catch(e){}if(o!==undefined)return o;}
+  {let c;try{c=c5Guide();}catch(e){}if(c!==undefined)return c;}
   {let c;try{c=c4Guide();}catch(e){}if(c!==undefined)return c;}
   {let c2;try{c2=c2Guide();}catch(e){}if(c2!==undefined)return c2;}
   const s=QS.stage;
