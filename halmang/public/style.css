@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Malgun Gothic", system-ui, sans-serif; background: #f4efe4; color: #2d2a24; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; background: #6b8f5e; color: #fff; flex-wrap: wrap; gap: 8px; }
+header h1 { margin: 0; font-size: 20px; }
+nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+main { max-width: 640px; margin: 0 auto; padding: 20px; }
+.card { background: #fff; border-radius: 14px; padding: 18px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+h2 { margin: 0 0 12px; font-size: 20px; }
+button { font: inherit; border: 0; border-radius: 12px; padding: 10px 16px; background: #6b8f5e; color: #fff; cursor: pointer; }
+button.secondary { background: #e6dfcf; color: #2d2a24; }
+button.danger { background: #b5473a; }
+button.big { width: 100%; padding: 22px; font-size: 18px; margin-bottom: 12px; }
+nav button { padding: 6px 12px; background: rgba(255,255,255,.2); }
+input, select { font: inherit; width: 100%; padding: 10px; margin: 4px 0 12px; border: 1px solid #cfc7b3; border-radius: 10px; background: #fff; }
+label { font-size: 14px; color: #5a5446; }
+.msg { min-height: 20px; margin: 4px 0 10px; font-size: 14px; }
+.msg.err { color: #b5473a; }
+.msg.ok { color: #3f7a3a; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.item { cursor: pointer; }
+.muted { color: #7a7364; font-size: 14px; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 99px; background: #e6dfcf; font-size: 13px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #eee6d4; }
+.quest-row { display: flex; gap: 8px; align-items: center; }
+.quest-row input[type=checkbox] { width: auto; margin: 0; }
+.quest-row select { width: 90px; margin: 0; }
+.tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+.tabs button.active { background: #2d2a24; }
+.admin main { max-width: 860px; }
+.btnlink { color: #fff; text-decoration: none; padding: 6px 12px; border-radius: 12px; background: rgba(255,255,255,.2); }

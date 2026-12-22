@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>제주살이, 뭔가 이상하다 — 발표</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#1b1209;overflow:hidden;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+  /* 1280x720 (16:9) 무대를 창 크기에 맞게 확대/축소 */
+  #stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;overflow:hidden;background:#fff3cf}
+  .slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;padding:70px 90px;color:#3a2410;
+         background:linear-gradient(160deg,#fff3cf 0%,#ffe2a0 100%)}
+  .slide.on{display:flex;animation:in .35s ease}
+  @keyframes in{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
+  .tag{position:absolute;left:90px;top:48px;font-size:28px;font-weight:800;color:#b5651d;letter-spacing:1px}
+  .num{position:absolute;right:60px;bottom:36px;font-size:26px;color:#a07a4a;font-weight:700}
+  h1{font-size:86px;line-height:1.2;color:#3a2410}
+  h2{font-size:68px;line-height:1.25;color:#3a2410;margin-bottom:34px}
+  p,li{font-size:46px;line-height:1.5;font-weight:700}
+  ul{list-style:none}
+  li{margin:12px 0;padding-left:46px;position:relative}
+  li::before{content:"🍊";position:absolute;left:0;font-size:36px;top:6px}
+  .sub{font-size:40px;color:#7a5a30;margin-top:26px;font-weight:700}
+  .hl{color:#d2302a}
+  .box{background:#fff;border:6px solid #e09b1a;border-radius:28px;padding:30px 40px;box-shadow:0 10px 30px rgba(120,70,0,.25)}
+  .big{font-size:64px;font-weight:900;color:#d2302a;word-break:break-all;line-height:1.3}
+  .cover{background:linear-gradient(160deg,#2a4a2a 0%,#1b3a4a 100%);color:#fff7e6;align-items:flex-start}
+  .cover h1{color:#ffd35a;text-shadow:0 4px 20px rgba(0,0,0,.4)}
+  .cover .sub{color:#e8f3ff}
+  .end{background:linear-gradient(160deg,#ff9a5a 0%,#ffd08a 100%)}
+  .grid{display:flex;gap:26px;margin-top:10px}
+  .card{flex:1;background:#fff;border:6px solid #e09b1a;border-radius:26px;padding:28px 24px;text-align:center}
+  .card b{display:block;font-size:84px;margin-bottom:10px}
+  .card span{font-size:40px;font-weight:800;line-height:1.35}
+  #hint{position:fixed;left:50%;bottom:6px;transform:translateX(-50%);color:#a07a4a;font-size:13px;opacity:.7;z-index:5}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1. 문제 -->
+  <section class="slide cover">
+    <div class="tag" style="color:#ffd35a">1 · 문제</div>
+    <h1>제주살이,<br>뭔가 이상하다</h1>
+    <div class="sub">제주 흑염소 농장 × 제주 신화<br>AI로 만든 3D 어드벤처 RPG</div>
+    <div class="sub" style="font-size:34px">발표자 · 이미란</div>
+    <div class="num" style="color:#ffd35a">1 / 9</div>
+  </section>
+
+  <section class="slide">
+    <div class="tag">1 · 문제</div>
+    <h2>AI로 3D만 만들면<br><span class="hl">게임이 될까?</span></h2>
+    <ul>
+      <li>캐릭터가 <span class="hl">움직이는 것</span></li>
+      <li>≠ <span class="hl">재미있는 게임</span></li>
+    </ul>
+    <div class="sub">직접 해 보니 전혀 달랐다</div>
+    <div class="num">2 / 9</div>
+  </section>
+
+  <!-- 2. 해결 -->
+  <section class="slide">
+    <div class="tag">2 · 해결</div>
+    <h2>내 농장과 장군이가<br>주인공</h2>
+    <div class="grid">
+      <div class="card"><b>🐐</b><span>실제 며늘아기농장<br>흑염소 장군이</span></div>
+      <div class="card"><b>📜</b><span>8개 챕터<br>제주 신화 이야기</span></div>
+    </div>
+    <div class="num">3 / 9</div>
+  </section>
+
+  <section class="slide">
+    <div class="tag">2 · 해결</div>
+    <h2>직접 해 보고<br><span class="hl">계속 고쳤다</span></h2>
+    <ul>
+      <li>퀘스트 · 지도 · 화살표 연결</li>
+      <li>모바일 조작</li>
+      <li>보상 활용</li>
+    </ul>
+    <div class="num">4 / 9</div>
+  </section>
+
+  <section class="slide">
+    <div class="tag">2 · 해결</div>
+    <h2>마지막 8장<br><span class="hl">할망의 미완성 제주</span></h2>
+    <ul>
+      <li>빈 신화 조각을 <span class="hl">내 플레이 기록</span>으로 채운다</li>
+      <li>엔딩 3가지 중 내가 선택</li>
+    </ul>
+    <div class="sub">🐐 농장의 수호자 · 🧭 탐험가 · 🏘️ 마을의 친구</div>
+    <div class="num">5 / 9</div>
+  </section>
+
+  <!-- 3. 시연 -->
+  <section class="slide">
+    <div class="tag">3 · 시연</div>
+    <h2>직접 해 보세요!</h2>
+    <div class="box">
+      <div class="sub" style="margin:0 0 10px">PC · 모바일 모두 접속</div>
+      <div class="big">jeju-farm-game-<br>vercel.vercel.app</div>
+    </div>
+    <div class="sub">▶ 지금부터 게임 화면으로 시연합니다</div>
+    <div class="num">6 / 9</div>
+  </section>
+
+  <!-- 4. 배운 점 -->
+  <section class="slide">
+    <div class="tag">4 · 배운 점</div>
+    <h2>AI는 <span class="hl">협업 파트너</span></h2>
+    <ul>
+      <li>명령하면 결과가 나오는 도구 ✕</li>
+      <li>아이디어를 함께 구체화하는 상대 ○</li>
+    </ul>
+    <div class="num">7 / 9</div>
+  </section>
+
+  <section class="slide">
+    <div class="tag">4 · 배운 점</div>
+    <h2>사용자의 눈으로<br><span class="hl">반복 개선</span></h2>
+    <ul>
+      <li>직접 해 보고</li>
+      <li>불편한 점을 찾고</li>
+      <li>다시 고치는 과정이 중요</li>
+    </ul>
+    <div class="num">8 / 9</div>
+  </section>
+
+  <!-- 5. 마무리 -->
+  <section class="slide end">
+    <div class="tag" style="color:#8a3a00">5 · 마무리</div>
+    <h1>감사합니다</h1>
+    <div class="sub" style="color:#3a2410">내 이야기를 담은 제주 게임 🐐</div>
+    <div class="box" style="margin-top:26px;font-size:30px;line-height:1.7;font-weight:700">
+      🔗 github.com/ekfekf112-del/jeju-farm-game<br>
+      🎮 jeju-farm-game-vercel.vercel.app<br>
+      🙋 이미란
+    </div>
+    <div class="num">9 / 9</div>
+  </section>
+
+</div>
+<div id="hint">← → 키로 넘기기 · F 전체화면</div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')],stage=document.getElementById('stage');
+let i=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('on',k===i));history.replaceState(null,'','#'+(i+1));}
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
+addEventListener('resize',fit);fit();show(i);
+addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(i+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1);}
+  else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();}
+});
+</script>
+</body>
+</html>

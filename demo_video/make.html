@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>시연영상 제작</title>
+<style>body{margin:0;background:#222;color:#fff;font:20px Malgun Gothic,sans-serif;text-align:center}canvas{width:960px;height:540px;display:block;margin:10px auto;background:#000}button{font:800 24px Malgun Gothic;padding:12px 28px}</style></head>
+<body>
+<button id="go">▶ 녹화 시작 (25초)</button> <span id="st">대기</span>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+const W=1920,H=1080,TOTAL=25.0;
+const cv=document.getElementById('c'),x=cv.getContext('2d');
+/* 장면 구성: [시작, 길이, 자막, 오디오파일] */
+const SC=[
+ {s:0,   d:5.1,cap:'육지에서 제주로 내려와, 흑염소 농장 이야기를 게임으로 만들었어요.',a:'n1.wav'},
+ {s:5.1, d:4.6,cap:'며늘아기농장에서 장군이와 함께, 제주살이가 시작됩니다.',a:'n2.wav'},
+ {s:9.7, d:4.3,cap:'퀘스트와 길 안내 화살표를 따라, 미션을 하나씩 깨고,',a:'n3.wav'},
+ {s:14.0,d:4.3,cap:'신화 조각을 모아, 마지막 빈자리를 내 기록으로 채웁니다.',a:'n4.wav'},
+ {s:18.3,d:4.4,cap:'엔딩 뒤엔 장군이의 한마디. 야! 밥은?',a:'n5.wav'},
+ {s:22.7,d:2.3,cap:'지금 바로 해 보세요!',a:'n6.wav'}];
+const IMG={};let ready=0;
+['g1_title.jpg','g3_quest.jpg'].forEach(n=>{const i=new Image();i.onload=()=>ready++;i.src=n;IMG[n]=i;});
+const F=(w,s)=>`${w} ${s}px "Malgun Gothic","Segoe UI Emoji",sans-serif`;
+const ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3), clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+function rr(X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath();}
+function txt(t,X,Y,size,col,o={}){x.save();x.font=F(o.w||'800',size);x.textAlign=o.al||'left';x.textBaseline=o.bl||'middle';
+  if(o.stroke){x.lineWidth=o.sw||10;x.strokeStyle=o.stroke;x.lineJoin='round';x.strokeText(t,X,Y);}
+  if(o.sh){x.shadowColor='rgba(0,0,0,.55)';x.shadowBlur=18;x.shadowOffsetY=4;}
+  x.fillStyle=col;x.fillText(t,X,Y);x.restore();}
+function cover(img,z,px,py){const w=W*z,h=H*z;x.drawImage(img,-(w-W)*px,-(h-H)*py,w,h);}
+function chip(t,X,Y,bg,col){x.save();x.font=F('800',44);const w=x.measureText(t).width+60;rr(X,Y,w,84,42);x.fillStyle=bg;x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=16;x.fill();x.restore();txt(t,X+30,Y+44,44,col);return w;}
+/* ---------- 장면 그리기 (t: 장면 내 경과초, d: 길이) ---------- */
+function s1(t,d){const p=t/d;cover(IMG['g1_title.jpg'],1.0+.14*p,.5,.7-.3*p);
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(10,25,10,.15)');g.addColorStop(.55,'rgba(10,25,10,.55)');g.addColorStop(1,'rgba(10,25,10,.8)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const a=ease(t/.7);x.save();x.globalAlpha=a;x.translate(0,(1-a)*40);
+  txt('제주살이,',W/2,330,170,'#ffd35a',{al:'center',stroke:'rgba(40,20,0,.7)',sw:14,sh:1});
+  txt('뭔가 이상하다',W/2,520,170,'#fff7e6',{al:'center',stroke:'rgba(40,20,0,.7)',sw:14,sh:1});x.restore();
+  x.save();x.globalAlpha=ease((t-.7)/.7);txt('며늘아기농장 × 제주 신화  ·  AI로 만든 3D 어드벤처 RPG',W/2,690,54,'#ffe9b8',{al:'center',sh:1});x.restore();}
+function s2(t,d){const p=t/d;cover(IMG['g1_title.jpg'],1.5+.15*p,.34,.55);
+  x.save();x.globalAlpha=ease((t-.3)/.5);chip('📍 제주 · 며늘아기농장',70,70,'rgba(255,243,207,.95)','#3a2410');
+  chip('🐐 장군이와 함께',70,176,'rgba(210,48,42,.95)','#fff');x.restore();}
+function s3(t,d){const p=t/d;cover(IMG['g3_quest.jpg'],1.12+.08*p,.35,.45);
+  const k=ease((t-.3)/.6);x.save();x.translate((1-k)*700,0);
+  rr(1180,170,640,460,36);x.fillStyle='#fff3cf';x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=30;x.fill();x.shadowBlur=0;x.lineWidth=8;x.strokeStyle='#e09b1a';x.stroke();
+  txt('📜 퀘스트',1230,235,48,'#a0521a');
+  txt('👉 지금 할 일',1230,320,52,'#3a2410');
+  txt('춘자 할망에게',1230,400,66,'#d2302a');txt('말 걸기',1230,480,66,'#d2302a');
+  rr(1230,525,540,70,35);x.fillStyle='#d2302a';x.fill();txt('🧭 길 안내 화살표 ON',1260,561,40,'#fff');x.restore();
+  x.save();x.globalAlpha=ease((t-1)/.5);chip('📜 퀘스트 · 지도 · 길 안내',70,70,'rgba(255,243,207,.95)','#3a2410');x.restore();}
+function s4(t,d){const k=clamp(t/3);const bg=x.createLinearGradient(0,0,0,H);
+  const mix=(a,b)=>Math.round(a+(b-a)*k);
+  bg.addColorStop(0,`rgb(${mix(236,126)},${mix(232,200)},${mix(220,255)})`);bg.addColorStop(.62,`rgb(${mix(214,205)},${mix(208,238)},${mix(196,255)})`);bg.addColorStop(.63,`rgb(${mix(190,139)},${mix(184,208)},${mix(170,106)})`);bg.addColorStop(1,`rgb(${mix(170,79)},${mix(164,154)},${mix(150,62)})`);
+  x.fillStyle=bg;x.fillRect(0,0,W,H);
+  txt('🧩 신화 조각을 제단에 놓는다',W/2,130,72,'#3a2410',{al:'center'});
+  const em=['🍊','🗿','🌟','🔥','🌊','🐐'],SZ=190,G=40,X0=(W-(6*SZ+5*G))/2,Y=230;
+  for(let i=0;i<6;i++){const cen=i===2,at=cen?2.6:.3+(i<2?i:i-1)*.42,a=clamp((t-at)/.3),cx=X0+i*(SZ+G)+SZ/2,cy=Y+SZ/2;
+    x.save();x.translate(cx,cy);const sc=a>0?1+(1-ease(a))*.7:1;x.scale(sc,sc);rr(-SZ/2,-SZ/2,SZ,SZ,34);
+    if(a>0){x.fillStyle=cen?'#fff0a0':'#fff3cf';x.shadowColor=cen?'#ffe14a':'#ffe58a';x.shadowBlur=cen?70:36;x.fill();x.shadowBlur=0;x.lineWidth=8;x.strokeStyle='#e09b1a';x.stroke();x.font=F('400',116);x.textAlign='center';x.textBaseline='middle';x.fillText(em[i],0,8);}
+    else{x.fillStyle='rgba(255,255,255,.55)';x.fill();x.setLineDash([16,12]);x.lineWidth=7;x.strokeStyle=cen?'#e09b1a':'#b9b2a0';x.stroke();x.setLineDash([]);txt(cen?'❔':'·',0,0,cen?100:90,cen?'#e09b1a':'#b9b2a0',{al:'center'});}
+    x.restore();}
+  const R=['🌾 염소에게 먹이를 준 횟수','🪙 아버님 상점에서 쓴 코인','⛰️ 지도에 없는 오름을 오른 횟수'];
+  R.forEach((r,i)=>{const a=ease((t-2.9-i*.35)/.4);x.save();x.globalAlpha=a;x.translate(0,(1-a)*24);txt(r,W/2,560+i*86,56,'#8a5a00',{al:'center',stroke:'rgba(255,240,150,.9)',sw:12});x.restore();});}
+function s5(t,d){const p=t/d;cover(IMG['g1_title.jpg'],1.35+.1*p,.55,.6);
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'rgba(255,120,40,.55)');g.addColorStop(1,'rgba(255,190,90,.45)');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const E=[['🐐','농장의 수호자'],['🧭','제주의 탐험가'],['🏘️','마을의 친구']];
+  E.forEach((e,i)=>{const a=ease((t-.2-i*.3)/.4),X=150+i*560;x.save();x.globalAlpha=a;x.translate(0,(1-a)*60);
+    rr(X,150,520,190,30);x.fillStyle='rgba(255,243,207,.96)';x.shadowColor='rgba(0,0,0,.4)';x.shadowBlur=24;x.fill();x.shadowBlur=0;x.lineWidth=7;x.strokeStyle='#e09b1a';x.stroke();
+    txt(e[0],X+80,245,100,'#000',{al:'center',w:'400'});txt(e[1],X+160,245,48,'#3a2410');x.restore();});
+  const b=clamp((t-2.4)/.35);if(b>0){const sc=.4+.6*ease(b)+(b>=1?Math.sin((t-2.75)*9)*.02:0);x.save();x.translate(W/2,720);x.scale(sc,sc);
+    rr(-480,-130,960,260,60);x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.5)';x.shadowBlur=36;x.fill();x.shadowBlur=0;x.lineWidth=10;x.strokeStyle='#3a2410';x.stroke();
+    x.beginPath();x.moveTo(-60,128);x.lineTo(-20,205);x.lineTo(40,128);x.fillStyle='#fff';x.fill();
+    txt('🐐 장군이: "야! 밥은?"',0,0,100,'#d2302a',{al:'center',stroke:'#fff',sw:2});x.restore();}}
+function s6(t,d){const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#ff9a5a');g.addColorStop(1,'#ffd08a');x.fillStyle=g;x.fillRect(0,0,W,H);
+  const a=ease(t/.5);x.save();x.globalAlpha=a;x.translate(0,(1-a)*40);
+  txt('🎮 지금 바로 해 보세요!',W/2,260,110,'#3a2410',{al:'center'});
+  rr(210,370,1500,240,44);x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=28;x.fill();x.shadowBlur=0;x.lineWidth=8;x.strokeStyle='#e09b1a';x.stroke();
+  txt('jeju-farm-game-vercel.vercel.app',W/2,490,84,'#d2302a',{al:'center'});
+  txt('PC · 모바일 모두 접속 가능',W/2,690,56,'#5a3a14',{al:'center'});
+  txt('제주살이, 뭔가 이상하다  ·  이미란',W/2,800,60,'#3a2410',{al:'center'});x.restore();}
+const DRAW=[s1,s2,s3,s4,s5,s6];
+function caption(text,a){if(a<=0)return;x.save();x.globalAlpha=a;x.font=F('800',54);
+  let lines=[text];if(x.measureText(text).width>1640){const m=text.indexOf(' ',Math.floor(text.length/2));lines=[text.slice(0,m),text.slice(m+1)];}
+  const h=lines.length*76+36,w=Math.max(...lines.map(l=>x.measureText(l).width))+90,Y=H-70-h;
+  rr((W-w)/2,Y,w,h,28);x.fillStyle='rgba(0,0,0,.66)';x.fill();
+  lines.forEach((l,i)=>txt(l,W/2,Y+18+38+i*76,54,'#fff',{al:'center'}));x.restore();}
+/* ---------- 합성 ---------- */
+function frame(T){x.clearRect(0,0,W,H);
+  let i=SC.findIndex((s,k)=>T>=s.s&&(k===SC.length-1||T<SC[k+1].s));if(i<0)i=SC.length-1;
+  const sc=SC[i],t=T-sc.s,tr=i>0?ease(t/.5):1;
+  if(i>0&&tr<1){x.save();DRAW[i-1](SC[i-1].d,SC[i-1].d);x.restore();}   /* 이전 장면 끝 상태 유지 */
+  x.save();if(i>0){x.translate((1-tr)*W,0);x.beginPath();x.rect(0,0,W,H);x.clip();}
+  DRAW[i](t,sc.d);
+  if(i>0&&tr<1){const g=x.createLinearGradient(-60,0,0,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.35)');x.fillStyle=g;x.fillRect(-60,0,60,H);}
+  caption(sc.cap,Math.min(clamp((t-.25)/.25),clamp((sc.d-t)/.15)));x.restore();
+  /* 진행 막대 */
+  x.fillStyle='rgba(255,255,255,.85)';x.fillRect(0,H-8,W*T/TOTAL,8);}
+/* ---------- 녹화 ---------- */
+document.getElementById('go').onclick=async()=>{
+  const st=document.getElementById('st');st.textContent='준비 중…';
+  const ac=new (window.AudioContext||webkitAudioContext)();await ac.resume();
+  const dest=ac.createMediaStreamDestination();
+  const bufs=await Promise.all(SC.map(s=>fetch(s.a).then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b))));
+  const stream=cv.captureStream(30);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+  const mime='video/mp4;codecs=avc1.640028,mp4a.40.2';
+  const rec=new MediaRecorder(stream,{mimeType:MediaRecorder.isTypeSupported(mime)?mime:'video/mp4',videoBitsPerSecond:10e6,audioBitsPerSecond:192e3});
+  const chunks=[];rec.ondataavailable=e=>e.data.size&&chunks.push(e.data);
+  rec.onstop=async()=>{const blob=new Blob(chunks,{type:'video/mp4'});st.textContent='저장 중…';
+    const r=await fetch('http://127.0.0.1:8770/jeju_demo_25s.mp4',{method:'POST',body:blob});st.textContent='저장 완료 '+await r.text()+' bytes';window.__done=blob.size;};
+  frame(0);rec.start(500);
+  const t0=performance.now();
+  SC.forEach((s,i)=>{const src=ac.createBufferSource();src.buffer=bufs[i];src.connect(dest);src.start(ac.currentTime+s.s+.2);});
+  (function loop(){const T=(performance.now()-t0)/1000;if(T<0){frame(0);return requestAnimationFrame(loop);}
+    if(T>=TOTAL){frame(TOTAL-.001);rec.stop();st.textContent='마무리…';return;}
+    frame(T);st.textContent='녹화 중 '+T.toFixed(1)+'s';requestAnimationFrame(loop);})();
+};
+</script></body></html>

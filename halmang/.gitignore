@@ -1,0 +1,5 @@
+# 가입자·기록이 들어 있는 파일은 GitHub에 올리지 않는다
+data/
+*.tmp
+__pycache__/
+tests/.tmp*/

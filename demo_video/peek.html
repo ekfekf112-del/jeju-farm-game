@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><body style="margin:0;background:#111;color:#fff;font:14px sans-serif">
+<div id="o" style="display:flex;flex-wrap:wrap;gap:4px"></div>
+<script>
+const names=(new URLSearchParams(location.search).get('n')||'c_a.webm').split(',');
+(async()=>{for(const n of names){const v=document.createElement('video');v.src=n+'?'+Date.now();v.muted=true;await new Promise(r=>{v.onloadeddata=r;v.onerror=r});
+ // webm(MediaRecorder)는 길이 정보가 없을 수 있어 재생하며 프레임을 캡처
+ await v.play();const t0=performance.now();const shots=[];
+ while(!v.ended&&performance.now()-t0<9000){await new Promise(r=>setTimeout(r,1200));const c=document.createElement('canvas');c.width=480;c.height=270;c.getContext('2d').drawImage(v,0,0,480,270);c.title=n+' '+v.currentTime.toFixed(1);shots.push(c);document.getElementById('o').appendChild(c);}
+ const l=document.createElement('div');l.textContent=n+' dur '+v.duration;document.getElementById('o').appendChild(l);}
+document.title='done';})();
+</script></body></html>
