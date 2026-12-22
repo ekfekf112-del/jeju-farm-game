@@ -9,7 +9,7 @@ const UX={inCh:false,autoCd:0,lastAuto:'',lastAutoT:0,goat:null};
 /* ---- 1·2: 가까이 가면 저절로 ---- */
 const AUTO_IDS=['q_spot','q_fp','q_goat','c2_hr','c2_cl','or_tree'];
 function uxBusy(){return GAME.phase!=='play'||QD.open||window.__frz||window.__mgActive||MG.state!=='hub'||(typeof menuOpen==='function'&&menuOpen())||(typeof qwOpen==='function'&&qwOpen())||(typeof panelG!=='undefined'&&panelG);}
-function chunjaHasNews(){if(QS.tut===4)return true;if(QS.tut<5)return false;const s=QS.stage;if(s===0||s===5)return true;try{if(orActive())return QS.ch2s===0;}catch(e){}try{if(c5Active())return QS.c5===0||QS.c5===4;if(c4Active())return QS.c4!==1;}catch(e){}try{if(c2Active()&&(QS.c2===0||QS.c2===6))return true;}catch(e){}return false;}
+function chunjaHasNews(){if(QS.tut===4)return true;if(QS.tut<5)return false;const s=QS.stage;if(s===0||s===5)return true;try{if(orActive())return QS.ch2s===0;}catch(e){}try{if(c6Active())return QS.c6===0||QS.c6===3;if(c5Active())return QS.c5===0||QS.c5===4;if(c4Active())return QS.c4!==1;}catch(e){}try{if(c2Active()&&(QS.c2===0||QS.c2===6))return true;}catch(e){}return false;}
 function uxAuto(dt){UX.autoCd-=dt;if(uxBusy())return;
   const p=player.position,c=chunja.position,d=Math.hypot(p.x-c.x,p.z-c.z);
   if(d>5)UX.inCh=false;

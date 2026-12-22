@@ -134,13 +134,14 @@ function flowUpdate(dt,t,sp,running,moving){
   nickUpdate();nickPlace();guideUpdate(dt,t);mapLive(dt);
   if(GAME.phase==='title')return;
   if(GAME.phase!=='play')return;
-  tutTick(dt,running);ch2Tick(dt,t);try{uxTick(dt,t);}catch(e){console.warn(e);}try{orTick(dt,t);}catch(e){console.warn(e);}try{shopTick();}catch(e){console.warn(e);}try{c4Tick(dt);}catch(e){console.warn(e);}try{c5Tick(dt,t);}catch(e){console.warn(e);}
+  tutTick(dt,running);ch2Tick(dt,t);try{uxTick(dt,t);}catch(e){console.warn(e);}try{orTick(dt,t);}catch(e){console.warn(e);}try{shopTick();}catch(e){console.warn(e);}try{c4Tick(dt);}catch(e){console.warn(e);}try{c5Tick(dt,t);}catch(e){console.warn(e);}try{c6Tick(dt,t);}catch(e){console.warn(e);}
   saveT+=dt;if(saveT>2){saveT=0;flowSave();}}
 
 /* ---------------- 퀘스트 목표 / 퀘스트창 ---------------- */
 function currentObjective(){const s=QS.stage;
   if(QS.tut>=1&&QS.tut<5){const tx=tutText();return{head:'📖 기본 조작 안내 ('+Math.min(QS.tut,4)+'/4)',obj:tx?tx[0]:'',hint:tx?tx[1]:'',go:false,skip:true};}
   if(orActive()){try{return orObjective();}catch(e){}}
+  try{if(c6On())return c6Objective();}catch(e){}
   try{if(c5On())return c5Objective();}catch(e){}
   try{if(c4On())return c4Objective();}catch(e){}   /* 로딩 중(4장 코드가 아직 준비 전)에도 불리므로 감쌈 */
   if(c2Active()){try{return c2Objective();}catch(e){}}
@@ -161,7 +162,7 @@ function chapterSteps(){const s=QS.stage,td=QS.tut>=5||s>=1,st=CH1_STOP_AT_GATE;
    {ch:1,t:'숲속에서 장군이를 찾다',d:'숲 속으로 도망친 장군이를 따라가 붙잡는다.',s:st?'lock':s>=5?'done':s>=4?'active':'lock',lockMsg:'🔒 다음 단계에서 이어져요.',go:!st},
    {ch:1,t:'말하는 흑염소',d:'장군이를 데리고 춘자 할망에게 돌아가 보상을 받는다.',s:st?'lock':s>=6?'done':s>=5?'active':'lock',lockMsg:'🔒 다음 단계에서 이어져요. (보상은 장군이를 구출한 뒤에 받아요)',go:!st}];
   if(!CH2_READY)L.push({ch:2,t:'감귤밭의 수상한 삼촌',d:'',s:'lock',lockMsg:'🔒 준비 중인 챕터예요. 지금은 1장을 마치면 3장이 바로 열려요.'});else try{L.push(...orSteps());}catch(e){}
-  try{L.push(...ch3Steps());}catch(e){}try{L.push(...ch4Steps());}catch(e){}try{L.push(...ch5Steps());}catch(e){}
+  try{L.push(...ch3Steps());}catch(e){}try{L.push(...ch4Steps());}catch(e){}try{L.push(...ch5Steps());}catch(e){}try{L.push(...ch6Steps());}catch(e){}
   return L;}
 function chapterNote(){const c=el('div','position:fixed;left:50%;top:30%;transform:translate(-50%,-50%);background:linear-gradient(#5a3a1a,#3a2410);border:3px solid #ffd35a;border-radius:20px;padding:18px 28px;text-align:center;color:#fff7e6;font:17px/1.8 Malgun Gothic,sans-serif;z-index:40;box-shadow:0 0 40px rgba(255,200,80,.4);transition:opacity .6s');
   c.innerHTML='🌲 <b>숲 입구에 도착했다</b><br><span style="font-size:14px;color:#e8d8b8">장군이를 찾는 이야기는 다음 단계에서 이어져요.<br>(보상은 장군이를 구출한 뒤에 받아요)</span>';document.body.appendChild(c);setTimeout(()=>c.style.opacity=0,4200);setTimeout(()=>c.remove(),4900);flowSave();}
@@ -171,6 +172,7 @@ function frontSpot(tx,tz,r){const px=player.position.x,pz=player.position.z,base
 function questGo(){if(GAME.phase!=='play'||QD.open||window.__mgActive||MG.state!=='hub'||window.__frz)return;
   if(tutBlock()){toast('먼저 안내를 끝까지 따라가 보세요 🙂',1600);return;}
   if(orActive())return orGo();
+  if(c6Active())return c6Go();
   if(c5Active()&&C2.built)return c5Go();
   if(c4Active()&&C2.built)return c4Go();
   if(c2Active()&&C2.built&&QS.c2<7)return c2Go();

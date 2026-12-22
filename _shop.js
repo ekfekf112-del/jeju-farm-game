@@ -10,7 +10,8 @@ const ACC=[{k:'ribbon',ic:'🎀',n:'빨간 리본',lv:1,coin:80,d:'목에 묶는
   {k:'wreath',ic:'🌼',n:'유채꽃 화관',lv:3,coin:150,d:'머리에 쓰는 노란 꽃 화관'},
   {k:'bell',ic:'🔔',n:'염소 방울',lv:4,coin:200,d:'걸을 때 딸랑딸랑'},
   {k:'glow',ic:'💎',n:'빛나는 목걸이',lv:6,coin:250,d:'돌요정들이 만든 목걸이'},
-  {k:'flame',ic:'🔥',n:'불꽃 뿔 장식',craft:1,d:'돌돌이 제작소'}];
+  {k:'flame',ic:'🔥',n:'불꽃 뿔 장식',craft:1,d:'돌돌이 제작소'},
+  {k:'shell',ic:'🐚',n:'조개 왕관',craft:1,d:'순덕 삼춘과 교환'}];
 const lvNow=()=>1+Math.floor((QS.xp||0)/100);
 /* ---- 가게 ---- */
 function openShop(){const lv=lvNow(),ch=[];
@@ -29,6 +30,7 @@ function accMesh(k){const g=new THREE.Group(),M=(c,o={})=>new THREE.MeshStandard
   else if(k==='hat'){const o=new THREE.Mesh(new THREE.SphereGeometry(.2,14,10),M(0xff9a1c));o.scale.y=.8;g.add(o);const lf=new THREE.Mesh(new THREE.SphereGeometry(.08,8,6),M(0x3f9a3a));lf.scale.set(1.6,.35,.8);lf.position.set(.06,.17,0);g.add(lf);g.position.set(0,1.7,.82);}
   else if(k==='wreath'){const r=new THREE.Mesh(new THREE.TorusGeometry(.27,.045,8,24),M(0x4f9a3a));r.rotation.x=Math.PI/2;g.add(r);for(let i=0;i<9;i++){const a=i/9*Math.PI*2,f=new THREE.Mesh(new THREE.SphereGeometry(.06,8,6),M(0xffe14a,{emissive:0x553300,emissiveIntensity:.2}));f.position.set(Math.cos(a)*.27,.03,Math.sin(a)*.27);g.add(f);}g.position.set(0,1.62,.86);}
   else if(k==='bell'){const b=new THREE.Mesh(new THREE.SphereGeometry(.1,12,10),M(0xffc93a,{metalness:.7,roughness:.3}));g.add(b);const st=new THREE.Mesh(new THREE.TorusGeometry(.22,.03,6,20),M(0xb0301a));st.rotation.x=Math.PI/2.3;st.position.set(0,.12,-.14);g.add(st);g.position.set(0,.98,.74);}
+  else if(k==='shell'){for(let i=0;i<5;i++){const s=makeShell([0x4fb8ff,0xff7ab8,0xffd24a,0x6fe08a,0xc79aff][i],.22),a=(i-2)*.5;s.position.set(Math.sin(a)*.27,0,Math.cos(a)*.27-.1);s.rotation.y=a;g.add(s);}g.position.set(0,1.6,.86);}
   else if(k==='flame'){for(const s of[-1,1])for(let i=0;i<3;i++){const c=new THREE.Mesh(new THREE.ConeGeometry(.1-i*.02,.34-i*.06,8),new THREE.MeshBasicMaterial({color:[0xff4a1c,0xff9a2a,0xffe05a][i]}));c.position.set(s*.15,i*.1,i*.02);g.add(c);}g.position.set(0,1.92,.68);}
   else if(k==='glow'){for(let i=0;i<5;i++){const a=(i-2)*.38,c=new THREE.Mesh(new THREE.OctahedronGeometry(.085,0),new THREE.MeshBasicMaterial({color:[0x37e6ff,0xff4fc3,0xffc93a,0x5dff7a,0xa77bff][i]}));c.position.set(Math.sin(a)*.3,-Math.cos(a)*.1,Math.cos(a)*.12);g.add(c);}g.position.set(0,1.02,.72);}
   g.traverse(o=>{if(o.isMesh)o.castShadow=true;});return g;}
@@ -44,7 +46,7 @@ function goatDeco(gt){if(!gt)return;const own=ACC.filter(a=>QS.items[a.k]),ch=[]
 /* 염소 행동 버튼 줄에 「꾸미기」 추가 */
 {const b=document.createElement('button');b.dataset.a='deco';b.style.cssText=gbB.firstElementChild.style.cssText;b.innerHTML='<div style="font-size:20px;line-height:1.1">🎀</div>꾸미기';b.onclick=()=>{const gt=UX.goat;b.blur();if(gt)goatDeco(gt);};b.onkeydown=e=>e.preventDefault();gbB.appendChild(b);}
 /* ---- 가방: 이름 + 오래된 지도 보기 ---- */
-const ITEM_NAME={golden:'🍊 황금 감귤',key:'🗝 현무암 열쇠',myth:'🧩 신화 조각',map:'🗺 오래된 지도',tang:'🍊 감귤',ribbon:'🎀 빨간 리본',hat:'🍊 감귤 모자',wreath:'🌼 유채꽃 화관',bell:'🔔 염소 방울',glow:'💎 빛나는 목걸이',lamp:'🏮 감귤 등불',pebble:'💎 요정의 조약돌',lunch:'🍱 감귤 도시락',pick:'⛏️ 현무암 곡괭이',charm:'🛡 심장의 부적',lava:'🔥 용암석',boots:'🥾 바람 장화',flame:'🔥 불꽃 뿔 장식'};
+const ITEM_NAME={golden:'🍊 황금 감귤',key:'🗝 현무암 열쇠',myth:'🧩 신화 조각',map:'🗺 오래된 지도',tang:'🍊 감귤',ribbon:'🎀 빨간 리본',hat:'🍊 감귤 모자',wreath:'🌼 유채꽃 화관',bell:'🔔 염소 방울',glow:'💎 빛나는 목걸이',lamp:'🏮 감귤 등불',pebble:'💎 요정의 조약돌',lunch:'🍱 감귤 도시락',pick:'⛏️ 현무암 곡괭이',charm:'🛡 심장의 부적',lava:'🔥 용암석',boots:'🥾 바람 장화',flame:'🔥 불꽃 뿔 장식',rod:'🎣 낚싯대',fish:'🐟 물고기',shell:'🐚 조개 왕관'};
 /* ---- 레벨 업 알림 ---- */
 let _lvSeen=null;
 function shopTick(){if(GAME.phase!=='play')return;const lv=lvNow();if(_lvSeen===null){_lvSeen=QS.lvSeen||lv;}

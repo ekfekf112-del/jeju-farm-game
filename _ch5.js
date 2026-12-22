@@ -47,7 +47,7 @@ function c5Talk(){if(!c5Active())return false;const c=QS.c5;
   if(c===0){dialogue([{who:'halmang',text:'아가, 간밤에 땅이 웅웅 울리는 소리 들었니? 비녀에 담긴 기억도 자꾸 흐려지는구나.'},{who:'hero',text:'까망이가 말한 "제주의 심장"이 정말 약해지고 있나 봐요.'},{who:'halmang',text:'제주의 심장… 설문대할망이 섬을 만들 때, 모든 이야기를 품으라고 땅속 깊이 묻어 둔 불씨란다. 그게 꺼지면 우리 기억도 사라지겠지.'},
       {who:'goat',text:'"내가 갈 거라게. 왠지… 꼭 가야 할 것 같다게."'},{who:'halmang',text:'그래, 하지만 빈속으로는 못 보낸다. 먼저 감귤밭 삼촌한테 가서 도시락을 부탁하렴.',choices:[{label:'✅ 수락 · 삼촌에게 도시락을 부탁할게요',run:()=>{SFX.accept();QS.c5=1;qsave();renderQHud();toast('📜 퀘스트 수락: 용암동굴의 심장',2800);}},{label:'조금 이따가요',run:()=>{}}]}]);return true;}
   if(c===4){dialogue([{who:'hero',text:'할망! 제주의 심장이 다시 뛰기 시작했어요!'},{who:'halmang',text:'오냐, 나도 느꼈단다. 땅이 따뜻해지고, 잊었던 노랫가락까지 떠오르더구나.'},{who:'hero',text:'그런데 동굴의 수호자가 장군이한테 무릎을 꿇었어요. "돌아오셨군요"라고 하면서요.'},{who:'halmang',text:'…! 장군이가, 말이냐. (할망은 한참 동안 장군이를 바라본다.)'},
-      {who:'goat',text:'"…메에~"'},{who:'halmang',text:'때가 되면 바다가 알려 줄 게다. 순덕 삼춘이 요즘 바닷속에서 사람 목소리를 듣는다더구나. 오늘은 푹 쉬고, 그 이야기는 다음에 하자꾸나.'}],payC5);return true;}
+      {who:'goat',text:'"…메에~"'},{who:'halmang',text:'때가 되면 바다가 알려 줄 게다. 우선 이걸 받으렴. 큰일을 해냈으니 상을 줘야지.'}],payC5);return true;}
   halmangHint(['','감귤밭 삼촌한테 도시락을 부탁해 보렴. 서쪽 감귤밭 입구에 있을 거야.','광장의 돌하르방 돌돌이가 땅속 길을 안단다. 말을 걸어 보렴.','까망이가 북쪽 비밀 통로 앞에서 기다린다더구나. 조심히 다녀오렴.'][c]);return true;}
 function c5Uncle(){if(!c5On()||QS.c5!==1)return false;dialogue([{who:'samchon',text:'용암동굴에 간다고?! 거긴 우리 할아버지도 못 들어가 본 곳인데.'},{who:'hero',text:'제주의 심장을 살려야 해요. 할망이 삼촌한테 도시락을 부탁하래요.'},{who:'samchon',text:'그럼 힘이 나는 걸로 싸 줘야지! 감귤 주먹밥에 감귤 장아찌, 후식은 감귤이다!'},{who:'goat',text:'"…전부 감귤이라게."'},
     {who:'samchon',text:'쓰러질 것 같을 때 먹어. 기운이 확 돌아올 거다. 그리고 땅속 길이라면 광장의 돌돌이한테 물어봐. 그 녀석, 요즘은 낮에도 말을 하더라니까.'}],()=>{QS.c5=2;QS.items.lunch=1;qsave();SFX.accept();renderQHud();toast('🍱 감귤 도시락을 받았다! (하트가 0이 되면 한 번 회복)',3000);});return true;}
@@ -61,8 +61,8 @@ function c5Kka(){SFX.talk();const c=QS.c5;
   if(c>=5){dialogue([{who:'kkamang',text:'"심심한데 용암 방울들이랑 한판 할래? 용암석도 주울 수 있어!"',choices:[{label:'🌋 용암동굴 다시 가기 (용암석 +3 · 코인 80)',run:()=>lavaStart(true)},{label:'다음에 할게',run:()=>{}}]}]);return;}
   dialogue([{who:'kkamang',text:c===4?'"심장 소리 들려? 쿵! 쿵! 아주 힘차! 고마워!"':'"용암동굴은 위험해. 할망이 하라는 준비부터 하고 와!"'}]);}
 function payC5(){if(QS.c5>=5)return;QS.c5=5;QS.c5cp=0;QS.coins+=300;QS.xp=(QS.xp||0)+300;QS.items.charm=1;QS.items.lava=(QS.items.lava||0)+6;QS.items.myth=(QS.items.myth||0)+1;delete QS.items.lunch;qsave();renderQHud();SFX.fanfare();
-  clearCard({no:5,title:'용암동굴의 심장',rows:[`✨ 경험치 +300 (Lv.${1+Math.floor(QS.xp/100)}) · 🪙 코인 +300`,'🛡 희귀 장비 「심장의 부적」 <small>→ 모험할 때 하트 +2</small>','🔥 용암석 ×6 <small>→ 돌돌이에게 가져가면 제작</small>','🧩 신화 조각'],open:['돌돌이의 제작소 (🥾 바람 장화 · 🔥 불꽃 뿔 장식)','용암동굴 다시 가기 (까망이에게 말 걸기)'],
-    next:'용암석을 들고 광장의 돌돌이에게 가 보세요!<br><small>제6장은 다음에 이어져요</small>',btn:'🗿 돌돌이에게 가기',go:()=>{const[sx,sz]=openSpot(V5.P[0]+1.7,V5.P[1]+1.7,.5),fc=Math.atan2(V5.P[0]-sx,V5.P[1]-sz);mgTransition('','',()=>{player.position.set(sx,H(sx,sz),sz);floorY=H(sx,sz);window.__v.facing=fc;window.__v.yaw=fc+Math.PI;},()=>setTimeout(()=>{if(!QD.open)c5Dol();},150));}});}
+  clearCard({no:5,title:'용암동굴의 심장',rows:[`✨ 경험치 +300 (Lv.${1+Math.floor(QS.xp/100)}) · 🪙 코인 +300`,'🛡 희귀 장비 「심장의 부적」 <small>→ 모험할 때 하트 +2</small>','🔥 용암석 ×6 <small>→ 돌돌이에게 가져가면 제작</small>','🧩 신화 조각'],open:['광장 돌돌이의 제작소 (용암석으로 🥾 바람 장화 · 🔥 불꽃 뿔 장식)','용암동굴 다시 가기 (까망이에게 말 걸기)'],
+    next:'순덕 삼춘의 신기한 조개 이야기!<br>할망에게 한 번 더 말을 걸면 제6장이 시작돼요!',btn:'👵 바로 이어서 듣기',go:goHalmang});}
 /* ---- 돌돌이 제작소 ---- */
 function craftMenu(){const n=QS.items.lava||0,ch=[],mk=(k,c,l,msg)=>{if(QS.items[k])return;ch.push({label:`${l} — 용암석 ${c}개`,run:()=>{if((QS.items.lava||0)<c)toast('🔥 용암석이 부족해요 (까망이와 용암동굴에서 얻어요)',2200);else{QS.items.lava-=c;QS.items[k]=1;qsave();SFX.fanfare();toast(msg,2800);}setTimeout(craftMenu,60);}});};
   mk('boots',4,'🥾 바람 장화 (더 빨리 걸어요)','🥾 바람 장화 완성! 걸음이 빨라졌어요');mk('flame',5,'🔥 불꽃 뿔 장식 (염소 꾸미기)','🔥 불꽃 뿔 장식 완성! 염소 곁에서 「🎀 꾸미기」');const all=!ch.length;ch.push({label:'그만 볼게요',run:()=>{}});
