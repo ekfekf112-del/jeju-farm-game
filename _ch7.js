@@ -54,7 +54,7 @@ function c7Gate(){const c=QS.c7;if(c===3){skShow(true);return;}
   if(c>=6)dialogue([{who:'deer',text:'"수호자와 그의 벗이여, 언제든 환영한다. 다시 한번 겨뤄 보겠는가?"',choices:[{label:'⛰️ 오름 다시 오르기 (코인 100)',run:()=>hillStart(true)},{label:'다음에 올게요',run:()=>{}}]}]);}
 function payC7(){if(QS.c7>=6)return;QS.c7=6;QS.c7cp=0;QS.coins+=400;QS.xp=(QS.xp||0)+400;QS.items.antler=1;QS.items.myth=(QS.items.myth||0)+1;delete QS.items.leaf;QS.food.rape=(QS.food.rape||0)+5;qsave();renderQHud();SFX.fanfare();
   clearCard({no:7,title:'지도에 없는 오름',rows:['🪙 코인 +400','🦌 백록 뿔 장식 <small>→ 염소 곁에서 「🎀 꾸미기」</small>','🌼 유채꽃 ×5 <small>→ 장군이가 제일 좋아해요</small>','🧩 신화 조각 <small>(장군이의 기억)</small>'],open:['마지막 신화 지역 「지도에 없는 오름」 다시 오르기'],
-    next:'아버님 상점에서 염소들 밥을 챙겨 주세요!<br><small>마지막 이야기 제8장 「할망의 미완성 제주」는 준비 중이에요</small>',btn:'🛒 아버님 상점 가기',go:goDad});}
+    next:'춘자 할망에게 가 보세요!<br><small>마지막 이야기 제8장 「할망의 미완성 제주」가 열렸어요</small>',btn:'👵 춘자 할망에게 가기',go:goHalmang});}
 /* =====================================================================
    신화 조각 연결판 : 조각을 얻었던 곳을 지도에서 누르기
    ===================================================================== */

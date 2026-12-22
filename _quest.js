@@ -153,7 +153,7 @@ function qAct(n){
     else{renderQHud();qSync();if(c===1)dialogue([{who:'hero',text:'장군이의 발굽 자국이야. 아직 새로 난 거야. 다음 자국을 찾아보자.'}]);}return true;}
   if(n[1]==='q_goat'){if(QS.stage!==4)return true;dialogue([{who:'narr',text:'(바위 뒤에서 커다란 검은 염소가 고개를 쏙 내민다. 풀을 질겅질겅 씹으며 당신을 쳐다본다.)'},{who:'hero',text:'장군이! 여기 있었구나! 이리 와!'},{who:'narr',text:'(장군이가 "메에~" 하고 울더니, 숲 안쪽으로 쏜살같이 달아난다!)'},{who:'hero',text:'앗, 거기 서! 따라가서 붙잡아야겠어!'}],()=>forestStart());return true;}
   return false;}
-function talkChunja(){const s=QS.stage;SFX.talk();if(typeof orHalmang==='function'&&orHalmang())return;if(typeof c7Talk==='function'&&c7Talk())return;if(typeof c6Talk==='function'&&c6Talk())return;if(typeof c5Talk==='function'&&c5Talk())return;if(typeof c4Talk==='function'&&c4Talk())return;if(typeof ch2Talk==='function'&&ch2Talk())return;
+function talkChunja(){const s=QS.stage;SFX.talk();if(typeof orHalmang==='function'&&orHalmang())return;if(typeof c8Talk==='function'&&c8Talk())return;if(typeof c7Talk==='function'&&c7Talk())return;if(typeof c6Talk==='function'&&c6Talk())return;if(typeof c5Talk==='function'&&c5Talk())return;if(typeof c4Talk==='function'&&c4Talk())return;if(typeof ch2Talk==='function'&&ch2Talk())return;
   if(QS.tut===4){QS.tut=5;qsave();SFX.ding();toast('✔ 안내 완료! 이제 직접 모험을 시작해 보세요.',2600);renderQHud();}
   if(s===0){const accept=()=>{SFX.accept();toast('📜 퀘스트 수락: 사라진 장군이',3000);qStage(1,true);SFX.accept();renderQHud();dialogue([{who:'halmang',text:'고맙구나, 아가. 장군이가 늘 서 있던 자리부터 한번 살펴보렴.'},{who:'halmang',text:'그 녀석은 겉은 우락부락해도 속은 여린 놈이란다. 어서 가 보거라.'}]);};
     const later=()=>dialogue([{who:'halmang',text:'그래… 바쁜 게지. 마음이 정해지면 언제든 오너라. 할망은 우물가에 있을 테니.'}]);

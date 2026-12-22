@@ -252,6 +252,7 @@ function limbs(g,legMat,armMat){const L=[],A=[];
 /* ===== 주인공 v4 : 부드러운 스타일라이즈드 3D (참고 이미지: 올리브 멜빵바지·노란 장화·주황 장갑·밀짚모자) ===== */
 /* ===== 주인공 v4 : 부드러운 스타일라이즈드 3D (참고 이미지: 올리브 멜빵바지·노란 장화·주황 장갑·밀짚모자) ===== */
 /* ===== 주인공 v4 : 부드러운 스타일라이즈드 3D (참고 이미지: 올리브 멜빵바지·노란 장화·주황 장갑·밀짚모자) ===== */
+/* ===== 주인공 v4 : 부드러운 스타일라이즈드 3D (참고 이미지: 올리브 멜빵바지·노란 장화·주황 장갑·밀짚모자) ===== */
 function makePlayer(){const g=new THREE.Group();
  const cv=(w,h,fn,rep)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;if(rep)t.repeat.set(rep[0],rep[1]);return t;};
  const weave=(base,dark,light)=>(x,w,h)=>{x.fillStyle=base;x.fillRect(0,0,w,h);for(let i=0;i<h;i+=3){x.fillStyle=dark;x.globalAlpha=.1+Math.random()*.08;x.fillRect(0,i,w,1);}for(let i=0;i<w;i+=3){x.fillStyle=light;x.globalAlpha=.06+Math.random()*.06;x.fillRect(i,0,1,h);}x.globalAlpha=1;for(let i=0;i<600;i++){x.fillStyle=Math.random()<.5?'rgba(0,0,0,.06)':'rgba(255,255,230,.06)';x.fillRect(Math.random()*w,Math.random()*h,2,2);}};

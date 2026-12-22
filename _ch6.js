@@ -140,7 +140,7 @@ function seFish(dt,t,at){const f=SE.fs,[cx,cz]=SE_C;if(!at&&f){SE.fs=null;fiBox.
 function sePress(){if(!SE.on||SE.over||QD.open||SE.cp!==0||player.position.x-SE_C[0]<19.5)return;const f=SE.fs;window.__v.facing=Math.PI/2;
   if(!f){SE.fs={st:'wait',t:1.2+Math.random()*1.6};SFX.talk();return;}if(f.st==='wait'){toast('⏳ 아직이에요! 찌가 크게 흔들리면 당겨요',1100);return;}
   const ok=Math.abs(f.p-f.c)<=f.w+.015;SE.fs=null;fiBox.style.display='none';SE.fl.visible=false;if(!ok){SE.easy=Math.min(5,SE.easy+1);SFX.meh();toast('💦 놓쳤다! 초록 칸이 더 넓어졌어요',1400);return;}
-  const k=SE_FISH[(Math.random()*SE_FISH.length)|0];SE.fish++;SFX.ding();toast(`🎣 잡았다! ${k[0]} ${k[1]}`,1500);if(SE.free){QS.items.fish=(QS.items.fish||0)+1;qsave();}else if(SE.fish>=3){SE.pk='';seBtn.style.display='none';seSet(1);}}
+  const k=SE_FISH[(Math.random()*SE_FISH.length)|0];SE.fish++;recAdd('fish');SFX.ding();toast(`🎣 잡았다! ${k[0]} ${k[1]}`,1500);if(SE.free){QS.items.fish=(QS.items.fish||0)+1;qsave();}else if(SE.fish>=3){SE.pk='';seBtn.style.display='none';seSet(1);}}
 /* ---- 말하는 조개 ---- */
 function seVoice(){for(const m of SE.md)scene.remove(m.g);SE.md=[];SFX.fanfare();dialogue([{who:'narr',text:'(모래 속에서 진주빛 조개가 떠오른다. 귀에 대자… 수많은 목소리가 파도처럼 밀려온다.)'},{who:'voice',text:'"…순덕아. 밥은 먹고 다니니. 물질할 때 너무 깊이 들어가지 말고…"'},{who:'sun',text:'…언니. 우리 언니 목소리여. (순덕 삼춘이 눈가를 훔친다.)'},{who:'voice',text:'"…장군아. 장군아. 이야기를 품은 아이야. 바닷길로 오렴…"'},{who:'goat',text:'"…나를 부른다게. 저 바다 건너에서."'},
     {who:'narr',text:'(장군이가 바다를 향해 앞발을 구르자, 물이 천천히 갈라지며 하얀 모랫길이 드러난다!)'},{who:'sun',text:'살다 살다 이런 건 처음 보네! 조심해라, 파도가 오면 꼭 노란 바위 위에 서 있어!'}],()=>{seSet(3);});}

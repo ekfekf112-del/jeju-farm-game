@@ -55,7 +55,7 @@ function clearCard(o){const m=el('div','position:fixed;inset:0;z-index:55;displa
 body.mg #toast{top:calc(92px + env(safe-area-inset-top))!important}`;document.head.appendChild(st);}
 /* ---- 다음 장을 아직 시작하지 않았으면 할망에게 가라고 가끔 다시 알려 줌 ---- */
 let _nudgeT=8;
-function nudgeTick(dt){let n=0;if(orActive()&&QS.ch2s===0)n=2;else if(!orActive()&&c2Active()&&QS.c2===0)n=3;else if(c4Active()&&QS.c4===0)n=4;else if(c5Active()&&QS.c5===0)n=5;else if(c6Active()&&QS.c6===0)n=6;else if(c7Active()&&QS.c7===0)n=7;
+function nudgeTick(dt){let n=0;if(orActive()&&QS.ch2s===0)n=2;else if(!orActive()&&c2Active()&&QS.c2===0)n=3;else if(c4Active()&&QS.c4===0)n=4;else if(c5Active()&&QS.c5===0)n=5;else if(c6Active()&&QS.c6===0)n=6;else if(c7Active()&&QS.c7===0)n=7;else if(c8Active()&&QS.c8===0)n=8;
   if(!n||uxBusy()||document.querySelector('.clearCard')){_nudgeT=Math.max(_nudgeT,4);return;}
   if(Math.hypot(player.position.x-CH_POS[0],player.position.z-CH_POS[1])<6)return;
   _nudgeT-=dt;if(_nudgeT>0)return;_nudgeT=30;
