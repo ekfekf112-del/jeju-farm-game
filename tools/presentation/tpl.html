@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>제주살이, 뭔가 이상하다 발표</title>
+<style>
+/*FONTS*/
+:root{--g:#1f5338;--g2:#2f7a4f;--iv:#fbf5e4;--iv2:#f0e6c8;--or:#ee7b1c;--ink:#1c2a20}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#10261a;color:var(--ink);font-family:Body,Pretendard,'Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-weight:500;word-break:keep-all}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--iv)}
+section{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s;background:var(--iv)}
+section.on{opacity:1;visibility:visible;transition:opacity .45s}
+h1,h2,.q{font-family:Title,'Gowun Batang','Nanum Myeongjo',Batang,serif;font-weight:700;letter-spacing:-.03em}
+h2{font-size:84px;line-height:1.22;color:var(--g)}
+p{font-size:38px;line-height:1.55}
+img{display:block;width:100%;height:100%;object-fit:cover}
+section.on .mv{animation:up .7s both cubic-bezier(.2,.7,.2,1)}section.on .mv:nth-child(2){animation-delay:.08s}section.on .mv:nth-child(3){animation-delay:.16s}section.on .mv:nth-child(4){animation-delay:.24s}section.on .mv:nth-child(5){animation-delay:.32s}section.on .mv:nth-child(6){animation-delay:.4s}section.on .mv:nth-child(7){animation-delay:.48s}section.on .mv:nth-child(8){animation-delay:.56s}
+@keyframes up{from{opacity:0;transform:translateY(34px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.full>img{position:absolute;inset:0}
+.full::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,44,28,.94),rgba(16,44,28,.8) 38%,rgba(16,44,28,.08) 74%)}
+.full>div{position:absolute;z-index:1;left:130px;color:var(--iv)}
+/* 1 */ #s1 h1{font-size:168px;line-height:1.12}#s1 p{font-size:46px;margin-top:44px}#s1 .by{margin-top:150px;font-size:36px;color:#ffc890;font-weight:700}
+/* 2 */ #s2{display:grid;grid-template-columns:1140px 1fr}#s2>div{padding:0 90px;align-self:center}#s2 p{margin-top:40px}#s2 b,#s3 .ft b{color:#b9560a;font-weight:700}
+/* 3 */ #s3{padding:76px 110px 0}#s3 .sub{font-size:46px;font-weight:700;color:#b9560a;margin-top:8px}#s3 .d{margin-top:40px;height:600px;display:grid;grid-template-columns:repeat(4,1fr);gap:26px}#s3 .d div{position:relative;border-radius:24px;overflow:hidden;height:600px}#s3 .d b{position:absolute;left:0;right:0;bottom:0;background:var(--g);color:var(--iv);font-size:40px;text-align:center;padding:18px 0 20px}#s3 .ft{margin-top:40px;font-size:42px;text-align:center}
+/* 4 */ #s4{background:var(--g)}#s4 h2{position:absolute;left:90px;top:70px;color:var(--iv)}#s4 .m{position:absolute;left:90px;right:90px;top:220px;bottom:80px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:18px}#s4 .m div{position:relative;overflow:hidden;border-radius:18px;background:#fff}#s4 .m div:first-child{grid-column:span 2}
+#s4 span,#s6 span{position:absolute;left:0;bottom:0;background:var(--or);color:#23110a;font-weight:700;font-size:38px;padding:10px 26px 12px;border-radius:0 18px 0 0}
+/* 5 */ #s5 h2{position:absolute;left:130px;top:84px}#s5 .c{position:absolute;left:130px;right:130px;top:250px;height:610px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}#s5 .c>div{background:#fff;border-radius:26px;overflow:hidden;display:grid;grid-template-rows:380px 1fr;text-align:center}#s5 .c img{object-position:50% 0}#s5 .c>div:nth-child(3) img{object-position:50% 0;padding-top:14px}#s5 h3{font-size:46px;color:var(--g);margin-top:28px}#s5 .c p{font-size:31px;line-height:1.45;padding:10px 24px 0}#s5>p{position:absolute;left:130px;right:130px;bottom:86px;text-align:center;font-size:36px;color:var(--g)}
+/* 6 */ #s6 h2{position:absolute;left:90px;top:62px}#s6 .g{position:absolute;left:90px;right:90px;top:206px;bottom:70px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:26px}#s6 .g div{display:grid;grid-template-rows:1fr auto;border-radius:18px;overflow:hidden;background:var(--g);color:var(--iv);position:relative}#s6 .g div:last-child{background:var(--or);color:#23110a}#s6 b{font-size:33px;line-height:1.3;padding:18px 22px 20px;height:124px;display:flex;align-items:center;gap:16px}#s6 i{font:700 58px/1 Title,serif;opacity:.75}
+/* 7 */ #s7{padding:84px 130px 0}#s7 .t{margin-top:44px;display:grid;gap:20px}#s7 .t div{display:grid;grid-template-columns:360px .78fr 60px 1.22fr;align-items:center;height:172px;background:#fff;border-radius:22px;overflow:hidden}#s7 b{background:var(--g);color:var(--iv);height:100%;display:flex;align-items:center;padding:0 36px;font-size:38px;line-height:1.3}#s7 p{padding:0 36px;font-size:34px;line-height:1.42;color:#6b6a5c}#s7 p:last-child{color:var(--ink);font-weight:700}#s7 u{width:0;border:22px solid transparent;border-left:28px solid var(--or);border-right:0;margin:auto}
+/* 8 */ #s8{background:var(--g)}#s8 h2{position:absolute;left:0;right:0;top:44px;text-align:center;color:var(--iv);font-size:70px}#v{position:absolute;left:200px;top:160px;width:1520px;height:855px;border-radius:20px;overflow:hidden;background:#000}#vd{width:1520px;height:855px;display:block;cursor:pointer}#pl{position:absolute;inset:0;width:100%;border:0;background:rgba(16,44,28,.35);display:grid;place-items:center;cursor:pointer}#pl svg{transition:transform .2s}#pl:hover svg{transform:scale(1.07)}#pl:focus-visible{outline:8px solid #ffc27d;outline-offset:-8px}#v.play #pl{display:none}#ve{position:absolute;left:0;right:0;bottom:0;padding:22px 40px;background:rgba(16,38,26,.92);color:#fff;font-size:30px;text-align:center}
+/* 9 */ #s9{display:grid;grid-template-columns:760px 1fr}#s9 .l{background:var(--g);color:var(--iv);padding:110px 80px 0 110px}#s9 .l h2{color:var(--iv);font-size:76px}#s9 .l h3{font-size:56px;margin-top:64px;color:#ffc27d}#s9 .l p{margin-top:10px}#s9 .r{padding:0 110px 0 100px;align-self:center;display:grid;gap:56px}#s9 .r h3{font-size:46px;color:var(--or);filter:brightness(.82)}#s9 .r p{margin-top:8px;font-size:42px;line-height:1.45}
+/* 10 */ #s10 .q{font-size:92px;line-height:1.4}#s10 p{margin-top:48px;font-size:40px}#s10 .by{margin-top:110px;color:#ffc890;font-weight:700;letter-spacing:.04em}
+/* 조작 */
+nav{position:fixed;right:18px;bottom:16px;z-index:9;display:flex;gap:6px;transition:opacity .3s}body.idle nav{opacity:0}body.idle{cursor:none}
+nav button,nav output{height:44px;min-width:44px;padding:0 14px;border:0;border-radius:12px;background:rgba(16,38,26,.82);color:#fff;font:600 16px Body,'Malgun Gothic',sans-serif;display:flex;align-items:center;cursor:pointer}nav button:focus-visible{outline:3px solid var(--or)}nav button:hover{background:var(--g2)}
+#sc{position:fixed;left:0;right:0;bottom:0;z-index:8;display:none;background:rgba(251,245,228,.98);border-top:5px solid var(--or);padding:16px 24px 72px;max-height:46%;overflow:auto}body.script #sc{display:block}#sc small{font-size:16px;color:#5b5a48;font-weight:600}#sc p{font-size:22px;line-height:1.6;max-width:1100px}
+#pb{position:fixed;left:0;top:0;height:5px;background:var(--or);z-index:7;transition:width .3s}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible}#stage{position:static;transform:none!important;height:auto;overflow:visible}section{position:relative;width:1920px;height:1080px;opacity:1;visibility:visible;break-after:page;overflow:hidden}nav,#sc,#pb{display:none!important}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<main id="stage">
+<section id="s1" class="full"><img src="{{cover}}" alt="게임 속 며늘아기농장과 흑염소들"><div style="top:215px"><h1 class="mv">제주살이,<br>뭔가 이상하다</h1><p class="mv">흑염소 며느리의 평범한 일상에서 시작된 특별한 모험</p><p class="by mv">제주 콘텐츠 AI 부트캠프 3기</p></div></section>
+
+<section id="s2"><img src="{{me}}" alt="며늘아기농장 간판 앞에 선 미란이와 장군이" style="height:1080px"><div><h2 class="mv">육지에서<br>제주로 온<br>나의 이야기</h2><p class="mv">실제 <b>며늘아기농장</b>과 흑염소, 그리고 가족의 일상을 게임으로 옮겼습니다.</p></div></section>
+
+<section id="s3"><h2 class="mv">나의 일상을, 당신의 모험으로</h2><p class="sub mv">우리 농장의 일상이 게임이 되다</p><div class="d"><div class="mv"><img src="{{d_goat}}" alt=""><b>흑염소 돌보기</b></div><div class="mv"><img src="{{d_citrus}}" alt=""><b>감귤 수확</b></div><div class="mv"><img src="{{d_veg}}" alt=""><b>텃밭 가꾸기</b></div><div class="mv"><img src="{{d_halmang}}" alt=""><b>다양한 미션</b></div></div><p class="ft">실제 며늘아기농장을 배경으로, 농장의 하루를 <b>직접 경험</b>하는 게임입니다.</p></section>
+
+<section id="s4"><h2>제주를 직접 살아 보는 게임</h2><div class="m"><div class="mv"><img src="{{hill}}" alt=""><span>제주 자연</span></div><div class="mv"><img src="{{pen}}" alt=""><span>농장 생활</span></div><div class="mv"><img src="{{deer}}" alt=""><span>신화</span></div><div class="mv"><img src="{{quest}}" alt="" style="object-position:0 50%"><span>퀘스트</span></div><div class="mv"><img src="{{gather}}" alt=""><span>수확</span></div><div class="mv"><img src="{{lava}}" alt=""><span>전투</span></div><div class="mv"><img src="{{village}}" alt=""><span>탐험</span></div></div></section>
+
+<section id="s5"><h2>우리 가족과 이웃이 주인공</h2><div class="c"><div class="mv"><img src="{{miran}}" alt="미란이"><section_><h3>미란이</h3><p>육지에서 온 흑염소 농장의 며느리</p></section_></div><div class="mv"><img src="{{janggun}}" alt="장군이"><section_><h3>장군이</h3><p>말을 하는 흑염소, 못 말리는 먹보</p></section_></div><div class="mv"><img src="{{dad}}" alt="염소대장 아버님"><section_><h3>염소대장 아버님</h3><p>농장을 지키는 흑염소들의 대장</p></section_></div><div class="mv"><img src="{{halmang}}" alt="춘자 할망"><section_><h3>춘자 할망</h3><p>제주의 옛이야기를 들려주는 길잡이</p></section_></div></div><p>그리고 감귤밭 삼촌, 돌하르방 돌돌이, 현무암 요정 까망이, 해녀 순덕 삼춘</p></section>
+
+<section id="s6"><h2>사라진 염소를 찾다, 제주의 신화를 만나다</h2><div class="g" id="ch"></div></section>
+
+<section id="s7"><h2>직접 해 보고, 불편한 곳부터 고쳤습니다</h2><div class="t"><div class="mv"><b>퀘스트 진행</b><p>다음에 무엇을 해야 할지 알기 어려웠다</p><u></u><p>지금 할 일을 화면에 표시, 가까이 가면 자동 대화</p></div><div class="mv"><b>지도와 길 안내</b><p>목적지를 찾지 못하고 헤맸다</p><u></u><p>빨간 화살표와 지도에 방향·남은 거리 표시</p></div><div class="mv"><b>PC와 모바일 조작</b><p>휴대폰에서 움직이기 불편했다</p><u></u><p>화면 방향키 추가, 가로·세로 화면 모두 지원</p></div><div class="mv"><b>그래픽과 편의성</b><p>시점이 답답하고 전투가 복잡했다</p><u></u><p>카메라가 자동으로 회전, 돌을 던지는 쉬운 전투</p></div></div></section>
+
+<section id="s8"><h2>게임 시연</h2><div id="v"><video id="vd" playsinline preload="auto" muted><source src="data:video/mp4;base64,/*MP4*/" type="video/mp4"><source src="data:video/webm;base64,/*WEBM*/" type="video/webm"></video><p id="ve" hidden></p><button id="pl" aria-label="시연 영상 재생"><svg viewBox="0 0 100 100" width="190" height="190"><circle cx="50" cy="50" r="48" fill="#ee7b1c"/><path d="M40 29 L74 50 L40 71Z" fill="#fff"/></svg></button></div></section>
+
+<section id="s9"><div class="l"><h2 class="mv">AI와 함께<br>만들었습니다</h2><div class="mv"><h3>ChatGPT</h3><p>기획, 스토리, 이미지</p></div><div class="mv"><h3>Claude</h3><p>게임 개발과 기능 구현</p></div></div><div class="r"><div class="mv"><h3>어려웠던 점</h3><p>원하는 결과를 정확히 전달하기, 오류 수정, 그래픽 구현</p></div><div class="mv"><h3>좋았던 점</h3><p>코딩 초보자도 머릿속 상상을 직접 구현해 본 경험</p></div><div class="mv"><h3>배운 점</h3><p>AI와 소통하는 법, 문제를 발견하고 해결하는 힘</p></div></div></section>
+
+<section id="s10" class="full"><img src="{{cover}}" alt="며늘아기농장의 평화로운 풍경" style="transform:scale(1.55);transform-origin:78% 52%"><div style="top:190px"><div class="q mv">나의 삶이 이야기가 되고,<br>이야기가 하나의<br>게임 세계가 되었습니다.</div><p class="mv">장군이와 함께 며늘아기농장으로 돌아와,<br>평화로운 일상을 이어 갑니다.</p><p class="by mv">Created by MIRAN</p></div></section>
+</main>
+<div id="pb"></div>
+<aside id="sc" aria-label="발표 대본"><small></small><p></p></aside>
+<nav><button id="bp" aria-label="이전 슬라이드">◀</button><output id="no"></output><button id="bn" aria-label="다음 슬라이드">▶</button><button id="bs">대본 (S)</button><button id="bw">발표자 창 (P)</button><button id="bf">전체 화면 (F)</button></nav>
+<script>
+/* 발표 대본 : [초, 내용] — 전체 165초(2분 45초) */
+const SCRIPT=/*SCRIPT*/;
+{
+const $=s=>document.querySelector(s),S=[...document.querySelectorAll('#stage>section')],stage=$('#stage');
+$('#ch').innerHTML=[['farm','사라진 장군이'],['citrus','감귤밭의 수상한 삼촌'],['dol','밤마다 움직이는 돌하르방'],['fairy','현무암 요정들의 소동'],['lava','용암동굴의 심장'],['sea','바다가 기억하는 이야기'],['deer','지도에 없는 오름'],['pen','다시, 며늘아기농장']].map((c,i)=>`<div class="mv"><img alt="" data-i="${c[0]}"><b><i>${i+1}</i>${c[1]}</b></div>`).join('');
+const IMG=/*IMGMAP*/;document.querySelectorAll('[data-i]').forEach(e=>e.src=IMG[e.dataset.i]);
+const v=$('#vd'),pl=$('#pl');v.muted=true;v.poster=IMG.poster;
+function play(){if(v.paused){v.play().then(()=>$('#v').classList.add('play')).catch(e=>{const m=$('#ve');m.hidden=false;m.textContent='여기서는 영상을 재생할 수 없어요. 파일을 내려받아 엣지나 크롬으로 열어 주세요. ('+e.name+')';});}else{v.pause();$('#v').classList.remove('play');}}
+pl.onclick=()=>{play();pl.blur()};v.onclick=play;v.onended=()=>{$('#v').classList.remove('play');};
+let n=0,t0=0,win=null;const mm=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'),sum=k=>SCRIPT.slice(0,k).reduce((a,b)=>a+b[0],0);
+const head=()=>`${n+1}번 슬라이드 · ${SCRIPT[n][0]}초 (${mm(sum(n))} ~ ${mm(sum(n+1))})`;
+function show(k){k=Math.max(0,Math.min(S.length-1,k));if(k>0&&!t0)t0=Date.now();n=k;S.forEach((s,i)=>{s.classList.toggle('on',i===n);s.setAttribute('aria-hidden',i!==n)});$('#no').textContent=`${n+1} / ${S.length}`;$('#pb').style.width=(n+1)/S.length*100+'%';$('#sc small').textContent=head();$('#sc p').textContent=SCRIPT[n][1];if(n!==7){v.pause();if(v.currentTime)v.currentTime=0;$('#v').classList.remove('play');}try{history.replaceState(null,'','#'+(n+1))}catch(e){}pw();}
+function fit(){const w=innerWidth,h=innerHeight,k=Math.min(w/1920,h/1080);stage.style.transform=`translate(${(w-1920*k)/2}px,${(h-1080*k)/2}px) scale(${k})`;}
+function pw(){if(!win||win.closed)return;const d=win.document;d.getElementById('h').textContent=head();d.getElementById('s').textContent=SCRIPT[n][1];d.getElementById('x').textContent=SCRIPT[n+1]?'다음: '+SCRIPT[n+1][1].slice(0,46)+'…':'마지막 슬라이드입니다';}
+function key(e){if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;if(n===7&&(k===' '||k==='Enter')){e.preventDefault();play();return;}if(['ArrowRight','PageDown',' ','Enter'].includes(k)){if((k===' '||k==='Enter')&&e.target.tagName==='BUTTON')return;e.preventDefault();show(n+1);}else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();show(n-1);}else if(k==='Home')show(0);else if(k==='End')show(S.length-1);else if(/^[fFㄹ]$/.test(k))full();else if(/^[sSㄴ]$/.test(k))document.body.classList.toggle('script');else if(/^[pPㅔ]$/.test(k))openP();}
+function full(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen?.().catch(()=>{});}
+function openP(){win=window.open('','jejuScript','width=820,height=620');if(!win){document.body.classList.add('script');return;}win.document.title='발표자 대본';win.document.body.innerHTML='<style>body{margin:0;padding:28px;background:#fbf5e4;color:#1c2a20;font:600 30px/1.65 "Malgun Gothic",sans-serif;word-break:keep-all}#h{font-size:19px;color:#1f5338}#c{font-size:46px;color:#c25a08}#x{font-size:19px;color:#77755f;margin-top:26px}</style><div id="c">0:00 / 2:45</div><div id="h"></div><p id="s"></p><div id="x"></div>';win.document.onkeydown=key;pw();}
+setInterval(()=>{if(win&&!win.closed)win.document.getElementById('c').textContent=mm(t0?(Date.now()-t0)/1000:0)+' / 2:45';},500);
+let it;function wake(){document.body.classList.remove('idle');clearTimeout(it);it=setTimeout(()=>document.body.classList.add('idle'),2600);}
+for(const e of['mousemove','pointerdown','keydown'])addEventListener(e,wake);wake();
+addEventListener('keydown',key);addEventListener('resize',fit);let tx=null;stage.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});stage.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(n+(d<0?1:-1));});
+$('#bp').onclick=e=>{show(n-1);e.currentTarget.blur()};$('#bn').onclick=e=>{show(n+1);e.currentTarget.blur()};$('#bs').onclick=e=>{document.body.classList.toggle('script');e.currentTarget.blur()};$('#bw').onclick=openP;$('#bf').onclick=e=>{full();e.currentTarget.blur()};
+addEventListener('hashchange',()=>{const k=parseInt(location.hash.slice(1));if(k&&k-1!==n)show(k-1)});
+fit();show((parseInt(location.hash.slice(1))||1)-1);
+}
+</script></body></html>
