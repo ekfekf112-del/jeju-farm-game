@@ -73,7 +73,7 @@ function s6(t,d){const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,'#ff9a
   rr(210,370,1500,240,44);x.fillStyle='#fff';x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=28;x.fill();x.shadowBlur=0;x.lineWidth=8;x.strokeStyle='#e09b1a';x.stroke();
   txt('jeju-farm-game-vercel.vercel.app',W/2,490,84,'#d2302a',{al:'center'});
   txt('PC · 모바일 모두 접속 가능',W/2,690,56,'#5a3a14',{al:'center'});
-  txt('제주살이, 뭔가 이상하다  ·  이미란',W/2,800,60,'#3a2410',{al:'center'});x.restore();}
+  txt('제주살이, 뭔가 이상하다',W/2,800,60,'#3a2410',{al:'center'});x.restore();}
 const DRAW=[s1,s2,s3,s4,s5,s6];
 function caption(text,a){if(a<=0)return;x.save();x.globalAlpha=a;x.font=F('800',54);
   let lines=[text];if(x.measureText(text).width>1640){const m=text.indexOf(' ',Math.floor(text.length/2));lines=[text.slice(0,m),text.slice(m+1)];}
