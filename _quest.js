@@ -34,7 +34,7 @@ function portraitURL(kind){const c=document.createElement('canvas');c.width=c.he
     E(80,126,24,18,'#3a3036');E(70,122,3.5,3,'#111');E(90,122,3.5,3,'#111');A(80,132,10,.1*Math.PI,.9*Math.PI,'#a05050',3);}
   return c.toDataURL();}
 /* ----- 대화창 ----- */
-const WHO={halmang:['춘자 할망','#ffd77a'],hero:['나 (며늘아기)','#bfe3ff'],goat:['장군이','#ffc7c7'],narr:['','#dddddd'],samchon:['감귤밭 삼촌','#ffc98a'],voice:['??? 먼 곳의 목소리','#bfe8ff']};
+const WHO={halmang:['춘자 할망','#ffd77a'],hero:['나 (며늘아기)','#bfe3ff'],goat:['장군이','#ffc7c7'],narr:['','#dddddd'],samchon:['감귤밭 삼촌','#ffc98a'],voice:['??? 먼 곳의 목소리','#bfe8ff'],kkamang:['돌요정 대장 까망이','#ff9ae0']};
 const PORT={};for(const k of['halmang','hero','goat'])PORT[k]=portraitURL(k);
 const QD={open:false,lines:[],i:0,full:'',pos:0,typing:false,onEnd:null,gotChoices:false};
 const qdbox=el('div','position:fixed;left:50%;bottom:34px;transform:translateX(-50%);width:min(800px,calc(var(--gw)*94));display:none;gap:14px;align-items:stretch;background:rgba(40,26,14,.95);border:3px solid #e8c27a;border-radius:20px;padding:14px;color:#fff7e6;box-shadow:0 10px 40px rgba(0,0,0,.55);z-index:30');
@@ -47,7 +47,7 @@ function showLine(){const L=QD.lines[QD.i];const w=WHO[L.who||'narr'];qdn.textCo
 const questCard=L=>L.quest?`<div style="margin-top:6px;padding:8px 10px;border:1px solid #ffd35a;border-radius:12px;background:rgba(255,211,90,.12);font:13.5px/1.6 Malgun Gothic,sans-serif"><div style="color:#ffd35a;font-weight:700">📜 새 퀘스트 · ${L.quest.name}</div><div>🎯 현재 목표: ${L.quest.goal}</div><div style="color:#bfe3ff">🎁 예상 보상: ${L.quest.reward}</div></div>`:'';
 function typeDone(){QD.typing=false;qdt.textContent=QD.full;const L=QD.lines[QD.i];
   if(L.choices){qdh.style.display='none';qdc.innerHTML=questCard(L)+L.choices.map((c,i)=>`<button data-i="${i}" style="display:block;width:100%;margin-top:6px;padding:8px 12px;text-align:left;background:rgba(255,224,138,.16);border:1px solid #e8c27a;color:#fff7e6;font:700 15px Malgun Gothic,sans-serif;border-radius:10px;cursor:pointer">${i+1}. ${c.label}</button>`).join('');qdc.querySelectorAll('button').forEach(b=>b.onclick=()=>qChoose(+b.dataset.i));}
-  else{qdh.style.display='block';qdh.textContent=QD.i>=QD.lines.length-1?'E ▶ 닫기':'E ▶';}}
+  else{qdh.style.display='block';const tk=touchOn()?'화면 터치':'E';qdh.textContent=QD.i>=QD.lines.length-1?tk+' ▶ 닫기':tk+' ▶';}}
 function qChoose(i){const L=QD.lines[QD.i];if(!L||!L.choices||QD.typing)return;const c=L.choices[i];if(!c)return;closeDialogue(false);c.run&&c.run();}
 function qAdvance(){if(!QD.open)return;if(QD.typing){typeDone();return;}const L=QD.lines[QD.i];if(L.choices)return;QD.i++;if(QD.i>=QD.lines.length)closeDialogue(true);else{showLine();}}
 function closeDialogue(callEnd){QD.open=false;qdbox.style.display='none';if(typeof panelG==='undefined'||!panelG)window.__frz=0;const f=QD.onEnd;QD.onEnd=null;if(callEnd&&f)f();}
@@ -130,13 +130,14 @@ function qSync(){const s=QS.stage;
   if(s>=5&&!gj.follow&&s===5){gj.away=false;gj.follow=true;gj.bond=Math.max(gj.bond,75);gj.st='follow';}}
 if(QS.stage===5){gj.follow=true;gj.bond=Math.max(gj.bond,75);}
 /* ----- 상호작용 ----- */
-function qNear(L){if(typeof orNear==='function')orNear(L);if(typeof ch2Near==='function')ch2Near(L);if(typeof npcNear==='function')npcNear(L);if(typeof mgNear==='function')mgNear(L);return qNear0(L);}
+function qNear(L){if(typeof c4Near==='function')c4Near(L);if(typeof orNear==='function')orNear(L);if(typeof ch2Near==='function')ch2Near(L);if(typeof npcNear==='function')npcNear(L);if(typeof mgNear==='function')mgNear(L);return qNear0(L);}
 function qNear0(L){if(QD.open)return;const px=player.position.x,pz=player.position.z,d=(x,z)=>Math.hypot(px-x,pz-z),s=QS.stage;
   {const dd=d(CH_POS[0],CH_POS[1]);if(dd<3.6&&QS.tut>=4)L.push([dd*.4-2,'q_chunja','E — 대화하기']);}
   if(s===1){const dd=d(SPOT[0],SPOT[1]);if(dd<3.4)L.push([dd*.4-2,'q_spot','E · 장군이의 자리 살펴보기']);}
   if(s===2)fpG.forEach((o,i)=>{if(QS.fp[i])return;const dd=d(o.p[0],o.p[1]);if(dd<2.6)L.push([dd*.4-2,'q_fp','E · 발자국 살펴보기',i]);});
   if(s===4&&!CH1_STOP_AT_GATE){const p=gj.g.position,dd=d(p.x,p.z);if(dd<3.6)L.push([dd*.4-2,'q_goat','E · 바위 뒤의 장군이에게 다가가기']);}}
 function qAct(n){
+  if(typeof c4Act==='function'&&c4Act(n))return true;
   if(typeof orAct==='function'&&orAct(n))return true;
   if(typeof ch2Act==='function'&&ch2Act(n))return true;
   if(typeof npcAct==='function'&&npcAct(n))return true;
@@ -148,7 +149,7 @@ function qAct(n){
     else{renderQHud();qSync();if(c===1)dialogue([{who:'hero',text:'장군이의 발굽 자국이야. 아직 새로 난 거야. 다음 자국을 찾아보자.'}]);}return true;}
   if(n[1]==='q_goat'){if(QS.stage!==4)return true;dialogue([{who:'narr',text:'(바위 뒤에서 커다란 검은 염소가 고개를 쏙 내민다. 풀을 질겅질겅 씹으며 당신을 쳐다본다.)'},{who:'hero',text:'장군이! 여기 있었구나! 이리 와!'},{who:'narr',text:'(장군이가 "메에~" 하고 울더니, 숲 안쪽으로 쏜살같이 달아난다!)'},{who:'hero',text:'앗, 거기 서! 따라가서 붙잡아야겠어!'}],()=>forestStart());return true;}
   return false;}
-function talkChunja(){const s=QS.stage;SFX.talk();if(typeof orHalmang==='function'&&orHalmang())return;if(typeof ch2Talk==='function'&&ch2Talk())return;
+function talkChunja(){const s=QS.stage;SFX.talk();if(typeof orHalmang==='function'&&orHalmang())return;if(typeof c4Talk==='function'&&c4Talk())return;if(typeof ch2Talk==='function'&&ch2Talk())return;
   if(QS.tut===4){QS.tut=5;qsave();SFX.ding();toast('✔ 안내 완료! 이제 직접 모험을 시작해 보세요.',2600);renderQHud();}
   if(s===0){const accept=()=>{SFX.accept();toast('📜 퀘스트 수락: 사라진 장군이',3000);qStage(1,true);SFX.accept();renderQHud();dialogue([{who:'halmang',text:'고맙구나, 아가. 장군이가 늘 서 있던 자리부터 한번 살펴보렴.'},{who:'halmang',text:'그 녀석은 겉은 우락부락해도 속은 여린 놈이란다. 어서 가 보거라.'}]);};
     const later=()=>dialogue([{who:'halmang',text:'그래… 바쁜 게지. 마음이 정해지면 언제든 오너라. 할망은 우물가에 있을 테니.'}]);
@@ -167,9 +168,8 @@ function giveReward(){QS.coins+=300;QS.items.golden=(QS.items.golden||0)+1;F.fee
   setTimeout(()=>{card.style.opacity=0;setTimeout(()=>card.remove(),500);secretScene();},3600);}
 function secretScene(){if(QS.secret)return;QS.secret=true;qsave();
   dialogue([{who:'narr',text:'(할망이 우물가로 돌아서 멀어지자, 장군이가 슬쩍 고개를 돌려 당신을 똑바로 쳐다본다.)'},{who:'goat',text:'"쉿, 할망한테는 비밀이야. 내가 말한다는 거."'},{who:'hero',text:'…알았어. 근데 왜 비밀이야? 그리고 넌 대체 정체가 뭐야?'},{who:'goat',text:'"그건 나도 잘 몰라서 찾는 중이라게. 숲 깊은 곳에, 나만 아는 문이 있어. 다음에 알려 줄게. 일단 감귤 하나만 줘."'},{who:'narr',text:'(장군이는 아무 일 없었다는 듯 풀을 뜯기 시작한다.)'}],chapterCard);}
-function chapterCard(){const b=el('div','position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(rgba(255,200,120,.35),rgba(15,10,28,.93));color:#fff7e6;padding:40px;z-index:50;opacity:0;transition:opacity .8s');
-  b.innerHTML='<div style="font-size:15px;color:#e8c27a;letter-spacing:4px">CHAPTER 1 CLEAR</div><h2 style="font-size:38px;color:#ffe08a;margin:10px 0">사라진 장군이</h2><p style="max-width:560px;font:18px/1.9 Malgun Gothic,sans-serif">장군이는 돌아왔다. 하지만 그가 입을 연 순간, 제주의 이야기는 이제 막 시작되었다.</p><p style="color:#a9e0a0;font:700 17px/1.7 Malgun Gothic,sans-serif">'+(CH2_READY?'다음 챕터 · 제2장 감귤밭의 수상한 삼촌<br><span style="color:#bfe3ff">우물가의 춘자 할망에게 가 보세요 · 🪙 코인으로 할망 가게에서 🎀 리본을 살 수 있어요</span>':'다음 챕터 · 제2장 감귤밭의 수상한 삼촌 (준비 중)<br><span style="color:#bfe3ff">지금 열린 이야기 · 제3장 밤마다 움직이는 돌하르방 — 우물가의 춘자 할망에게 가 보세요</span>')+'</p><button style="margin-top:18px;padding:10px 32px;font:700 18px Malgun Gothic,sans-serif;background:#ffd36a;border:0;border-radius:30px;cursor:pointer;color:#3a2410">계속 플레이하기</button>';
-  requestAnimationFrame(()=>b.style.opacity=1);b.querySelector('button').onclick=()=>{b.style.opacity=0;setTimeout(()=>b.remove(),800);};}
+function chapterCard(){clearCard({no:1,title:'사라진 장군이',rows:['🪙 코인 300 · 🍊 황금 감귤 ×1','🌾 먹이 6인분 · 💛 장군이 친밀도 +20','🧩 신화 조각 <small>(빛나는 현무암)</small>'],open:['춘자 할망 가게 — 코인으로 🎀 리본을 살 수 있어요'],
+  next:'춘자 할망에게 <u>한 번 더</u> 말을 걸면<br>제2장이 시작돼요!',btn:'👵 할망에게 말 걸기',go:goHalmang});}
 /* ----- 미니맵 목적지 ----- */
 function qMarks(){if(typeof tutMarks==='function'){const m=tutMarks();if(m)return m;}if(QS.tracked&&QS.tracked!=='main'&&typeof sideMarks==='function'){const m=sideMarks();if(m)return m;}const s=QS.stage,px=player.position.x,pz=player.position.z;
   if(s===0)return[[CH_POS[0],CH_POS[1],'!']];

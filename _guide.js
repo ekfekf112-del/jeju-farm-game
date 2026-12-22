@@ -12,6 +12,7 @@ function guideInfo(){
   if(QS.tut>=1&&QS.tut<5){const d=tutTarget();if(!d)return null;const nm=['','표시된 지점','표시된 지점','통나무 건너편 지점','춘자 할망'][QS.tut],pl=['','농장 앞 길','농장 동쪽 길','농장 동쪽 길 (통나무 너머)','마을 우물 앞'][QS.tut];
     const tgt=QS.tut===4?[chunja.position.x,chunja.position.z]:d;return{key:'tut'+QS.tut,name:nm,place:pl,x:tgt[0],z:tgt[1],radius:2.4};}
   {let o;try{o=orGuide();}catch(e){}if(o!==undefined)return o;}
+  {let c;try{c=c4Guide();}catch(e){}if(c!==undefined)return c;}
   {let c2;try{c2=c2Guide();}catch(e){}if(c2!==undefined)return c2;}
   const s=QS.stage;
   if(s===0||s===5)return{key:'s'+s,name:'춘자 할망',place:'마을 우물 앞',x:chunja.position.x,z:chunja.position.z,radius:3};
@@ -65,10 +66,10 @@ function guideUpdate(dt,t){
   /* 경로 갱신: 목적지 변경 / 길에서 벗어남 / 일정 시간 */
   GPATH.t+=dt;let off=false;
   if(GPATH.pts.length){let bd=1e9,bi=GPATH.i0;const lo=Math.max(0,GPATH.i0-30),hi=Math.min(GPATH.pts.length-1,GPATH.i0+90);for(let i=lo;i<=hi;i++){const dd=Math.hypot(GPATH.pts[i][0]-px,GPATH.pts[i][1]-pz);if(dd<bd){bd=dd;bi=i;}}GPATH.i0=bi;off=bd>2.6;}
-  const tgMoved=GPATH.goal&&Math.hypot(GPATH.goal[0]-g.x,GPATH.goal[1]-g.z)>1.5;
-  if(GPATH.key!==g.key||!GPATH.pts.length||off||tgMoved||GPATH.t>2.5){GPATH.key=g.key;GPATH.t=0;const p=findPath(px,pz,g.x,g.z);GPATH.pts=p||[[px,pz],[g.x,g.z]];GPATH.goal=[g.x,g.z];GPATH.i0=0;}
-  const pts=GPATH.pts,vis=on&&pts.length>8;
-  destFx.visible=!!g;if(g){destFx.position.set(g.x,H(g.x,g.z),g.z);destFx.children[1].scale.setScalar(1+Math.sin(t*4)*.12);destFx.children[0].material.opacity=.22+Math.sin(t*3)*.08;}
+  const tgMoved=g.key!=='c2c'&&GPATH.goal&&Math.hypot(GPATH.goal[0]-g.x,GPATH.goal[1]-g.z)>1.5;
+  if(GPATH.key!==g.key||!GPATH.pts.length||off||tgMoved||GPATH.t>(g.key==='c2c'?.9:2.5)){GPATH.key=g.key;GPATH.t=0;const p=findPath(px,pz,g.x,g.z);GPATH.pts=p||[[px,pz],[g.x,g.z]];GPATH.goal=[g.x,g.z];GPATH.i0=0;}
+  const pts=GPATH.pts,vis=on&&pts.length>(g.key==='c2c'?5:8);
+  destFx.visible=!!g&&g.key!=='c2c';if(g){destFx.position.set(g.x,H(g.x,g.z),g.z);destFx.children[1].scale.setScalar(1+Math.sin(t*4)*.12);destFx.children[0].material.opacity=.22+Math.sin(t*3)*.08;}
   if(tutBeacon)tutBeacon.visible=false;
   /* 화살표: 캐릭터 앞쪽 길 위에 2.5 m 간격으로 */
   const ph=(t*2.2)%1;let used=0;

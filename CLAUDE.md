@@ -10,7 +10,7 @@
 
 ## 빌드/실행
 - 소스는 `_*.js` 모듈. `python _build.py` 로 `village3d.html` 생성 (직접 수정 금지, 수정 후 항상 재빌드).
-- 모듈 연결 순서(_build.py): _village_body.js 안의 마커에 `_env → _farm → _story → [_data,_quest,_mg_core,_mg_escape,_ui,_view,_touch,_menus,_flow,_guide,_ch2,_bgm,_ch1forest,_ux,_ch2orchard,_ch2catch,_shop]`.
+- 모듈 연결 순서(_build.py): _village_body.js 안의 마커에 `_env → _farm → _story → [_data,_quest,_mg_core,_mg_escape,_ui,_view,_touch,_menus,_flow,_guide,_ch2,_bgm,_ch1forest,_ux,_ch2orchard,_ch2catch,_shop,_ch4]`.
 - claude.ai 미리보기 링크(아티팩트): village3d.html 복사본에서 three.js 경로만 jsDelivr three@0.160.0 으로 바꿔 올림. 저장소 파일은 로컬 lib/ 그대로.
 - 같은 스크립트 스코프라 **다른 파일의 `const/let` 은 로드 시점에 접근하면 TDZ 오류**. 함수 선언은 호스팅됨. 로드 시점 코드에서는 뒤 모듈 변수를 쓰지 말 것(try/catch 또는 지연 초기화).
 - 로컬 서버: `python -m http.server 8765` (.claude/launch.json "jeju"). 디버그 URL `?dev=1` (개발 메뉴, 미니게임 해금).
@@ -35,3 +35,5 @@
 - 알려진 이슈: 오프닝 1장면 풀잎이 화면을 가림, 4장면 어두움. 실제 폰 기기 미테스트.
 
 - 8단계 테스트함(휴대폰 가로/세로 크기): 1장(빛나는 현무암 포함)→2장 전체→3장 시작, 가게 구입·염소 꾸미기, 세로 배치·화면 회전 시 방향키, 비밀 공간 걸어 들어가기, 음악.
+
+- 10단계: 1~4장 완성. 자동 테스트는 방향키 입력으로 실제 걷기(1장 끝→2장→3장 추적→4장). 다음은 제5장 용암동굴의 심장. 로딩 중에 불리는 함수(currentObjective, guideInfo)에서 뒤쪽 모듈의 const 를 쓰면 게임이 안 뜨므로 try 로 감쌀 것.

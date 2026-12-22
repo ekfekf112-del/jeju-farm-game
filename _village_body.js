@@ -346,7 +346,7 @@ function loop(){
   // 카메라: 자동(움직이면 캐릭터 시점 · 멈추면 넓은 시점) / 캐릭터 시점 고정 / 넓은 시점 고정  (집 안에서는 위에서 내려다봄)
   if(window.__cine){window.__cine(dt,t);skyDome.position.copy(camera.position);}
   else{
-  if(movingIn)lastMove=t;const camMode=SET.camMode||'auto',wantChase=camMode==='chase'||(camMode==='auto'&&t-lastMove<CTRL.idleBack);
+  if(movingIn)lastMove=t;const camMode=SET.camMode||'auto',wantChase=!window.__mgActive&&(camMode==='chase'||(camMode==='auto'&&t-lastMove<CTRL.idleBack));   /* 미니게임은 늘 넓은 시점 */
   camBlend+=((wantChase?1:0)-camBlend)*(1-Math.exp(-CTRL.camBlendRate*dt));
   if(wantChase&&!window.__mgActive&&!drag&&!keys.z&&!keys.c&&movingIn){let dy=(facing+Math.PI)-yaw;dy=Math.atan2(Math.sin(dy),Math.cos(dy));const st=dy*(1-Math.exp(-CTRL.yawFollow*dt)),mx1=2.6*dt;yaw+=Math.max(-mx1,Math.min(mx1,st));}
   const mixP=pitch+(cPitch-pitch)*camBlend,mixD=dist+(cDist-dist)*camBlend;
@@ -366,5 +366,5 @@ const GLB={player:null,goat:null,house:null,barn:null};   // 예: player:'assets
 const glbLoader=new GLTFLoader();
 function swapGLB(key,target,{scale=1,y=0,rotY=0}={}){const url=GLB[key];if(!url)return;glbLoader.load(url,gl=>{const m=gl.scene;m.scale.setScalar(scale);m.position.y=y;m.rotation.y=rotY;m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});target.children.slice().forEach(c=>target.remove(c));target.add(m);if(gl.animations.length){const mx=new THREE.AnimationMixer(m);gl.animations.forEach(a=>mx.clipAction(a).play());target.userData.mixer=mx;}},undefined,()=>console.warn('GLB 로드 실패 (절차 모델 유지):',url));}
 swapGLB('player',player,{scale:1});
-window.__v={player,houses,doors:[door1,door2,door3,doorB],tp:(x,z)=>{player.position.x=x;player.position.z=z;},set yaw(v){yaw=v;},set facing(v){facing=v;player.rotation.y=v;},get facing(){return facing;},set pitch(v){pitch=v;},set dist(v){dist=v;},get yaw(){return yaw;},get pitch(){return pitch;},get dist(){return dist;},CTRL,TOUCH,keys,S:()=>S,say,interact,get camBlend(){return camBlend;},get cPitch(){return cPitch;},set cPitch(v){cPitch=v;},get cDist(){return cDist;},set cDist(v){cDist=v;},get CLICKT(){return CLICKT;},groundClick,player_pos:()=>player.position};
+window.__v={player,houses,doors:[door1,door2,door3,doorB],tp:(x,z)=>{player.position.x=x;player.position.z=z;},set yaw(v){yaw=v;},set facing(v){facing=v;player.rotation.y=v;},get facing(){return facing;},set pitch(v){pitch=v;},set dist(v){dist=v;},get yaw(){return yaw;},get pitch(){return pitch;},get dist(){return dist;},CTRL,TOUCH,keys,S:()=>S,say,interact,get camBlend(){return camBlend;},get moveYaw(){return moveYaw;},get cPitch(){return cPitch;},set cPitch(v){cPitch=v;},get cDist(){return cDist;},set cDist(v){cDist=v;},get CLICKT(){return CLICKT;},groundClick,player_pos:()=>player.position};
 loop();
