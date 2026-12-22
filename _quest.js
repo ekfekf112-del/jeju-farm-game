@@ -34,7 +34,7 @@ function portraitURL(kind){const c=document.createElement('canvas');c.width=c.he
     E(80,126,24,18,'#3a3036');E(70,122,3.5,3,'#111');E(90,122,3.5,3,'#111');A(80,132,10,.1*Math.PI,.9*Math.PI,'#a05050',3);}
   return c.toDataURL();}
 /* ----- 대화창 ----- */
-const WHO={halmang:['춘자 할망','#ffd77a'],hero:['나 (며늘아기)','#bfe3ff'],goat:['장군이','#ffc7c7'],narr:['','#dddddd'],samchon:['감귤밭 삼촌','#ffc98a'],voice:['??? 먼 곳의 목소리','#bfe8ff'],kkamang:['까망이','#ff9ae0'],dol:['돌하르방 돌돌이','#c9d6e8'],guard:['현무암 수호자','#ffb27a'],sun:['해녀 순덕 삼춘','#8fe0ff']};
+const WHO={halmang:['춘자 할망','#ffd77a'],hero:['나 (며늘아기)','#bfe3ff'],goat:['장군이','#ffc7c7'],narr:['','#dddddd'],samchon:['감귤밭 삼촌','#ffc98a'],voice:['??? 먼 곳의 목소리','#bfe8ff'],kkamang:['까망이','#ff9ae0'],dol:['돌하르방 돌돌이','#c9d6e8'],guard:['현무암 수호자','#ffb27a'],sun:['해녀 순덕 삼춘','#8fe0ff'],dad:['염소대장 아버님','#ffe14a'],deer:['오름의 수호자 백록','#d8f4ff']};
 const PORT={};for(const k of['halmang','hero','goat'])PORT[k]=portraitURL(k);
 const QD={open:false,lines:[],i:0,full:'',pos:0,typing:false,onEnd:null,gotChoices:false};
 const qdbox=el('div','position:fixed;left:50%;bottom:34px;transform:translateX(-50%);width:min(800px,calc(var(--gw)*94));display:none;gap:14px;align-items:stretch;background:rgba(40,26,14,.95);border:3px solid #e8c27a;border-radius:20px;padding:14px;color:#fff7e6;box-shadow:0 10px 40px rgba(0,0,0,.55);z-index:30');
@@ -130,13 +130,15 @@ function qSync(){const s=QS.stage;
   if(s>=5&&!gj.follow&&s===5){gj.away=false;gj.follow=true;gj.bond=Math.max(gj.bond,75);gj.st='follow';}}
 if(QS.stage===5){gj.follow=true;gj.bond=Math.max(gj.bond,75);}
 /* ----- 상호작용 ----- */
-function qNear(L){if(typeof c6Near==='function')c6Near(L);if(typeof c5Near==='function')c5Near(L);if(typeof c4Near==='function')c4Near(L);if(typeof orNear==='function')orNear(L);if(typeof ch2Near==='function')ch2Near(L);if(typeof npcNear==='function')npcNear(L);if(typeof mgNear==='function')mgNear(L);return qNear0(L);}
+function qNear(L){if(typeof dadNear==='function')dadNear(L);if(typeof c7Near==='function')c7Near(L);if(typeof c6Near==='function')c6Near(L);if(typeof c5Near==='function')c5Near(L);if(typeof c4Near==='function')c4Near(L);if(typeof orNear==='function')orNear(L);if(typeof ch2Near==='function')ch2Near(L);if(typeof npcNear==='function')npcNear(L);if(typeof mgNear==='function')mgNear(L);return qNear0(L);}
 function qNear0(L){if(QD.open)return;const px=player.position.x,pz=player.position.z,d=(x,z)=>Math.hypot(px-x,pz-z),s=QS.stage;
   {const dd=d(CH_POS[0],CH_POS[1]);if(dd<3.6&&QS.tut>=4)L.push([dd*.4-2,'q_chunja','E — 대화하기']);}
   if(s===1){const dd=d(SPOT[0],SPOT[1]);if(dd<3.4)L.push([dd*.4-2,'q_spot','E · 장군이의 자리 살펴보기']);}
   if(s===2)fpG.forEach((o,i)=>{if(QS.fp[i])return;const dd=d(o.p[0],o.p[1]);if(dd<2.6)L.push([dd*.4-2,'q_fp','E · 발자국 살펴보기',i]);});
   if(s===4&&!CH1_STOP_AT_GATE){const p=gj.g.position,dd=d(p.x,p.z);if(dd<3.6)L.push([dd*.4-2,'q_goat','E · 바위 뒤의 장군이에게 다가가기']);}}
 function qAct(n){
+  if(typeof dadAct==='function'&&dadAct(n))return true;
+  if(typeof c7Act==='function'&&c7Act(n))return true;
   if(typeof c6Act==='function'&&c6Act(n))return true;
   if(typeof c5Act==='function'&&c5Act(n))return true;
   if(typeof c4Act==='function'&&c4Act(n))return true;
@@ -151,7 +153,7 @@ function qAct(n){
     else{renderQHud();qSync();if(c===1)dialogue([{who:'hero',text:'장군이의 발굽 자국이야. 아직 새로 난 거야. 다음 자국을 찾아보자.'}]);}return true;}
   if(n[1]==='q_goat'){if(QS.stage!==4)return true;dialogue([{who:'narr',text:'(바위 뒤에서 커다란 검은 염소가 고개를 쏙 내민다. 풀을 질겅질겅 씹으며 당신을 쳐다본다.)'},{who:'hero',text:'장군이! 여기 있었구나! 이리 와!'},{who:'narr',text:'(장군이가 "메에~" 하고 울더니, 숲 안쪽으로 쏜살같이 달아난다!)'},{who:'hero',text:'앗, 거기 서! 따라가서 붙잡아야겠어!'}],()=>forestStart());return true;}
   return false;}
-function talkChunja(){const s=QS.stage;SFX.talk();if(typeof orHalmang==='function'&&orHalmang())return;if(typeof c6Talk==='function'&&c6Talk())return;if(typeof c5Talk==='function'&&c5Talk())return;if(typeof c4Talk==='function'&&c4Talk())return;if(typeof ch2Talk==='function'&&ch2Talk())return;
+function talkChunja(){const s=QS.stage;SFX.talk();if(typeof orHalmang==='function'&&orHalmang())return;if(typeof c7Talk==='function'&&c7Talk())return;if(typeof c6Talk==='function'&&c6Talk())return;if(typeof c5Talk==='function'&&c5Talk())return;if(typeof c4Talk==='function'&&c4Talk())return;if(typeof ch2Talk==='function'&&ch2Talk())return;
   if(QS.tut===4){QS.tut=5;qsave();SFX.ding();toast('✔ 안내 완료! 이제 직접 모험을 시작해 보세요.',2600);renderQHud();}
   if(s===0){const accept=()=>{SFX.accept();toast('📜 퀘스트 수락: 사라진 장군이',3000);qStage(1,true);SFX.accept();renderQHud();dialogue([{who:'halmang',text:'고맙구나, 아가. 장군이가 늘 서 있던 자리부터 한번 살펴보렴.'},{who:'halmang',text:'그 녀석은 겉은 우락부락해도 속은 여린 놈이란다. 어서 가 보거라.'}]);};
     const later=()=>dialogue([{who:'halmang',text:'그래… 바쁜 게지. 마음이 정해지면 언제든 오너라. 할망은 우물가에 있을 테니.'}]);

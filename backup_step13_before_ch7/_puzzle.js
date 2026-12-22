@@ -1,0 +1,14 @@
+/* =====================================================================
+   3장 석상 퍼즐 안내판 (12단계): 어느 석상을, 어느 방향으로, 몇 번 클릭하면 되는지 화면에 크게 보여 줌
+   ===================================================================== */
+const PZ_AR=['⬆️','➡️','⬇️','⬅️'];
+const pzBox=el('div','position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:27;display:none;background:#fff3cf;border:4px solid #e09b1a;border-radius:20px;padding:8px 10px;color:#3a2410;font:14px/1.35 Malgun Gothic,sans-serif;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.45);box-sizing:border-box');pzBox.id='pzBox';
+{const st=document.createElement('style');st.textContent=`#pzBox .r{display:flex;gap:7px;margin-top:6px;justify-content:center}#pzBox .c{flex:1;min-width:104px;background:#fbe6b0;border-radius:14px;padding:6px;border:3px solid transparent}#pzBox .c.now{border-color:#d2302a;animation:pzP 1s ease-in-out infinite}#pzBox .c.ok{background:#cfeec4}
+#pzBox button{width:100%;min-height:48px;margin-top:4px;border:0;border-radius:12px;background:#d2302a;color:#fff;font:800 15px Malgun Gothic,sans-serif;touch-action:manipulation;cursor:pointer}#pzBox .c:not(.now) button{background:#b88a4a}#pzBox .ok button{background:#2e7d32!important}
+@keyframes pzP{50%{box-shadow:0 0 16px 3px rgba(210,48,42,.75)}}body.pz #prompt{display:none!important}html.land body.touch.pz #qhud{visibility:hidden}html.port body.pz .tbar{display:none!important}html.port #pzBox{padding:8px 6px}html.port #pzBox .r{gap:4px}html.port #pzBox .c{min-width:0;padding:5px 3px}html.port #pzBox button{font-size:14px;padding:0 2px}html.port body.touch #pzBox{bottom:calc(var(--js) * 1.12 + 40px + env(safe-area-inset-bottom));width:94%}`;document.head.appendChild(st);}
+let _pzK='';
+function pzTick(){let on=false;try{on=GAME.phase==='play'&&c2Active()&&QS.c2===4&&C2.built&&!QD.open&&!window.__mgActive&&Math.hypot(player.position.x-C2.pil[1].x,player.position.z-C2.pil[1].z)<11;}catch(e){}
+  if(on!==(pzBox.style.display==='block')){pzBox.style.display=on?'block':'none';document.body.classList.toggle('pz',on);if(on){_pzK='';window.__v.yaw=0;}}
+  if(!on)return;const k=QS.pz.join();if(k===_pzK)return;_pzK=k;const now=QS.pz.findIndex((v,i)=>v!==C2_WANT[i]);
+  pzBox.innerHTML='<b style="font-size:15.5px">🗿 석상 돌리기! 빨간 버튼을 <span style="color:#d2302a">클릭 클릭!</span></b><div class="r">'+QS.pz.map((v,i)=>{const w=C2_WANT[i],n=(w-v+4)%4,ok=!n;return`<div class="c ${ok?'ok':i===now?'now':''}"><div style="font-size:20px">${C2_ICON[i]}</div><b style="font-size:16px">${PZ_AR[w]} ${DIRN[w]}으로</b><div style="font-size:12px;color:#7a5a30">지금 ${DIRN[v]} ${PZ_AR[v]}</div><button data-i="${i}">${ok?'✅ 맞았어요':`👆 ${n}번 클릭!`}</button></div>`;}).join('')+'</div>';
+  pzBox.querySelectorAll('button').forEach(b=>{b.onkeydown=e=>e.preventDefault();b.onclick=()=>{const i=+b.dataset.i;if(QS.c2===4&&QS.pz[i]!==C2_WANT[i])ch2Act([0,'c2_pil','',i]);};});}

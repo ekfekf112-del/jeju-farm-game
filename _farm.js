@@ -187,7 +187,7 @@ mkb('⛲ 마을 광장으로',()=>goTo(0,8,Math.PI,'⛲ 마을 광장으로 이�
 addEventListener('keydown',e=>{if(e.key.toLowerCase()==='h'&&!dlgOpen&&!nameOpen)goTo(30,-.3,0,'🏠 며늘아기농장 입구로 돌아왔어요! (H)');});
 mc.onclick=e=>{if(typeof menuToggle==='function'&&!(/[?&]dev=1/.test(location.search))){menuToggle('map',true);return;}const r=mc.getBoundingClientRect();if(typeof npcMapClick==='function'&&npcMapClick(e,r))return;const x=MX0+(e.clientX-r.left)/r.width*(MX1-MX0),z=MZ0+(e.clientY-r.top)/r.height*(MZ1-MZ0);if(!blocked(x,z))goTo(x,z,yaw,'📍 지도에서 고른 곳으로 이동했어요!');else toast('그곳은 갈 수 없는 곳이에요 (벽·나무·바다)',1800);};
 /* 정적 배경 한 번만 그리기 */
-const LANDMARKS=[['마을 광장',0,-4],['초가마을',-17,-12],['마을 우물',11.8,-5.5],['축사',26,-38],['흑염소 방목장',32,-15],['먹이통·물통',34,-9.2],['텃밭',24,14],['감귤밭',-36,28],['숲 입구',54,-44],['농장 입구',30,2],['바다',92,-12]];
+const LANDMARKS=[['마을 광장',0,-4],['초가마을',-17,-12],['마을 우물',11.8,-5.5],['축사',26,-38],['흑염소 방목장',32,-21],['🛒 아버님 상점',32.5,-10.4],['텃밭',24,14],['감귤밭',-36,28],['숲 입구',54,-44],['농장 입구',30,2],['바다',92,-12]];
 function makeBg(k){const bgc=document.createElement('canvas');bgc.width=MW*k;bgc.height=MH*k;
 {const x=bgc.getContext('2d');x.scale(k,k);
  for(let py=0;py<MH;py+=4)for(let px=0;px<MW;px+=4){const wx=MX0+px/MW*(MX1-MX0),wz=MZ0+py/MH*(MZ1-MZ0),hh=H(wx,wz);x.fillStyle=hh<SEA+1.3?'#3b97cf':hh>14?'#9a9078':`hsl(${96+Math.min(20,hh*2)},${46}%,${42+Math.min(16,hh*1.4)}%)`;x.fillRect(px,py,4,4);}

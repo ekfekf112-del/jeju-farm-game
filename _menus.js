@@ -42,7 +42,7 @@ function renderSet(){const wl=[['auto','🔄 자동'],['clear','☀️ 맑음'],
 /* ----- 가방 ----- */
 function renderInv(){const it=QS.items||{},NAME=typeof ITEM_NAME!=='undefined'?ITEM_NAME:{golden:'🍊 황금 감귤',key:'🗝 현무암 열쇠'};
   const cell=(i,n,q)=>`<div style="background:rgba(0,0,0,.25);border:1px solid rgba(232,194,122,.35);border-radius:12px;padding:8px 10px;display:flex;justify-content:space-between"><span>${i} ${n}</span><b>${q}</b></div>`;
-  const rows=[cell('🪙','코인',QS.coins),cell('✨','경험치',`${QS.xp||0} (Lv.${1+Math.floor((QS.xp||0)/100)})`),cell('🌾','먹이',F.feed),cell('🥬','채소',F.veg),cell('🪣','물',F.water?'있음':'없음')];
+  const rows=[cell('🪙','코인',QS.coins),cell('🌾','기본 먹이',F.feed),...FOOD.filter(f=>QS.food[f.k]>0).map(f=>cell(f.ic,f.n,'×'+QS.food[f.k])),cell('🥬','채소',F.veg),cell('🪣','물',F.water?'있음':'없음')];
   for(const k in it)if(it[k])rows.push(cell(NAME[k]?NAME[k].slice(0,2):'🎁',NAME[k]?NAME[k].slice(3):k,'×'+it[k]));
   invB.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:7px">${rows.join('')}</div>${it.map?'<button id="invMap" style="margin-top:8px;min-height:44px;padding:8px 16px;border:0;border-radius:14px;background:#e0a21a;color:#3a2410;font:800 14px Malgun Gothic,sans-serif">🗺 오래된 지도 펼쳐 보기</button>':''}<div style="margin:12px 0 4px;color:#e8c27a;font-size:13px">🐐 염소 친밀도</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;font-size:13px">${goats.filter(g=>!g.away).map(g=>`<div style="background:rgba(0,0,0,.2);border-radius:10px;padding:5px 9px">${g.n} <span style="color:#ff9aa8">♥${Math.floor(g.bond)}</span></div>`).join('')}</div>`;
   {const mb=invB.querySelector('#invMap');if(mb)mb.onclick=()=>{try{menuToggle('inv',false);}catch(e){}orShowMap();};}}

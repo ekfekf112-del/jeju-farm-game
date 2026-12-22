@@ -10,7 +10,7 @@ function c6On(){return c5On()&&QS.c5>=5;}
 function c6Active(){return c6On()&&QS.c6<4;}
 const V6={built:false};
 function c6Objective(){const c=QS.c6;
-  if(c===0)return{head:H6,obj:'춘자 할망에게 말 걸기 → 제6장 시작',hint:'',go:true};
+  if(c===0)return{head:H6,obj:'춘자 할망에게 말 걸기',hint:'',go:true};
   if(c===1)return{head:H6,obj:'동쪽 바닷가 순덕 삼춘 만나기',hint:'',go:true};
   if(c===2)return{head:H6,obj:'순덕 삼춘과 함께 바다로 나가기',hint:'',go:true};
   if(c===3)return{head:H6,obj:'춘자 할망에게 바다의 이야기 전하기',hint:'',go:true};
@@ -57,8 +57,8 @@ function c6Sun(){SFX.talk();const c=QS.c6;
   if(!QS.items.shell)ch.push({label:'🐚 조개 왕관 (염소 꾸미기) — 물고기 5마리',run:()=>{if(f<5)toast('🐟 물고기가 5마리 필요해요',1800);else{QS.items.fish-=5;QS.items.shell=1;qsave();SFX.fanfare();toast('🐚 조개 왕관을 얻었어요! 염소 곁에서 「🎀 꾸미기」',2800);}setTimeout(c6Sun,60);}});ch.push({label:'다음에 올게요',run:()=>{}});
   dialogue([{who:'sun',text:c===3?'할망한테 어서 가 봐. 나는 언니 목소리 좀 더 듣다 갈란다.':`오늘도 바다가 부르지? (🐟 물고기 ${f}마리)`,choices:c===3?[{label:'네, 가 볼게요!',run:()=>{}}]:ch}]);}
 function payC6(){if(QS.c6>=4)return;QS.c6=4;QS.c6cp=0;QS.coins+=350;QS.xp=(QS.xp||0)+350;QS.items.myth=(QS.items.myth||0)+1;QS.items.fish=(QS.items.fish||0)+3;qsave();renderQHud();SFX.fanfare();
-  clearCard({no:6,title:'바다가 기억하는 이야기',rows:[`✨ 경험치 +350 (Lv.${1+Math.floor(QS.xp/100)}) · 🪙 코인 +350`,'🎣 낚싯대 · 🐟 물고기 ×3 <small>→ 순덕 삼춘에게 팔 수 있어요</small>','🧩 신화 조각 <small>(바다의 기억)</small>'],open:['동쪽 바닷가에서 자유 낚시','🐚 조개 왕관 (물고기 5마리와 교환)'],
-    next:'순덕 삼춘에게 말을 걸어 낚시를 해 보세요!<br><small>제7장 「지도에 없는 오름」은 다음에 이어져요</small>',btn:'🎣 낚시하러 가기',go:goSunduk});}
+  clearCard({no:6,title:'바다가 기억하는 이야기',rows:[`🪙 코인 +350`,'🎣 낚싯대 · 🐟 물고기 ×3 <small>→ 순덕 삼춘에게 팔 수 있어요</small>','🧩 신화 조각 <small>(바다의 기억)</small>'],open:['동쪽 바닷가에서 자유 낚시','🐚 조개 왕관 (물고기 5마리와 교환)'],
+    next:'신화 조각을 모두 모았어요!<br>할망에게 한 번 더 말을 걸면 제7장이 시작돼요!',btn:'👵 바로 이어서 듣기',go:goHalmang});}
 
 /* =====================================================================
    바다 맵

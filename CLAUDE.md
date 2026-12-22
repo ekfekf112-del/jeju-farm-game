@@ -10,7 +10,7 @@
 
 ## 빌드/실행
 - 소스는 `_*.js` 모듈. `python _build.py` 로 `village3d.html` 생성 (직접 수정 금지, 수정 후 항상 재빌드).
-- 모듈 연결 순서(_build.py): _village_body.js 안의 마커에 `_env → _farm → _story → [_data,_quest,_mg_core,_mg_escape,_ui,_view,_touch,_menus,_flow,_guide,_ch2,_bgm,_ch1forest,_ux,_ch2orchard,_ch2catch,_shop,_ch4,_ch5,_puzzle,_ch6]`.
+- 모듈 연결 순서(_build.py): _village_body.js 안의 마커에 `_env → _farm → _story → [_data,_quest,_mg_core,_mg_escape,_ui,_view,_touch,_menus,_flow,_guide,_ch2,_bgm,_ch1forest,_ux,_ch2orchard,_ch2catch,_shop,_ch4,_throw,_ch5,_puzzle,_ch6,_dad,_ch7]`.
 - claude.ai 미리보기 링크(아티팩트): village3d.html 복사본에서 three.js 경로만 jsDelivr three@0.160.0 으로 바꿔 올림. 저장소 파일은 로컬 lib/ 그대로.
 - 같은 스크립트 스코프라 **다른 파일의 `const/let` 은 로드 시점에 접근하면 TDZ 오류**. 함수 선언은 호스팅됨. 로드 시점 코드에서는 뒤 모듈 변수를 쓰지 말 것(try/catch 또는 지연 초기화).
 - 로컬 서버: `python -m http.server 8765` (.claude/launch.json "jeju"). 디버그 URL `?dev=1` (개발 메뉴, 미니게임 해금).

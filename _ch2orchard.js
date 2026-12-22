@@ -47,7 +47,7 @@ function orSteps(){const s=QS.ch2s,done=!!QS.ch2done,on=orActive(),st=i=>done?'d
    {ch:2,t:'할아버지 감귤나무 수확',d:'나무를 흔들고, 떨어지는 감귤을 바구니에 받는다. 황금 감귤도 찾는다.',s:st(2),go:true,lockMsg:lk},
    {ch:2,t:'오래된 지도',d:'삼촌이 숨기고 있던 오래된 제주 지도를 받는다.',s:done?'done':on&&s>=3?'active':'lock',go:true,lockMsg:lk}];}
 function orObjective(){const s=QS.ch2s;
-  if(s===0)return{head:H2O,obj:'춘자 할망에게 다시 말 걸기 → 제2장 시작',hint:'할망 곁에 가면 저절로 이야기가 시작돼요',go:true};
+  if(s===0)return{head:H2O,obj:'춘자 할망에게 다시 말 걸기',hint:'할망 곁에 가면 저절로 이야기가 시작돼요',go:true};
   if(s===1)return{head:H2O,obj:'감귤밭 입구의 삼촌 만나기',hint:'삼촌 곁에 가면 저절로 이야기가 시작돼요',go:true};
   if(s===2)return{head:H2O,obj:'할아버지 감귤나무에서 감귤 받기',hint:'나무에 다가가면 시작돼요',go:true};
   return{head:H2O,obj:'감귤밭 삼촌에게 숨긴 것이 뭔지 듣기',hint:'',go:true};}
@@ -102,7 +102,7 @@ function orShowMap(after){const m=el('div','position:fixed;inset:0;z-index:60;di
   m.querySelector('#omx').onclick=()=>{m.remove();after&&after();};}
 /* ---- 보상 + 클리어 ---- */
 function payOr(){if(QS.ch2done)return;QS.ch2done=1;QS.ch2s=5;QS.coins+=200;QS.xp=(QS.xp||0)+150;QS.items.map=1;QS.items.myth=Math.max(2,(QS.items.myth||0)+1);QS.items.tang=(QS.items.tang||0)+12;qsave();renderQHud();SFX.fanfare&&SFX.fanfare();
-  clearCard({no:2,title:'감귤밭의 수상한 삼촌',rows:[`✨ 경험치 +150 (Lv.${1+Math.floor(QS.xp/100)}) · 🪙 코인 +200`,'🍊 황금 감귤 · 감귤 ×12 <small>→ 가게에서 팔거나 염소 간식으로</small>','🗺 오래된 지도 · 🧩 신화 조각 <small>→ 가방에서 보기</small>'],open:['할아버지 감귤나무에서 감귤 수확'],
+  clearCard({no:2,title:'감귤밭의 수상한 삼촌',rows:[`🪙 코인 +200`,'🍊 황금 감귤 · 감귤 ×12 <small>→ 가게에서 팔거나 염소 간식으로</small>','🗺 오래된 지도 · 🧩 신화 조각 <small>→ 가방에서 보기</small>'],open:['할아버지 감귤나무에서 감귤 수확'],
     next:'지도의 돌하르방 문양을 들고<br>춘자 할망에게 가면 제3장이 시작돼요!',btn:'👵 할망에게 가기',go:goHalmang});}
 /* ---- 1장 이후: 감귤 수확 ---- */
 function orHarvest(){const now=performance.now();if(now-OR.lastShake<20000){toast('🌳 잠시 뒤에 다시 흔들어 보세요',1600);return;}OR.lastShake=now;OR.shakeT=.8;const n=2+((Math.random()*3)|0);QS.items.tang=(QS.items.tang||0)+n;qsave();SFX.found&&SFX.found();toast(`🍊 감귤 ${n}개를 수확했어요! (가진 감귤 ${QS.items.tang}개)`,2200);}

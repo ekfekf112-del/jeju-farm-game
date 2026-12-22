@@ -9,7 +9,7 @@ const UX={inCh:false,autoCd:0,lastAuto:'',lastAutoT:0,goat:null};
 /* ---- 1·2: 가까이 가면 저절로 ---- */
 const AUTO_IDS=['q_spot','q_fp','q_goat','c2_hr','c2_cl','or_tree'];
 function uxBusy(){return GAME.phase!=='play'||QD.open||window.__frz||window.__mgActive||MG.state!=='hub'||(typeof menuOpen==='function'&&menuOpen())||(typeof qwOpen==='function'&&qwOpen())||(typeof panelG!=='undefined'&&panelG);}
-function chunjaHasNews(){if(QS.tut===4)return true;if(QS.tut<5)return false;const s=QS.stage;if(s===0||s===5)return true;try{if(orActive())return QS.ch2s===0;}catch(e){}try{if(c6Active())return QS.c6===0||QS.c6===3;if(c5Active())return QS.c5===0||QS.c5===4;if(c4Active())return QS.c4!==1;}catch(e){}try{if(c2Active()&&(QS.c2===0||QS.c2===6))return true;}catch(e){}return false;}
+function chunjaHasNews(){if(QS.tut===4)return true;if(QS.tut<5)return false;const s=QS.stage;if(s===0||s===5)return true;try{if(orActive())return QS.ch2s===0;}catch(e){}try{if(c7Active())return QS.c7<=1||QS.c7===5;if(c6Active())return QS.c6===0||QS.c6===3;if(c5Active())return QS.c5===0||QS.c5===4;if(c4Active())return QS.c4!==1;}catch(e){}try{if(c2Active()&&(QS.c2===0||QS.c2===6))return true;}catch(e){}return false;}
 function uxAuto(dt){UX.autoCd-=dt;if(uxBusy())return;
   const p=player.position,c=chunja.position,d=Math.hypot(p.x-c.x,p.z-c.z);
   if(d>5)UX.inCh=false;
@@ -26,7 +26,7 @@ const GACT=[['pet','🤚','쓰다듬기'],['hug','🤗','안아주기'],['play',
 gbB.innerHTML=GACT.map(([k,ic,t])=>`<button data-a="${k}" style="min-width:66px;min-height:52px;padding:4px 8px;border-radius:16px;border:2px solid #e8c27a;background:rgba(255,224,138,.92);color:#3a2410;font:800 12.5px Malgun Gothic,sans-serif;touch-action:manipulation;box-shadow:0 3px 0 #9a6a2a"><div style="font-size:20px;line-height:1.1">${ic}</div>${t}</button>`).join('');
 gbB.querySelectorAll('button').forEach(b=>{b.onclick=()=>{const gt=UX.goat;if(!gt)return;const keep=panelG;panelG=gt;try{doAct(b.dataset.a);}catch(e){}if(!keep){panelG=null;pbox.style.display='none';}b.blur();renderGbar(true);};b.onkeydown=e=>e.preventDefault();});
 function renderGbar(force){const gt=UX.goat;if(!gt)return;const hl=gt.hunger>75?'배고파요!':gt.hunger>45?'출출해요':'배불러요';
-  gbN.textContent=`🐐 ${gt.n} · ♥ ${Math.floor(gt.bond)} · ${hl}`;const fb=gbB.querySelector('[data-a="feed"]');if(fb)fb.lastChild.textContent=`먹이 ${F.feed}`;}
+  gbN.textContent=`🐐 ${gt.n} · ♥ ${Math.floor(gt.bond)} · ${hl}`;const fb=gbB.querySelector('[data-a="feed"]');if(fb)fb.lastChild.textContent=`먹이 ${foodTotal()}`;}
 function uxGoat(){let show=null;if(!uxBusy()){const n=near();if(n&&n[1]==='goat')show=n[3];}
   if(show!==UX.goat){UX.goat=show;}
   const on=!!show;gbar.style.display=on?'flex':'none';document.body.classList.toggle('gbar',on);if(on)renderGbar();}

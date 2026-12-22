@@ -37,7 +37,7 @@ function mgFinish(res){if(MG.state!=='play')return;MG.state='result';const d=MG.
   qsave();renderQHud();SFX[res.win?'fanfare':'meh']();
   mgBox.style.display='none';mgHint.style.display='none';
   const box=el('div','position:fixed;left:50%;top:46%;transform:translate(-50%,-50%) scale(.85);opacity:0;transition:all .4s;background:linear-gradient(#5a3a1a,#3a2410);border:3px solid '+(res.win?'#ffd35a':'#c97a6a')+';border-radius:22px;padding:22px 34px;text-align:center;color:#fff7e6;font:17px/1.85 Malgun Gothic,sans-serif;z-index:95;min-width:340px;box-shadow:0 0 60px rgba(0,0,0,.6)');
-  const rw=[];if(res.coins)rw.push(`🪙 코인 +${res.coins}`);if(res.xp)rw.push(`✨ 경험치 +${res.xp}`);for(const[k,n]of Object.entries(res.items||{}))rw.push(`🎁 ${k==='golden'?'황금 감귤':k} ×${n}`);if(res.feed)rw.push(`🌾 먹이 +${res.feed}`);if(res.bond)rw.push(`💛 장군이 친밀도 +${res.bond}`);
+  const rw=[];if(res.coins)rw.push(`🪙 코인 +${res.coins}`);for(const[k,n]of Object.entries(res.items||{}))rw.push(`🎁 ${k==='golden'?'황금 감귤':k} ×${n}`);if(res.feed)rw.push(`🌾 먹이 +${res.feed}`);if(res.bond)rw.push(`💛 장군이 친밀도 +${res.bond}`);
   box.innerHTML=`<div style="font-size:30px;font-weight:700;color:${res.win?'#ffd35a':'#ff9a8a'}">${res.win?'🏆 성공!':'💦 실패…'}</div><div style="color:#bfe3ff">${d.icon} ${d.title}</div><div style="margin:8px 0;color:#e8d8b8">${res.summary||''}</div>${(res.stats||[]).map(s=>`<div style="font-size:14px;color:#cfc3a0">${s}</div>`).join('')}<div style="margin-top:8px">${rw.join('<br>')}</div>${newly.map(u=>`<div style="margin-top:8px;color:#a9e0a0">🔓 새 미니게임 해금: ${MGREG[u]?MGREG[u].icon+' '+MGREG[u].title:u}</div>`).join('')}<div style="margin-top:6px;font-size:13px;color:#e8c27a">Lv.${lvOf()} · 🪙 ${QS.coins} · ✨ ${QS.xp}xp</div>
    <div style="display:flex;gap:10px;margin-top:14px;justify-content:center"><button id="mgret" style="padding:10px 22px;font:700 16px Malgun Gothic,sans-serif;background:#ffd36a;border:0;border-radius:24px;cursor:pointer;color:#3a2410">🏡 마을로 돌아가기</button><button id="mgagain" style="padding:10px 22px;font:700 16px Malgun Gothic,sans-serif;background:rgba(255,224,138,.2);border:1px solid #e8c27a;border-radius:24px;cursor:pointer;color:#fff7e6">🔁 다시 도전</button></div>`;
   requestAnimationFrame(()=>{box.style.opacity=1;box.style.transform='translate(-50%,-50%) scale(1)';});window.__frz=1;
@@ -45,7 +45,7 @@ function mgFinish(res){if(MG.state!=='play')return;MG.state='result';const d=MG.
   box.querySelector('#mgagain').onclick=()=>{box.remove();mgRestart();};}
 function mgTeardown(){const d=MG.active;try{d&&d.exit&&d.exit(MGAPI);}catch(e){console.warn(e);}window.__mgBlocked=null;window.__mgFloor=undefined;}
 function mgReturn(){const d=MG.active;mgTransition('🏡 며늘아기농장','마을로 돌아가는 중…',()=>{mgTeardown();window.__mgActive=false;MG.state='hub';MG.active=null;hubHud(true);mgBox.style.display='none';mgHint.style.display='none';
-  const r=MG.ret;player.position.set(r.x,H(r.x,r.z),r.z);player.rotation.y=r.rot;floorY=H(r.x,r.z);jy=0;vy=0;MGAPI.setCamera({yaw:0,pitch:.5,dist:11});toast('🏡 마을로 돌아왔어요! 골드·경험치·친밀도는 그대로예요.',3200);renderQHud();hudFarm();});}
+  const r=MG.ret;player.position.set(r.x,H(r.x,r.z),r.z);player.rotation.y=r.rot;floorY=H(r.x,r.z);jy=0;vy=0;MGAPI.setCamera({yaw:0,pitch:.5,dist:11});toast('🏡 마을로 돌아왔어요! 코인·친밀도는 그대로예요.',3200);renderQHud();hudFarm();});}
 function mgRestart(){const d=MG.active;MG.state='starting';mgTransition(`${d.icon} ${d.title}`,'다시 도전!',()=>{mgTeardown();MG.state='play';QS.mg[d.id].plays++;qsave();d.enter(MGAPI);});}
 /* ----- 허브의 미니게임 입구 ----- */
 const BOARD=[36.6,-1.4];

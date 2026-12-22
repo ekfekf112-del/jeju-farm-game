@@ -141,7 +141,7 @@ function ch2Talk(){if(!c2Active())return false;const c=QS.c2;
   if(c===7){shopMenu();return true;}
   return false;}
 function payC2(){if(QS.c2>=7)return;QS.c2=7;QS.coins+=150;QS.xp=(QS.xp||0)+200;QS.items.golden=(QS.items.golden||0)+1;QS.items.key=(QS.items.key||0)+1;qsave();c2Sync();renderQHud();SFX.fanfare&&SFX.fanfare();chapterDone();}
-function chapterDone(){clearCard({no:3,title:'밤마다 움직이는 돌하르방',rows:[`✨ 경험치 +200 (Lv.${1+Math.floor(QS.xp/100)}) · 🪙 코인 +150`,'🍊 황금 감귤 ×1','🗝 현무암 열쇠 <small>→ 비밀 공간 안쪽 문과 보물함</small>'],
+function chapterDone(){clearCard({no:3,title:'밤마다 움직이는 돌하르방',rows:[`🪙 코인 +150`,'🍊 황금 감귤 ×1','🗝 현무암 열쇠 <small>→ 비밀 공간 안쪽 문과 보물함</small>'],
   next:'사라진 마을 물건 이야기!<br>할망에게 한 번 더 말을 걸면 제4장이 시작돼요!',btn:'👵 바로 이어서 듣기',go:goHalmang});}
 function warpFront(x,z,tx,tz){mgTransition('','',()=>{const[sx,sz]=openSpot(x,z,.8),fc=Math.atan2(tx-sx,tz-sz);player.position.set(sx,H(sx,sz),sz);floorY=H(sx,sz);jy=0;vy=0;window.__v.facing=fc;window.__v.yaw=fc+Math.PI;});}
 function buy(cost,fn,msg){if(QS.coins<cost){toast('🪙 코인이 부족해요',1800);return;}QS.coins-=cost;fn();qsave();SFX.accept&&SFX.accept();toast(msg,2200);}
@@ -164,7 +164,7 @@ function c2Guide(){if(!c2Active()||!C2.built)return undefined;const c=QS.c2;if(c
   if(c===5)return{key:'c2r',name:'비밀 공간',place:'북쪽 바위 문 안쪽',x:C2.D[0],z:C2.D[1]-4,radius:2.6};
   return null;}
 function c2Objective(){const c=QS.c2,H2='📜 제3장 · 밤마다 움직이는 돌하르방',n=a=>a.reduce((x,y)=>x+y,0);
-  if(c===0)return{head:H2,obj:'춘자 할망에게 말 걸기 → 제3장 시작',hint:'우물가의 노란 ! 표시',go:true};
+  if(c===0)return{head:H2,obj:'춘자 할망에게 말 걸기',hint:'우물가의 노란 ! 표시',go:true};
   if(c===1)return{head:H2,obj:`마을의 돌하르방 조사하기 (${n(QS.hr)}/3)`,hint:'광장 근처의 돌하르방 앞에서 상호작용',go:true};
   if(c===2)return{head:H2,obj:'움직이는 돌하르방을 들키지 않게 따라가기',hint:'초록 원을 따라가고, 👀 가 뜨면 멈추기',go:false};
   if(c===3)return{head:H2,obj:`돌하르방이 남긴 흔적 찾기 (${n(QS.cl)}/3)`,hint:'✨ 빛나는 돌을 살펴보세요',go:true};

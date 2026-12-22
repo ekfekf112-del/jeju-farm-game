@@ -113,6 +113,11 @@ function limbs(g,legMat,armMat){const L=[],A=[];
 /* ===== 주인공 v4 : 부드러운 스타일라이즈드 3D (참고 이미지: 올리브 멜빵바지·노란 장화·주황 장갑·밀짚모자) ===== */
 /* ===== 주인공 v4 : 부드러운 스타일라이즈드 3D (참고 이미지: 올리브 멜빵바지·노란 장화·주황 장갑·밀짚모자) ===== */
 /* ===== 주인공 v4 : 부드러운 스타일라이즈드 3D (참고 이미지: 올리브 멜빵바지·노란 장화·주황 장갑·밀짚모자) ===== */
+/* ===== 주인공 v4 : 부드러운 스타일라이즈드 3D (참고 이미지: 올리브 멜빵바지·노란 장화·주황 장갑·밀짚모자) ===== */
+/* ===== 주인공 v4 : 부드러운 스타일라이즈드 3D (참고 이미지: 올리브 멜빵바지·노란 장화·주황 장갑·밀짚모자) ===== */
+/* ===== 주인공 v4 : 부드러운 스타일라이즈드 3D (참고 이미지: 올리브 멜빵바지·노란 장화·주황 장갑·밀짚모자) ===== */
+/* ===== 주인공 v4 : 부드러운 스타일라이즈드 3D (참고 이미지: 올리브 멜빵바지·노란 장화·주황 장갑·밀짚모자) ===== */
+/* ===== 주인공 v4 : 부드러운 스타일라이즈드 3D (참고 이미지: 올리브 멜빵바지·노란 장화·주황 장갑·밀짚모자) ===== */
 function makeNPC(o){const g=new THREE.Group();const top=toon(o.top),bot=toon(o.bottom),skin=toon(o.skin||SK),hair=toon(o.hair);
  g.add(mesh(cyl(.3,.34,.7,12),top,0,1.15,0));
  if(o.skirt)g.add(mesh(new THREE.ConeGeometry(.62,.95,14),bot,0,.55,0));
@@ -881,7 +886,7 @@ mkb('⛲ 마을 광장으로',()=>goTo(0,8,Math.PI,'⛲ 마을 광장으로 이�
 addEventListener('keydown',e=>{if(e.key.toLowerCase()==='h'&&!dlgOpen&&!nameOpen)goTo(30,-.3,0,'🏠 며늘아기농장 입구로 돌아왔어요! (H)');});
 mc.onclick=e=>{if(typeof menuToggle==='function'&&!(/[?&]dev=1/.test(location.search))){menuToggle('map',true);return;}const r=mc.getBoundingClientRect();if(typeof npcMapClick==='function'&&npcMapClick(e,r))return;const x=MX0+(e.clientX-r.left)/r.width*(MX1-MX0),z=MZ0+(e.clientY-r.top)/r.height*(MZ1-MZ0);if(!blocked(x,z))goTo(x,z,yaw,'📍 지도에서 고른 곳으로 이동했어요!');else toast('그곳은 갈 수 없는 곳이에요 (벽·나무·바다)',1800);};
 /* 정적 배경 한 번만 그리기 */
-const LANDMARKS=[['마을 광장',0,-4],['초가마을',-17,-12],['마을 우물',11.8,-5.5],['축사',26,-38],['흑염소 방목장',32,-15],['먹이통·물통',34,-9.2],['텃밭',24,14],['감귤밭',-36,28],['숲 입구',54,-44],['농장 입구',30,2],['바다',92,-12]];
+const LANDMARKS=[['마을 광장',0,-4],['초가마을',-17,-12],['마을 우물',11.8,-5.5],['축사',26,-38],['흑염소 방목장',32,-21],['🛒 아버님 상점',32.5,-10.4],['텃밭',24,14],['감귤밭',-36,28],['숲 입구',54,-44],['농장 입구',30,2],['바다',92,-12]];
 function makeBg(k){const bgc=document.createElement('canvas');bgc.width=MW*k;bgc.height=MH*k;
 {const x=bgc.getContext('2d');x.scale(k,k);
  for(let py=0;py<MH;py+=4)for(let px=0;px<MW;px+=4){const wx=MX0+px/MW*(MX1-MX0),wz=MZ0+py/MH*(MZ1-MZ0),hh=H(wx,wz);x.fillStyle=hh<SEA+1.3?'#3b97cf':hh>14?'#9a9078':`hsl(${96+Math.min(20,hh*2)},${46}%,${42+Math.min(16,hh*1.4)}%)`;x.fillRect(px,py,4,4);}
@@ -995,7 +1000,7 @@ function portraitURL(kind){const c=document.createElement('canvas');c.width=c.he
     E(80,126,24,18,'#3a3036');E(70,122,3.5,3,'#111');E(90,122,3.5,3,'#111');A(80,132,10,.1*Math.PI,.9*Math.PI,'#a05050',3);}
   return c.toDataURL();}
 /* ----- 대화창 ----- */
-const WHO={halmang:['춘자 할망','#ffd77a'],hero:['나 (며늘아기)','#bfe3ff'],goat:['장군이','#ffc7c7'],narr:['','#dddddd'],samchon:['감귤밭 삼촌','#ffc98a'],voice:['??? 먼 곳의 목소리','#bfe8ff'],kkamang:['까망이','#ff9ae0'],dol:['돌하르방 돌돌이','#c9d6e8'],guard:['현무암 수호자','#ffb27a'],sun:['해녀 순덕 삼춘','#8fe0ff']};
+const WHO={halmang:['춘자 할망','#ffd77a'],hero:['나 (며늘아기)','#bfe3ff'],goat:['장군이','#ffc7c7'],narr:['','#dddddd'],samchon:['감귤밭 삼촌','#ffc98a'],voice:['??? 먼 곳의 목소리','#bfe8ff'],kkamang:['까망이','#ff9ae0'],dol:['돌하르방 돌돌이','#c9d6e8'],guard:['현무암 수호자','#ffb27a'],sun:['해녀 순덕 삼춘','#8fe0ff'],dad:['염소대장 아버님','#ffe14a'],deer:['오름의 수호자 백록','#d8f4ff']};
 const PORT={};for(const k of['halmang','hero','goat'])PORT[k]=portraitURL(k);
 const QD={open:false,lines:[],i:0,full:'',pos:0,typing:false,onEnd:null,gotChoices:false};
 const qdbox=el('div','position:fixed;left:50%;bottom:34px;transform:translateX(-50%);width:min(800px,calc(var(--gw)*94));display:none;gap:14px;align-items:stretch;background:rgba(40,26,14,.95);border:3px solid #e8c27a;border-radius:20px;padding:14px;color:#fff7e6;box-shadow:0 10px 40px rgba(0,0,0,.55);z-index:30');
@@ -1091,13 +1096,15 @@ function qSync(){const s=QS.stage;
   if(s>=5&&!gj.follow&&s===5){gj.away=false;gj.follow=true;gj.bond=Math.max(gj.bond,75);gj.st='follow';}}
 if(QS.stage===5){gj.follow=true;gj.bond=Math.max(gj.bond,75);}
 /* ----- 상호작용 ----- */
-function qNear(L){if(typeof c6Near==='function')c6Near(L);if(typeof c5Near==='function')c5Near(L);if(typeof c4Near==='function')c4Near(L);if(typeof orNear==='function')orNear(L);if(typeof ch2Near==='function')ch2Near(L);if(typeof npcNear==='function')npcNear(L);if(typeof mgNear==='function')mgNear(L);return qNear0(L);}
+function qNear(L){if(typeof dadNear==='function')dadNear(L);if(typeof c7Near==='function')c7Near(L);if(typeof c6Near==='function')c6Near(L);if(typeof c5Near==='function')c5Near(L);if(typeof c4Near==='function')c4Near(L);if(typeof orNear==='function')orNear(L);if(typeof ch2Near==='function')ch2Near(L);if(typeof npcNear==='function')npcNear(L);if(typeof mgNear==='function')mgNear(L);return qNear0(L);}
 function qNear0(L){if(QD.open)return;const px=player.position.x,pz=player.position.z,d=(x,z)=>Math.hypot(px-x,pz-z),s=QS.stage;
   {const dd=d(CH_POS[0],CH_POS[1]);if(dd<3.6&&QS.tut>=4)L.push([dd*.4-2,'q_chunja','E — 대화하기']);}
   if(s===1){const dd=d(SPOT[0],SPOT[1]);if(dd<3.4)L.push([dd*.4-2,'q_spot','E · 장군이의 자리 살펴보기']);}
   if(s===2)fpG.forEach((o,i)=>{if(QS.fp[i])return;const dd=d(o.p[0],o.p[1]);if(dd<2.6)L.push([dd*.4-2,'q_fp','E · 발자국 살펴보기',i]);});
   if(s===4&&!CH1_STOP_AT_GATE){const p=gj.g.position,dd=d(p.x,p.z);if(dd<3.6)L.push([dd*.4-2,'q_goat','E · 바위 뒤의 장군이에게 다가가기']);}}
 function qAct(n){
+  if(typeof dadAct==='function'&&dadAct(n))return true;
+  if(typeof c7Act==='function'&&c7Act(n))return true;
   if(typeof c6Act==='function'&&c6Act(n))return true;
   if(typeof c5Act==='function'&&c5Act(n))return true;
   if(typeof c4Act==='function'&&c4Act(n))return true;
@@ -1112,7 +1119,7 @@ function qAct(n){
     else{renderQHud();qSync();if(c===1)dialogue([{who:'hero',text:'장군이의 발굽 자국이야. 아직 새로 난 거야. 다음 자국을 찾아보자.'}]);}return true;}
   if(n[1]==='q_goat'){if(QS.stage!==4)return true;dialogue([{who:'narr',text:'(바위 뒤에서 커다란 검은 염소가 고개를 쏙 내민다. 풀을 질겅질겅 씹으며 당신을 쳐다본다.)'},{who:'hero',text:'장군이! 여기 있었구나! 이리 와!'},{who:'narr',text:'(장군이가 "메에~" 하고 울더니, 숲 안쪽으로 쏜살같이 달아난다!)'},{who:'hero',text:'앗, 거기 서! 따라가서 붙잡아야겠어!'}],()=>forestStart());return true;}
   return false;}
-function talkChunja(){const s=QS.stage;SFX.talk();if(typeof orHalmang==='function'&&orHalmang())return;if(typeof c6Talk==='function'&&c6Talk())return;if(typeof c5Talk==='function'&&c5Talk())return;if(typeof c4Talk==='function'&&c4Talk())return;if(typeof ch2Talk==='function'&&ch2Talk())return;
+function talkChunja(){const s=QS.stage;SFX.talk();if(typeof orHalmang==='function'&&orHalmang())return;if(typeof c7Talk==='function'&&c7Talk())return;if(typeof c6Talk==='function'&&c6Talk())return;if(typeof c5Talk==='function'&&c5Talk())return;if(typeof c4Talk==='function'&&c4Talk())return;if(typeof ch2Talk==='function'&&ch2Talk())return;
   if(QS.tut===4){QS.tut=5;qsave();SFX.ding();toast('✔ 안내 완료! 이제 직접 모험을 시작해 보세요.',2600);renderQHud();}
   if(s===0){const accept=()=>{SFX.accept();toast('📜 퀘스트 수락: 사라진 장군이',3000);qStage(1,true);SFX.accept();renderQHud();dialogue([{who:'halmang',text:'고맙구나, 아가. 장군이가 늘 서 있던 자리부터 한번 살펴보렴.'},{who:'halmang',text:'그 녀석은 겉은 우락부락해도 속은 여린 놈이란다. 어서 가 보거라.'}]);};
     const later=()=>dialogue([{who:'halmang',text:'그래… 바쁜 게지. 마음이 정해지면 언제든 오너라. 할망은 우물가에 있을 테니.'}]);
@@ -1206,7 +1213,7 @@ function mgFinish(res){if(MG.state!=='play')return;MG.state='result';const d=MG.
   qsave();renderQHud();SFX[res.win?'fanfare':'meh']();
   mgBox.style.display='none';mgHint.style.display='none';
   const box=el('div','position:fixed;left:50%;top:46%;transform:translate(-50%,-50%) scale(.85);opacity:0;transition:all .4s;background:linear-gradient(#5a3a1a,#3a2410);border:3px solid '+(res.win?'#ffd35a':'#c97a6a')+';border-radius:22px;padding:22px 34px;text-align:center;color:#fff7e6;font:17px/1.85 Malgun Gothic,sans-serif;z-index:95;min-width:340px;box-shadow:0 0 60px rgba(0,0,0,.6)');
-  const rw=[];if(res.coins)rw.push(`🪙 코인 +${res.coins}`);if(res.xp)rw.push(`✨ 경험치 +${res.xp}`);for(const[k,n]of Object.entries(res.items||{}))rw.push(`🎁 ${k==='golden'?'황금 감귤':k} ×${n}`);if(res.feed)rw.push(`🌾 먹이 +${res.feed}`);if(res.bond)rw.push(`💛 장군이 친밀도 +${res.bond}`);
+  const rw=[];if(res.coins)rw.push(`🪙 코인 +${res.coins}`);for(const[k,n]of Object.entries(res.items||{}))rw.push(`🎁 ${k==='golden'?'황금 감귤':k} ×${n}`);if(res.feed)rw.push(`🌾 먹이 +${res.feed}`);if(res.bond)rw.push(`💛 장군이 친밀도 +${res.bond}`);
   box.innerHTML=`<div style="font-size:30px;font-weight:700;color:${res.win?'#ffd35a':'#ff9a8a'}">${res.win?'🏆 성공!':'💦 실패…'}</div><div style="color:#bfe3ff">${d.icon} ${d.title}</div><div style="margin:8px 0;color:#e8d8b8">${res.summary||''}</div>${(res.stats||[]).map(s=>`<div style="font-size:14px;color:#cfc3a0">${s}</div>`).join('')}<div style="margin-top:8px">${rw.join('<br>')}</div>${newly.map(u=>`<div style="margin-top:8px;color:#a9e0a0">🔓 새 미니게임 해금: ${MGREG[u]?MGREG[u].icon+' '+MGREG[u].title:u}</div>`).join('')}<div style="margin-top:6px;font-size:13px;color:#e8c27a">Lv.${lvOf()} · 🪙 ${QS.coins} · ✨ ${QS.xp}xp</div>
    <div style="display:flex;gap:10px;margin-top:14px;justify-content:center"><button id="mgret" style="padding:10px 22px;font:700 16px Malgun Gothic,sans-serif;background:#ffd36a;border:0;border-radius:24px;cursor:pointer;color:#3a2410">🏡 마을로 돌아가기</button><button id="mgagain" style="padding:10px 22px;font:700 16px Malgun Gothic,sans-serif;background:rgba(255,224,138,.2);border:1px solid #e8c27a;border-radius:24px;cursor:pointer;color:#fff7e6">🔁 다시 도전</button></div>`;
   requestAnimationFrame(()=>{box.style.opacity=1;box.style.transform='translate(-50%,-50%) scale(1)';});window.__frz=1;
@@ -1214,7 +1221,7 @@ function mgFinish(res){if(MG.state!=='play')return;MG.state='result';const d=MG.
   box.querySelector('#mgagain').onclick=()=>{box.remove();mgRestart();};}
 function mgTeardown(){const d=MG.active;try{d&&d.exit&&d.exit(MGAPI);}catch(e){console.warn(e);}window.__mgBlocked=null;window.__mgFloor=undefined;}
 function mgReturn(){const d=MG.active;mgTransition('🏡 며늘아기농장','마을로 돌아가는 중…',()=>{mgTeardown();window.__mgActive=false;MG.state='hub';MG.active=null;hubHud(true);mgBox.style.display='none';mgHint.style.display='none';
-  const r=MG.ret;player.position.set(r.x,H(r.x,r.z),r.z);player.rotation.y=r.rot;floorY=H(r.x,r.z);jy=0;vy=0;MGAPI.setCamera({yaw:0,pitch:.5,dist:11});toast('🏡 마을로 돌아왔어요! 골드·경험치·친밀도는 그대로예요.',3200);renderQHud();hudFarm();});}
+  const r=MG.ret;player.position.set(r.x,H(r.x,r.z),r.z);player.rotation.y=r.rot;floorY=H(r.x,r.z);jy=0;vy=0;MGAPI.setCamera({yaw:0,pitch:.5,dist:11});toast('🏡 마을로 돌아왔어요! 코인·친밀도는 그대로예요.',3200);renderQHud();hudFarm();});}
 function mgRestart(){const d=MG.active;MG.state='starting';mgTransition(`${d.icon} ${d.title}`,'다시 도전!',()=>{mgTeardown();MG.state='play';QS.mg[d.id].plays++;qsave();d.enter(MGAPI);});}
 /* ----- 허브의 미니게임 입구 ----- */
 const BOARD=[36.6,-1.4];
@@ -1370,11 +1377,12 @@ window.__esc=ESC;
 const FONT='font-family:Malgun Gothic,sans-serif;';
 /* --- 왼쪽 위: 플레이어 상태 (실제로 있는 수치만) --- */
 const uiTL=el('div','position:fixed;left:14px;top:12px;min-width:190px;background:rgba(40,28,16,.82);border:2px solid #e8c27a;border-radius:14px;padding:8px 12px;color:#fff7e6;font:13px/1.55 Malgun Gothic,sans-serif;text-shadow:0 1px 3px #000;z-index:5');
-function uiTLRender(){const xp=QS.xp||0,lv=1+Math.floor(xp/100),pc=xp%100,[ph]=phaseOf(CLK.hour),hh=Math.floor(CLK.hour),mm=Math.floor((CLK.hour%1)*60/10)*10;
-  const fol=goats.filter(g=>g.follow).length;
-  uiTL.innerHTML=`<div style="font-size:11.5px;color:#e8c27a">🏡 제주 서귀포 표선 며늘아기농장</div>
-  <div style="display:flex;align-items:center;gap:8px;margin-top:3px"><b style="color:#ffd35a;font-size:15px">Lv.${lv}</b><div style="flex:1;height:7px;background:rgba(255,255,255,.2);border-radius:5px;overflow:hidden"><div style="width:${pc}%;height:100%;background:#8fd16a"></div></div><span style="font-size:11px;color:#cfe8c0">${pc}/100</span></div>
-  <div style="margin-top:2px">🪙 ${QS.coins}${QS.items.golden?` · 🍊 황금 감귤 ×${QS.items.golden}`:''}${fol?` · 🐐 ${fol}/3`:''}</div>
+uiTL.innerHTML='<div id="uiA"></div><button id="uiShop">🛒 아버님 상점</button>';const uiA=uiTL.querySelector('#uiA');let _coin0=null;
+{const b=uiTL.querySelector('#uiShop');b.onclick=()=>{b.blur();goDad();};b.onkeydown=e=>e.preventDefault();}
+function uiTLRender(){const hh=Math.floor(CLK.hour),mm=Math.floor((CLK.hour%1)*60/10)*10,fol=goats.filter(g=>g.follow).length;
+  if(GAME.phase==='play'){if(_coin0!==null&&QS.coins>_coin0){const p=document.createElement('div');p.className='coinPop';p.textContent=`🪙 +${QS.coins-_coin0}`;document.body.appendChild(p);setTimeout(()=>p.remove(),1800);}_coin0=QS.coins;}
+  uiA.innerHTML=`<div style="font-size:11.5px;color:#e8c27a">🏡 제주 서귀포 표선 며늘아기농장</div>
+  <div style="margin-top:2px"><b style="color:#ffd35a;font-size:1.25em">🪙 ${QS.coins}</b>${QS.items.golden?` · 🍊 황금 감귤 ×${QS.items.golden}`:''}${fol?` · 🐐 ${fol}/3`:''}</div>
   <div style="font-size:11.5px;color:#bfe3ff">🕒 ${hh<12?'오전':'오후'} ${hh%12||12}:${String(mm).padStart(2,'0')} · ${envLabel().split(' · ').slice(0,2).join(' · ')}</div>`;}
 setInterval(uiTLRender,500);uiTLRender();
 /* --- 오른쪽 위: 작은 미니맵 + 바로 아래 메인 퀘스트 목표 --- */
@@ -1407,7 +1415,7 @@ function qwRender(){const D=questData(),tabs=[['main','메인 퀘스트'],['sub'
   qw.querySelector('#qwt').innerHTML=tabs.map(([k,n])=>{const c=D[k].filter(q=>q.s==='active').length;return`<button data-t="${k}" style="flex:1;padding:8px 4px;${FONT}font-weight:700;font-size:14px;border:0;border-radius:12px;cursor:pointer;background:${k===qwTab?'#ffd36a':'rgba(255,224,138,.18)'};color:${k===qwTab?'#3a2410':'#fff7e6'}">${n}${c?` <span style="background:#e5604a;color:#fff;border-radius:9px;padding:0 6px;font-size:11px">${c}</span>`:''}</button>`;}).join('');
   qw.querySelectorAll('#qwt button').forEach(b=>{b.onclick=()=>{qwTab=b.dataset.t;qwRender();};b.onkeydown=e=>e.preventDefault();});
   let list=D[qwTab];const ord={active:0,lock:1,done:2};
-  qw.querySelector('#qwl').innerHTML=list.map((q,qi)=>{const[bt,bg,fg]=BADGE[q.s];const CHN={1:'1장 · 사라진 장군이',2:'2장 · 감귤밭의 수상한 삼촌',3:'3장 · 밤마다 움직이는 돌하르방',4:'4장 · 현무암 요정들의 소동',5:'5장 · 용암동굴의 심장',6:'6장 · 바다가 기억하는 이야기'};const hd=qwTab==='main'&&q.ch&&(qi===0||list[qi-1].ch!==q.ch)?`<div style="font-size:13px;color:#e8c27a;margin:${qi?8:0}px 0 2px">${CHN[q.ch]}</div>`:'';return hd+`<div style="display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:12px;background:${q.s==='active'?'rgba(255,211,90,.16)':'rgba(0,0,0,.22)'};border:1px solid ${q.s==='active'?'#ffd35a':'rgba(232,194,122,.25)'};opacity:${q.s==='lock'?.62:1}"><span style="flex:0 0 auto;background:${bg};color:${fg};border-radius:10px;padding:1px 9px;font-size:12px;font-weight:700;margin-top:2px">${bt}</span><div><div style="font-weight:700;${q.s==='done'?'text-decoration:line-through;color:#bfe3b0':''}">${q.t}</div><div style="font-size:12.5px;color:#e8d8b8">${q.s==='lock'&&q.lockMsg?q.lockMsg:q.d}</div>${q.go&&q.s==='active'?'<button class="qgo" style="margin-top:5px;padding:6px 12px;border:0;border-radius:12px;background:#ffd36a;color:#3a2410;font:700 12.5px Malgun Gothic,sans-serif;cursor:pointer;min-height:32px">📍 바로 가기</button>':''}</div></div>`;}).join('')
+  qw.querySelector('#qwl').innerHTML=list.map((q,qi)=>{const[bt,bg,fg]=BADGE[q.s];const CHN={1:'1장 · 사라진 장군이',2:'2장 · 감귤밭의 수상한 삼촌',3:'3장 · 밤마다 움직이는 돌하르방',4:'4장 · 현무암 요정들의 소동',5:'5장 · 용암동굴의 심장',6:'6장 · 바다가 기억하는 이야기',7:'7장 · 지도에 없는 오름'};const hd=qwTab==='main'&&q.ch&&(qi===0||list[qi-1].ch!==q.ch)?`<div style="font-size:13px;color:#e8c27a;margin:${qi?8:0}px 0 2px">${CHN[q.ch]}</div>`:'';return hd+`<div style="display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border-radius:12px;background:${q.s==='active'?'rgba(255,211,90,.16)':'rgba(0,0,0,.22)'};border:1px solid ${q.s==='active'?'#ffd35a':'rgba(232,194,122,.25)'};opacity:${q.s==='lock'?.62:1}"><span style="flex:0 0 auto;background:${bg};color:${fg};border-radius:10px;padding:1px 9px;font-size:12px;font-weight:700;margin-top:2px">${bt}</span><div><div style="font-weight:700;${q.s==='done'?'text-decoration:line-through;color:#bfe3b0':''}">${q.t}</div><div style="font-size:12.5px;color:#e8d8b8">${q.s==='lock'&&q.lockMsg?q.lockMsg:q.d}</div>${q.go&&q.s==='active'?'<button class="qgo" style="margin-top:5px;padding:6px 12px;border:0;border-radius:12px;background:#ffd36a;color:#3a2410;font:700 12.5px Malgun Gothic,sans-serif;cursor:pointer;min-height:32px">📍 바로 가기</button>':''}</div></div>`;}).join('')
    +(qwTab==='life'&&D.life.every(q=>q.s==='done')?'<div style="text-align:center;color:#ffe08a;margin-top:4px">🌟 오늘 농장 일과 끝!</div>':'')
    ;qwBind();}
 function qwBind(){qw.querySelectorAll('.qgo').forEach(b=>{b.onclick=()=>{qwToggle(false);setTimeout(()=>questGo(),120);};b.onkeydown=e=>e.preventDefault();});}
@@ -1597,7 +1605,7 @@ function renderSet(){const wl=[['auto','🔄 자동'],['clear','☀️ 맑음'],
 /* ----- 가방 ----- */
 function renderInv(){const it=QS.items||{},NAME=typeof ITEM_NAME!=='undefined'?ITEM_NAME:{golden:'🍊 황금 감귤',key:'🗝 현무암 열쇠'};
   const cell=(i,n,q)=>`<div style="background:rgba(0,0,0,.25);border:1px solid rgba(232,194,122,.35);border-radius:12px;padding:8px 10px;display:flex;justify-content:space-between"><span>${i} ${n}</span><b>${q}</b></div>`;
-  const rows=[cell('🪙','코인',QS.coins),cell('✨','경험치',`${QS.xp||0} (Lv.${1+Math.floor((QS.xp||0)/100)})`),cell('🌾','먹이',F.feed),cell('🥬','채소',F.veg),cell('🪣','물',F.water?'있음':'없음')];
+  const rows=[cell('🪙','코인',QS.coins),cell('🌾','기본 먹이',F.feed),...FOOD.filter(f=>QS.food[f.k]>0).map(f=>cell(f.ic,f.n,'×'+QS.food[f.k])),cell('🥬','채소',F.veg),cell('🪣','물',F.water?'있음':'없음')];
   for(const k in it)if(it[k])rows.push(cell(NAME[k]?NAME[k].slice(0,2):'🎁',NAME[k]?NAME[k].slice(3):k,'×'+it[k]));
   invB.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:7px">${rows.join('')}</div>${it.map?'<button id="invMap" style="margin-top:8px;min-height:44px;padding:8px 16px;border:0;border-radius:14px;background:#e0a21a;color:#3a2410;font:800 14px Malgun Gothic,sans-serif">🗺 오래된 지도 펼쳐 보기</button>':''}<div style="margin:12px 0 4px;color:#e8c27a;font-size:13px">🐐 염소 친밀도</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;font-size:13px">${goats.filter(g=>!g.away).map(g=>`<div style="background:rgba(0,0,0,.2);border-radius:10px;padding:5px 9px">${g.n} <span style="color:#ff9aa8">♥${Math.floor(g.bond)}</span></div>`).join('')}</div>`;
   {const mb=invB.querySelector('#invMap');if(mb)mb.onclick=()=>{try{menuToggle('inv',false);}catch(e){}orShowMap();};}}
@@ -1755,13 +1763,14 @@ function flowUpdate(dt,t,sp,running,moving){
   nickUpdate();nickPlace();guideUpdate(dt,t);mapLive(dt);
   if(GAME.phase==='title')return;
   if(GAME.phase!=='play')return;
-  tutTick(dt,running);ch2Tick(dt,t);try{uxTick(dt,t);}catch(e){console.warn(e);}try{orTick(dt,t);}catch(e){console.warn(e);}try{shopTick();}catch(e){console.warn(e);}try{c4Tick(dt);}catch(e){console.warn(e);}try{c5Tick(dt,t);}catch(e){console.warn(e);}try{c6Tick(dt,t);}catch(e){console.warn(e);}
+  tutTick(dt,running);ch2Tick(dt,t);try{uxTick(dt,t);}catch(e){console.warn(e);}try{orTick(dt,t);}catch(e){console.warn(e);}try{shopTick();}catch(e){console.warn(e);}try{c4Tick(dt);}catch(e){console.warn(e);}try{c5Tick(dt,t);}catch(e){console.warn(e);}try{c6Tick(dt,t);}catch(e){console.warn(e);}try{dadTick(dt,t);}catch(e){console.warn(e);}try{c7Tick(dt,t);}catch(e){console.warn(e);}
   saveT+=dt;if(saveT>2){saveT=0;flowSave();}}
 
 /* ---------------- 퀘스트 목표 / 퀘스트창 ---------------- */
 function currentObjective(){const s=QS.stage;
   if(QS.tut>=1&&QS.tut<5){const tx=tutText();return{head:'📖 기본 조작 안내 ('+Math.min(QS.tut,4)+'/4)',obj:tx?tx[0]:'',hint:tx?tx[1]:'',go:false,skip:true};}
   if(orActive()){try{return orObjective();}catch(e){}}
+  try{if(c7On())return c7Objective();}catch(e){}
   try{if(c6On())return c6Objective();}catch(e){}
   try{if(c5On())return c5Objective();}catch(e){}
   try{if(c4On())return c4Objective();}catch(e){}   /* 로딩 중(4장 코드가 아직 준비 전)에도 불리므로 감쌈 */
@@ -1783,7 +1792,7 @@ function chapterSteps(){const s=QS.stage,td=QS.tut>=5||s>=1,st=CH1_STOP_AT_GATE;
    {ch:1,t:'숲속에서 장군이를 찾다',d:'숲 속으로 도망친 장군이를 따라가 붙잡는다.',s:st?'lock':s>=5?'done':s>=4?'active':'lock',lockMsg:'🔒 다음 단계에서 이어져요.',go:!st},
    {ch:1,t:'말하는 흑염소',d:'장군이를 데리고 춘자 할망에게 돌아가 보상을 받는다.',s:st?'lock':s>=6?'done':s>=5?'active':'lock',lockMsg:'🔒 다음 단계에서 이어져요. (보상은 장군이를 구출한 뒤에 받아요)',go:!st}];
   if(!CH2_READY)L.push({ch:2,t:'감귤밭의 수상한 삼촌',d:'',s:'lock',lockMsg:'🔒 준비 중인 챕터예요. 지금은 1장을 마치면 3장이 바로 열려요.'});else try{L.push(...orSteps());}catch(e){}
-  try{L.push(...ch3Steps());}catch(e){}try{L.push(...ch4Steps());}catch(e){}try{L.push(...ch5Steps());}catch(e){}try{L.push(...ch6Steps());}catch(e){}
+  try{L.push(...ch3Steps());}catch(e){}try{L.push(...ch4Steps());}catch(e){}try{L.push(...ch5Steps());}catch(e){}try{L.push(...ch6Steps());}catch(e){}try{L.push(...ch7Steps());}catch(e){}
   return L;}
 function chapterNote(){const c=el('div','position:fixed;left:50%;top:30%;transform:translate(-50%,-50%);background:linear-gradient(#5a3a1a,#3a2410);border:3px solid #ffd35a;border-radius:20px;padding:18px 28px;text-align:center;color:#fff7e6;font:17px/1.8 Malgun Gothic,sans-serif;z-index:40;box-shadow:0 0 40px rgba(255,200,80,.4);transition:opacity .6s');
   c.innerHTML='🌲 <b>숲 입구에 도착했다</b><br><span style="font-size:14px;color:#e8d8b8">장군이를 찾는 이야기는 다음 단계에서 이어져요.<br>(보상은 장군이를 구출한 뒤에 받아요)</span>';document.body.appendChild(c);setTimeout(()=>c.style.opacity=0,4200);setTimeout(()=>c.remove(),4900);flowSave();}
@@ -1793,6 +1802,7 @@ function frontSpot(tx,tz,r){const px=player.position.x,pz=player.position.z,base
 function questGo(){if(GAME.phase!=='play'||QD.open||window.__mgActive||MG.state!=='hub'||window.__frz)return;
   if(tutBlock()){toast('먼저 안내를 끝까지 따라가 보세요 🙂',1600);return;}
   if(orActive())return orGo();
+  if(c7Active())return c7Go();
   if(c6Active())return c6Go();
   if(c5Active()&&C2.built)return c5Go();
   if(c4Active()&&C2.built)return c4Go();
@@ -1826,6 +1836,7 @@ function guideInfo(){
   if(QS.tut>=1&&QS.tut<5){const d=tutTarget();if(!d)return null;const nm=['','표시된 지점','표시된 지점','통나무 건너편 지점','춘자 할망'][QS.tut],pl=['','농장 앞 길','농장 동쪽 길','농장 동쪽 길 (통나무 너머)','마을 우물 앞'][QS.tut];
     const tgt=QS.tut===4?[chunja.position.x,chunja.position.z]:d;return{key:'tut'+QS.tut,name:nm,place:pl,x:tgt[0],z:tgt[1],radius:2.4};}
   {let o;try{o=orGuide();}catch(e){}if(o!==undefined)return o;}
+  {let c;try{c=c7Guide();}catch(e){}if(c!==undefined)return c;}
   {let c;try{c=c6Guide();}catch(e){}if(c!==undefined)return c;}
   {let c;try{c=c5Guide();}catch(e){}if(c!==undefined)return c;}
   {let c;try{c=c4Guide();}catch(e){}if(c!==undefined)return c;}
@@ -2062,7 +2073,7 @@ function ch2Talk(){if(!c2Active())return false;const c=QS.c2;
   if(c===7){shopMenu();return true;}
   return false;}
 function payC2(){if(QS.c2>=7)return;QS.c2=7;QS.coins+=150;QS.xp=(QS.xp||0)+200;QS.items.golden=(QS.items.golden||0)+1;QS.items.key=(QS.items.key||0)+1;qsave();c2Sync();renderQHud();SFX.fanfare&&SFX.fanfare();chapterDone();}
-function chapterDone(){clearCard({no:3,title:'밤마다 움직이는 돌하르방',rows:[`✨ 경험치 +200 (Lv.${1+Math.floor(QS.xp/100)}) · 🪙 코인 +150`,'🍊 황금 감귤 ×1','🗝 현무암 열쇠 <small>→ 비밀 공간 안쪽 문과 보물함</small>'],
+function chapterDone(){clearCard({no:3,title:'밤마다 움직이는 돌하르방',rows:[`🪙 코인 +150`,'🍊 황금 감귤 ×1','🗝 현무암 열쇠 <small>→ 비밀 공간 안쪽 문과 보물함</small>'],
   next:'사라진 마을 물건 이야기!<br>할망에게 한 번 더 말을 걸면 제4장이 시작돼요!',btn:'👵 바로 이어서 듣기',go:goHalmang});}
 function warpFront(x,z,tx,tz){mgTransition('','',()=>{const[sx,sz]=openSpot(x,z,.8),fc=Math.atan2(tx-sx,tz-sz);player.position.set(sx,H(sx,sz),sz);floorY=H(sx,sz);jy=0;vy=0;window.__v.facing=fc;window.__v.yaw=fc+Math.PI;});}
 function buy(cost,fn,msg){if(QS.coins<cost){toast('🪙 코인이 부족해요',1800);return;}QS.coins-=cost;fn();qsave();SFX.accept&&SFX.accept();toast(msg,2200);}
@@ -2085,7 +2096,7 @@ function c2Guide(){if(!c2Active()||!C2.built)return undefined;const c=QS.c2;if(c
   if(c===5)return{key:'c2r',name:'비밀 공간',place:'북쪽 바위 문 안쪽',x:C2.D[0],z:C2.D[1]-4,radius:2.6};
   return null;}
 function c2Objective(){const c=QS.c2,H2='📜 제3장 · 밤마다 움직이는 돌하르방',n=a=>a.reduce((x,y)=>x+y,0);
-  if(c===0)return{head:H2,obj:'춘자 할망에게 말 걸기 → 제3장 시작',hint:'우물가의 노란 ! 표시',go:true};
+  if(c===0)return{head:H2,obj:'춘자 할망에게 말 걸기',hint:'우물가의 노란 ! 표시',go:true};
   if(c===1)return{head:H2,obj:`마을의 돌하르방 조사하기 (${n(QS.hr)}/3)`,hint:'광장 근처의 돌하르방 앞에서 상호작용',go:true};
   if(c===2)return{head:H2,obj:'움직이는 돌하르방을 들키지 않게 따라가기',hint:'초록 원을 따라가고, 👀 가 뜨면 멈추기',go:false};
   if(c===3)return{head:H2,obj:`돌하르방이 남긴 흔적 찾기 (${n(QS.cl)}/3)`,hint:'✨ 빛나는 돌을 살펴보세요',go:true};
@@ -2326,7 +2337,7 @@ const UX={inCh:false,autoCd:0,lastAuto:'',lastAutoT:0,goat:null};
 /* ---- 1·2: 가까이 가면 저절로 ---- */
 const AUTO_IDS=['q_spot','q_fp','q_goat','c2_hr','c2_cl','or_tree'];
 function uxBusy(){return GAME.phase!=='play'||QD.open||window.__frz||window.__mgActive||MG.state!=='hub'||(typeof menuOpen==='function'&&menuOpen())||(typeof qwOpen==='function'&&qwOpen())||(typeof panelG!=='undefined'&&panelG);}
-function chunjaHasNews(){if(QS.tut===4)return true;if(QS.tut<5)return false;const s=QS.stage;if(s===0||s===5)return true;try{if(orActive())return QS.ch2s===0;}catch(e){}try{if(c6Active())return QS.c6===0||QS.c6===3;if(c5Active())return QS.c5===0||QS.c5===4;if(c4Active())return QS.c4!==1;}catch(e){}try{if(c2Active()&&(QS.c2===0||QS.c2===6))return true;}catch(e){}return false;}
+function chunjaHasNews(){if(QS.tut===4)return true;if(QS.tut<5)return false;const s=QS.stage;if(s===0||s===5)return true;try{if(orActive())return QS.ch2s===0;}catch(e){}try{if(c7Active())return QS.c7<=1||QS.c7===5;if(c6Active())return QS.c6===0||QS.c6===3;if(c5Active())return QS.c5===0||QS.c5===4;if(c4Active())return QS.c4!==1;}catch(e){}try{if(c2Active()&&(QS.c2===0||QS.c2===6))return true;}catch(e){}return false;}
 function uxAuto(dt){UX.autoCd-=dt;if(uxBusy())return;
   const p=player.position,c=chunja.position,d=Math.hypot(p.x-c.x,p.z-c.z);
   if(d>5)UX.inCh=false;
@@ -2343,7 +2354,7 @@ const GACT=[['pet','🤚','쓰다듬기'],['hug','🤗','안아주기'],['play',
 gbB.innerHTML=GACT.map(([k,ic,t])=>`<button data-a="${k}" style="min-width:66px;min-height:52px;padding:4px 8px;border-radius:16px;border:2px solid #e8c27a;background:rgba(255,224,138,.92);color:#3a2410;font:800 12.5px Malgun Gothic,sans-serif;touch-action:manipulation;box-shadow:0 3px 0 #9a6a2a"><div style="font-size:20px;line-height:1.1">${ic}</div>${t}</button>`).join('');
 gbB.querySelectorAll('button').forEach(b=>{b.onclick=()=>{const gt=UX.goat;if(!gt)return;const keep=panelG;panelG=gt;try{doAct(b.dataset.a);}catch(e){}if(!keep){panelG=null;pbox.style.display='none';}b.blur();renderGbar(true);};b.onkeydown=e=>e.preventDefault();});
 function renderGbar(force){const gt=UX.goat;if(!gt)return;const hl=gt.hunger>75?'배고파요!':gt.hunger>45?'출출해요':'배불러요';
-  gbN.textContent=`🐐 ${gt.n} · ♥ ${Math.floor(gt.bond)} · ${hl}`;const fb=gbB.querySelector('[data-a="feed"]');if(fb)fb.lastChild.textContent=`먹이 ${F.feed}`;}
+  gbN.textContent=`🐐 ${gt.n} · ♥ ${Math.floor(gt.bond)} · ${hl}`;const fb=gbB.querySelector('[data-a="feed"]');if(fb)fb.lastChild.textContent=`먹이 ${foodTotal()}`;}
 function uxGoat(){let show=null;if(!uxBusy()){const n=near();if(n&&n[1]==='goat')show=n[3];}
   if(show!==UX.goat){UX.goat=show;}
   const on=!!show;gbar.style.display=on?'flex':'none';document.body.classList.toggle('gbar',on);if(on)renderGbar();}
@@ -2430,7 +2441,7 @@ function orSteps(){const s=QS.ch2s,done=!!QS.ch2done,on=orActive(),st=i=>done?'d
    {ch:2,t:'할아버지 감귤나무 수확',d:'나무를 흔들고, 떨어지는 감귤을 바구니에 받는다. 황금 감귤도 찾는다.',s:st(2),go:true,lockMsg:lk},
    {ch:2,t:'오래된 지도',d:'삼촌이 숨기고 있던 오래된 제주 지도를 받는다.',s:done?'done':on&&s>=3?'active':'lock',go:true,lockMsg:lk}];}
 function orObjective(){const s=QS.ch2s;
-  if(s===0)return{head:H2O,obj:'춘자 할망에게 다시 말 걸기 → 제2장 시작',hint:'할망 곁에 가면 저절로 이야기가 시작돼요',go:true};
+  if(s===0)return{head:H2O,obj:'춘자 할망에게 다시 말 걸기',hint:'할망 곁에 가면 저절로 이야기가 시작돼요',go:true};
   if(s===1)return{head:H2O,obj:'감귤밭 입구의 삼촌 만나기',hint:'삼촌 곁에 가면 저절로 이야기가 시작돼요',go:true};
   if(s===2)return{head:H2O,obj:'할아버지 감귤나무에서 감귤 받기',hint:'나무에 다가가면 시작돼요',go:true};
   return{head:H2O,obj:'감귤밭 삼촌에게 숨긴 것이 뭔지 듣기',hint:'',go:true};}
@@ -2485,7 +2496,7 @@ function orShowMap(after){const m=el('div','position:fixed;inset:0;z-index:60;di
   m.querySelector('#omx').onclick=()=>{m.remove();after&&after();};}
 /* ---- 보상 + 클리어 ---- */
 function payOr(){if(QS.ch2done)return;QS.ch2done=1;QS.ch2s=5;QS.coins+=200;QS.xp=(QS.xp||0)+150;QS.items.map=1;QS.items.myth=Math.max(2,(QS.items.myth||0)+1);QS.items.tang=(QS.items.tang||0)+12;qsave();renderQHud();SFX.fanfare&&SFX.fanfare();
-  clearCard({no:2,title:'감귤밭의 수상한 삼촌',rows:[`✨ 경험치 +150 (Lv.${1+Math.floor(QS.xp/100)}) · 🪙 코인 +200`,'🍊 황금 감귤 · 감귤 ×12 <small>→ 가게에서 팔거나 염소 간식으로</small>','🗺 오래된 지도 · 🧩 신화 조각 <small>→ 가방에서 보기</small>'],open:['할아버지 감귤나무에서 감귤 수확'],
+  clearCard({no:2,title:'감귤밭의 수상한 삼촌',rows:[`🪙 코인 +200`,'🍊 황금 감귤 · 감귤 ×12 <small>→ 가게에서 팔거나 염소 간식으로</small>','🗺 오래된 지도 · 🧩 신화 조각 <small>→ 가방에서 보기</small>'],open:['할아버지 감귤나무에서 감귤 수확'],
     next:'지도의 돌하르방 문양을 들고<br>춘자 할망에게 가면 제3장이 시작돼요!',btn:'👵 할망에게 가기',go:goHalmang});}
 /* ---- 1장 이후: 감귤 수확 ---- */
 function orHarvest(){const now=performance.now();if(now-OR.lastShake<20000){toast('🌳 잠시 뒤에 다시 흔들어 보세요',1600);return;}OR.lastShake=now;OR.shakeT=.8;const n=2+((Math.random()*3)|0);QS.items.tang=(QS.items.tang||0)+n;qsave();SFX.found&&SFX.found();toast(`🍊 감귤 ${n}개를 수확했어요! (가진 감귤 ${QS.items.tang}개)`,2200);}
@@ -2580,9 +2591,9 @@ window.__orc={ORC,ORCH,orchardStart,orcShake,orcWin};
 
 /* =====================================================================
    8단계 — 보상이 실제로 쓰이게: 춘자 할망 가게 · 염소 꾸미기 · 레벨 해금
-   - 할망 가게: 사료, 감귤 팔기, 꾸미기 아이템(레벨이 오르면 하나씩 열림)
+   - 할망 가게: 사료, 감귤 팔기, 꾸미기 아이템(코인만 있으면 구매)
    - 염소 곁의 「🎀 꾸미기」 버튼: 산 아이템을 씌우기/벗기기, 감귤 간식 주기
-   - 레벨이 오르면 축하 배너 + 새로 열린 가게 물건 안내
+   - 13단계: 레벨 제한 없앰, 먹이는 염소대장 아버님 상점(_dad.js)으로 옮김
    ===================================================================== */
 QS.acc=QS.acc||{};
 const ACC=[{k:'ribbon',ic:'🎀',n:'빨간 리본',lv:1,coin:80,d:'목에 묶는 리본'},
@@ -2591,19 +2602,20 @@ const ACC=[{k:'ribbon',ic:'🎀',n:'빨간 리본',lv:1,coin:80,d:'목에 묶는
   {k:'bell',ic:'🔔',n:'염소 방울',lv:4,coin:200,d:'걸을 때 딸랑딸랑'},
   {k:'glow',ic:'💎',n:'빛나는 목걸이',lv:6,coin:250,d:'돌요정들이 만든 목걸이'},
   {k:'flame',ic:'🔥',n:'불꽃 뿔 장식',craft:1,d:'돌돌이 제작소'},
-  {k:'shell',ic:'🐚',n:'조개 왕관',craft:1,d:'순덕 삼춘과 교환'}];
+  {k:'shell',ic:'🐚',n:'조개 왕관',craft:1,d:'순덕 삼춘과 교환'},
+  {k:'antler',ic:'🦌',n:'백록 뿔 장식',craft:1,d:'제7장 보상'}];
 const lvNow=()=>1+Math.floor((QS.xp||0)/100);
 /* ---- 가게 ---- */
-function openShop(){const lv=lvNow(),ch=[];
-  ch.push({label:'🌾 사료 사기 — 30코인 (먹이 +3)',run:()=>{buy(30,()=>{F.feed=Math.min(12,F.feed+3);},'🌾 먹이 +3');setTimeout(openShop,60);}});
+function openShop(){const ch=[];
+  ch.push({label:'🌾 염소 먹이는 염소대장 아버님께! (상점 바로 가기)',run:()=>setTimeout(goDad,60)});
   if(QS.items.tang>0)ch.push({label:`🍊 감귤 팔기 — ${QS.items.tang}개 × 5코인`,run:()=>{const n=QS.items.tang;QS.items.tang=0;QS.coins+=n*5;qsave();SFX.accept&&SFX.accept();toast(`🪙 감귤 ${n}개를 팔아 ${n*5}코인!`,2000);setTimeout(openShop,60);}});
   for(const a of ACC){if(QS.items[a.k]||a.craft)continue;
-    if(lv<a.lv){ch.push({label:`🔒 ${a.ic} ${a.n} — Lv.${a.lv}에 열려요`,run:()=>{toast(`✨ 퀘스트를 깨서 Lv.${a.lv}이 되면 살 수 있어요`,2200);setTimeout(openShop,60);}});continue;}
+    if(a.k==='glow'&&!(QS.c4>=3))continue;
     const price=a.gold?`🍊 황금 감귤 ${a.gold}개`:`${a.coin}코인`;
     ch.push({label:`${a.ic} ${a.n} — ${price}`,run:()=>{if(a.gold){if((QS.items.golden||0)<a.gold){toast('🍊 황금 감귤이 부족해요',1800);setTimeout(openShop,60);return;}QS.items.golden-=a.gold;QS.items[a.k]=1;qsave();SFX.fanfare&&SFX.fanfare();toast(`${a.ic} ${a.n}을(를) 얻었어요! 염소 곁에서 「🎀 꾸미기」`,2800);}
       else buy(a.coin,()=>{QS.items[a.k]=1;},`${a.ic} ${a.n}을(를) 샀어요! 염소 곁에서 「🎀 꾸미기」`);setTimeout(openShop,60);}});}
   ch.push({label:'그만 볼게요',run:()=>{}});
-  dialogue([{who:'halmang',text:`뭐 필요한 거 있수과? (🪙 ${QS.coins} · Lv.${lv})`,choices:ch}]);}
+  dialogue([{who:'halmang',text:`뭐 필요한 거 있수과? (🪙 ${QS.coins})`,choices:ch}]);}
 /* ---- 염소 꾸미기 (3D 장식) ---- */
 function accMesh(k){const g=new THREE.Group(),M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.6,...o});
   if(k==='ribbon'){const red=M(0xe0302a);for(const s of[-1,1]){const w=new THREE.Mesh(new THREE.ConeGeometry(.13,.24,10),red);w.rotation.z=s*Math.PI/2;w.position.set(s*.14,0,0);g.add(w);}g.add(new THREE.Mesh(new THREE.SphereGeometry(.07,10,8),red));const band=new THREE.Mesh(new THREE.TorusGeometry(.24,.035,6,20),red);band.rotation.x=Math.PI/2.4;band.position.set(0,.03,-.18);g.add(band);g.position.set(0,1.1,.68);}
@@ -2611,6 +2623,7 @@ function accMesh(k){const g=new THREE.Group(),M=(c,o={})=>new THREE.MeshStandard
   else if(k==='wreath'){const r=new THREE.Mesh(new THREE.TorusGeometry(.27,.045,8,24),M(0x4f9a3a));r.rotation.x=Math.PI/2;g.add(r);for(let i=0;i<9;i++){const a=i/9*Math.PI*2,f=new THREE.Mesh(new THREE.SphereGeometry(.06,8,6),M(0xffe14a,{emissive:0x553300,emissiveIntensity:.2}));f.position.set(Math.cos(a)*.27,.03,Math.sin(a)*.27);g.add(f);}g.position.set(0,1.62,.86);}
   else if(k==='bell'){const b=new THREE.Mesh(new THREE.SphereGeometry(.1,12,10),M(0xffc93a,{metalness:.7,roughness:.3}));g.add(b);const st=new THREE.Mesh(new THREE.TorusGeometry(.22,.03,6,20),M(0xb0301a));st.rotation.x=Math.PI/2.3;st.position.set(0,.12,-.14);g.add(st);g.position.set(0,.98,.74);}
   else if(k==='shell'){for(let i=0;i<5;i++){const s=makeShell([0x4fb8ff,0xff7ab8,0xffd24a,0x6fe08a,0xc79aff][i],.22),a=(i-2)*.5;s.position.set(Math.sin(a)*.27,0,Math.cos(a)*.27-.1);s.rotation.y=a;g.add(s);}g.position.set(0,1.6,.86);}
+  else if(k==='antler'){const m=M(0xfff4d8,{emissive:0xffd98a,emissiveIntensity:.5});for(const s of[-1,1]){const br=(x,y,rz,l,r)=>{const o=new THREE.Mesh(new THREE.CapsuleGeometry(r,l,4,8),m);o.position.set(s*x,y,0);o.rotation.z=-s*rz;g.add(o);};br(.2,.12,.6,.3,.035);br(.33,.38,.2,.3,.03);br(.22,.34,-.5,.16,.022);br(.44,.42,.9,.16,.022);}g.position.set(0,1.66,.74);}
   else if(k==='flame'){for(const s of[-1,1])for(let i=0;i<3;i++){const c=new THREE.Mesh(new THREE.ConeGeometry(.1-i*.02,.34-i*.06,8),new THREE.MeshBasicMaterial({color:[0xff4a1c,0xff9a2a,0xffe05a][i]}));c.position.set(s*.15,i*.1,i*.02);g.add(c);}g.position.set(0,1.92,.68);}
   else if(k==='glow'){for(let i=0;i<5;i++){const a=(i-2)*.38,c=new THREE.Mesh(new THREE.OctahedronGeometry(.085,0),new THREE.MeshBasicMaterial({color:[0x37e6ff,0xff4fc3,0xffc93a,0x5dff7a,0xa77bff][i]}));c.position.set(Math.sin(a)*.3,-Math.cos(a)*.1,Math.cos(a)*.12);g.add(c);}g.position.set(0,1.02,.72);}
   g.traverse(o=>{if(o.isMesh)o.castShadow=true;});return g;}
@@ -2626,12 +2639,9 @@ function goatDeco(gt){if(!gt)return;const own=ACC.filter(a=>QS.items[a.k]),ch=[]
 /* 염소 행동 버튼 줄에 「꾸미기」 추가 */
 {const b=document.createElement('button');b.dataset.a='deco';b.style.cssText=gbB.firstElementChild.style.cssText;b.innerHTML='<div style="font-size:20px;line-height:1.1">🎀</div>꾸미기';b.onclick=()=>{const gt=UX.goat;b.blur();if(gt)goatDeco(gt);};b.onkeydown=e=>e.preventDefault();gbB.appendChild(b);}
 /* ---- 가방: 이름 + 오래된 지도 보기 ---- */
-const ITEM_NAME={golden:'🍊 황금 감귤',key:'🗝 현무암 열쇠',myth:'🧩 신화 조각',map:'🗺 오래된 지도',tang:'🍊 감귤',ribbon:'🎀 빨간 리본',hat:'🍊 감귤 모자',wreath:'🌼 유채꽃 화관',bell:'🔔 염소 방울',glow:'💎 빛나는 목걸이',lamp:'🏮 감귤 등불',pebble:'💎 요정의 조약돌',lunch:'🍱 감귤 도시락',pick:'⛏️ 현무암 곡괭이',charm:'🛡 심장의 부적',lava:'🔥 용암석',boots:'🥾 바람 장화',flame:'🔥 불꽃 뿔 장식',rod:'🎣 낚싯대',fish:'🐟 물고기',shell:'🐚 조개 왕관'};
-/* ---- 레벨 업 알림 ---- */
-let _lvSeen=null;
-function shopTick(){if(GAME.phase!=='play')return;const lv=lvNow();if(_lvSeen===null){_lvSeen=QS.lvSeen||lv;}
-  if(lv>_lvSeen){_lvSeen=lv;QS.lvSeen=lv;qsave();const nw=ACC.filter(a=>a.lv===lv).map(a=>a.ic+' '+a.n).join(', ');
-    try{objBan.innerHTML=`<small>🎉 레벨 업!</small>Lv.${lv}${nw?`<div style="font-size:14px;margin-top:2px">할망 가게에 새 물건: ${nw}</div>`:''}`;objBan.classList.add('on');setTimeout(()=>objBan.classList.remove('on'),3400);}catch(e){}SFX.fanfare&&SFX.fanfare();}
+const ITEM_NAME={golden:'🍊 황금 감귤',key:'🗝 현무암 열쇠',myth:'🧩 신화 조각',map:'🗺 오래된 지도',tang:'🍊 감귤',ribbon:'🎀 빨간 리본',hat:'🍊 감귤 모자',wreath:'🌼 유채꽃 화관',bell:'🔔 염소 방울',glow:'💎 빛나는 목걸이',lamp:'🏮 감귤 등불',pebble:'💎 요정의 조약돌',lunch:'🍱 감귤 도시락',pick:'⛏️ 현무암 곡괭이',charm:'🛡 심장의 부적',lava:'🔥 용암석',boots:'🥾 바람 장화',flame:'🔥 불꽃 뿔 장식',rod:'🎣 낚싯대',fish:'🐟 물고기',shell:'🐚 조개 왕관',leaf:'🍃 아버님의 황칠나무 잎',antler:'🦌 백록 뿔 장식'};
+
+function shopTick(){if(GAME.phase!=='play')return;
   if(!shopTick._acc){shopTick._acc=1;setTimeout(accAll,500);}}
 window.__shop={openShop,goatDeco,accAll,accApply,ACC,lvNow};
 
@@ -2653,7 +2663,7 @@ function goHalmang(){if(MG.state!=='hub'||window.__frz)return;const[sx,sz]=openS
   mgTransition('','',()=>{player.position.set(sx,H(sx,sz),sz);floorY=H(sx,sz);jy=0;vy=0;window.__v.facing=fc;window.__v.yaw=fc+Math.PI;UX.inCh=true;},()=>setTimeout(()=>{if(!QD.open)talkChunja();},150));}
 /* ---- 목표 / 안내 ---- */
 function c4Objective(){const c=QS.c4;
-  if(c===0)return{head:H4,obj:'춘자 할망에게 말 걸기 → 제4장 시작',hint:'할망 곁에 가면 저절로 이야기가 시작돼요',go:true};
+  if(c===0)return{head:H4,obj:'춘자 할망에게 말 걸기',hint:'할망 곁에 가면 저절로 이야기가 시작돼요',go:true};
   if(c===1)return{head:H4,obj:'비밀 통로로 들어가 요정들 쫓아가기',hint:'북쪽 바위 문 안쪽',go:true};
   if(c===2)return{head:H4,obj:'춘자 할망에게 되찾은 물건 전하기',hint:'',go:true};
   return{head:'🎉 제4장까지 모두 완료!',obj:'다음 이야기: 제5장 용암동굴의 심장 (준비 중)',hint:'할망 가게 · 염소 꾸미기 · 비밀 통로에서 돌요정 다시 만나기',go:false};}
@@ -2675,14 +2685,14 @@ function c4Talk(){if(!c4Active())return false;const c=QS.c4;
       {who:'hero',text:'요정들이 훔친 게 아니었어요. 물건에 담긴 기억이 사라지지 않게 지켜 주고 있었대요.'},{who:'halmang',text:'…그랬구나. 고마운 아이들이네. 그런데 기억이 왜 사라지고 있을까?'},{who:'hero',text:'까망이 말로는, 용암동굴 깊은 곳에 있는 "제주의 심장"이 약해지고 있대요.'},{who:'halmang',text:'제주의 심장이라… 큰일이구나. 우선 이걸 받고 푹 쉬거라, 아가.'}],payC4);return true;}
   return false;}
 function payC4(){if(QS.c4>=3)return;QS.c4=3;QS.coins+=250;QS.xp=(QS.xp||0)+250;QS.items.pebble=1;qsave();renderQHud();SFX.fanfare();
-  clearCard({no:4,title:'현무암 요정들의 소동',rows:[`✨ 경험치 +250 (Lv.${1+Math.floor(QS.xp/100)})`,'🪙 코인 +250','🏮 감귤 등불 · 「번쩍!」 기술','💎 요정의 조약돌 <small>→ 까망이의 우정 선물</small>'],
-    open:['할망 가게에 새 물건 「💎 빛나는 목걸이」 (Lv.6)','비밀 통로에서 돌요정과 다시 놀기 (코인 60)'],next:'약해지는 「제주의 심장」!<br>할망에게 한 번 더 말을 걸면 제5장이 시작돼요!',btn:'👵 바로 이어서 듣기',go:goHalmang});}
+  clearCard({no:4,title:'현무암 요정들의 소동',rows:['🪙 코인 +250','🏮 감귤 등불 · 「번쩍!」 기술','💎 요정의 조약돌 <small>→ 까망이의 우정 선물</small>'],
+    open:['할망 가게에 새 물건 「💎 빛나는 목걸이」','비밀 통로에서 돌요정과 다시 놀기 (코인 60)'],next:'약해지는 「제주의 심장」!<br>할망에게 한 번 더 말을 걸면 제5장이 시작돼요!',btn:'👵 바로 이어서 듣기',go:goHalmang});}
 /* ---- 장 클리어 카드 (공통) : 다음에 할 일을 크게, 버튼 하나로 바로 이동 ---- */
 function clearCard(o){const m=el('div','position:fixed;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;background:radial-gradient(rgba(255,190,90,.35),rgba(15,10,28,.93));opacity:0;transition:opacity .5s');m.className='clearCard';
   m.innerHTML=`<div class="ccBox"><div class="ccA"><div style="font-size:13px;color:#b5651d;font-weight:800">🏆 제${o.no}장 완료!</div><div style="font-size:21px;font-weight:800;margin:0 0 6px;line-height:1.25">${o.title}</div>
    <div style="text-align:left;background:#fbe6b0;border-radius:14px;padding:7px 12px">${o.rows.join('<br>')}</div>
    ${o.open?`<div style="margin:6px 4px 0;text-align:left;font-size:13px"><b style="color:#2e7d32">🔓 새로 열린 것</b><br>${o.open.map(x=>'· '+x).join('<br>')}</div>`:''}</div>
-   <div class="ccB"><div style="background:#d2302a;color:#fff;border-radius:14px;padding:8px 12px;font-weight:800;font-size:15.5px">👉 다음 할 일<br>${o.next}</div>
+   <div class="ccB"><div style="background:#d2302a;color:#fff;border-radius:14px;padding:8px 12px;font-weight:800;font-size:15.5px">👉 다음 할 일<br>${o.next}</div><div style="margin-top:6px;font-size:12.5px;color:#7a5a30">🛒 모은 코인은 「염소대장 아버님 상점」에서 쓸 수 있어요</div>
    <button class="ccGo" style="margin-top:10px;width:100%;min-height:50px;border:0;border-radius:16px;background:#e0641a;color:#fff;font:800 17px Malgun Gothic,sans-serif;cursor:pointer">${o.btn}</button>
    ${o.go?'<button class="ccNo" style="margin-top:4px;min-height:40px;border:0;background:none;color:#7a5a30;font:700 14px Malgun Gothic,sans-serif;text-decoration:underline;cursor:pointer">나중에 할게요</button>':''}</div></div>`;
   document.body.appendChild(m);requestAnimationFrame(()=>m.style.opacity='1');
@@ -2692,7 +2702,7 @@ function clearCard(o){const m=el('div','position:fixed;inset:0;z-index:55;displa
 body.mg #toast{top:calc(92px + env(safe-area-inset-top))!important}`;document.head.appendChild(st);}
 /* ---- 다음 장을 아직 시작하지 않았으면 할망에게 가라고 가끔 다시 알려 줌 ---- */
 let _nudgeT=8;
-function nudgeTick(dt){let n=0;if(orActive()&&QS.ch2s===0)n=2;else if(!orActive()&&c2Active()&&QS.c2===0)n=3;else if(c4Active()&&QS.c4===0)n=4;else if(c5Active()&&QS.c5===0)n=5;else if(c6Active()&&QS.c6===0)n=6;
+function nudgeTick(dt){let n=0;if(orActive()&&QS.ch2s===0)n=2;else if(!orActive()&&c2Active()&&QS.c2===0)n=3;else if(c4Active()&&QS.c4===0)n=4;else if(c5Active()&&QS.c5===0)n=5;else if(c6Active()&&QS.c6===0)n=6;else if(c7Active()&&QS.c7===0)n=7;
   if(!n||uxBusy()||document.querySelector('.clearCard')){_nudgeT=Math.max(_nudgeT,4);return;}
   if(Math.hypot(player.position.x-CH_POS[0],player.position.z-CH_POS[1])<6)return;
   _nudgeT-=dt;if(_nudgeT>0)return;_nudgeT=30;
@@ -2812,7 +2822,7 @@ function baChunks(dt,t){const p=player.position;
 function baThrow(){if(!BA.on||BA.ph!==2||BA.over||QD.open||BA.tcd>performance.now())return;if(!BA.am){toast('🪨 돌이 없어요! 바닥의 현무암 덩어리를 주워요',1200);BA.tcd=performance.now()+500;return;}BA.tcd=performance.now()+260;BA.am--;const p=player.position,B=BA.boss;window.__v.facing=Math.atan2(B.x-p.x,B.z-p.z);
   const m=new THREE.Mesh(new THREE.DodecahedronGeometry(.32,0),new THREE.MeshStandardMaterial({color:0x8a8496,emissive:0x7fd8ff,emissiveIntensity:.8,flatShading:true}));m.position.set(p.x,p.y+1.6,p.z);scene.add(m);BA.sh.push({m,l:2.5});SFX.talk();}
 /* 떠오르는 숫자 */
-function baPop(tx,x,z,big){const c=document.createElement('canvas');c.width=128;c.height=64;const k=c.getContext('2d');k.font='900 46px Malgun Gothic,sans-serif';k.textAlign='center';k.lineWidth=8;k.strokeStyle='#2a0a14';k.strokeText(tx,64,48);k.fillStyle=big?'#ffe14a':'#fff';k.fillText(tx,64,48);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false,fog:false}));s.scale.set(big?3.4:2.4,big?1.7:1.2,1);s.renderOrder=45;s.position.set(x+(Math.random()-.5)*1.5,3.8,z);scene.add(s);let n=0;const iv=setInterval(()=>{s.position.y+=.09;s.material.opacity=1-n/14;if(++n>14){clearInterval(iv);scene.remove(s);s.material.map.dispose();}},45);}
+function baPop(tx,x,z,big,y){const c=document.createElement('canvas');c.width=128;c.height=64;const k=c.getContext('2d');k.font='900 46px Malgun Gothic,sans-serif';k.textAlign='center';k.lineWidth=8;k.strokeStyle='#2a0a14';k.strokeText(tx,64,48);k.fillStyle=big?'#ffe14a':'#fff';k.fillText(tx,64,48);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false,fog:false}));s.scale.set(big?3.4:2.4,big?1.7:1.2,1);s.renderOrder=45;s.position.set(x+(Math.random()-.5)*1.5,y||3.8,z);scene.add(s);let n=0;const iv=setInterval(()=>{s.position.y+=.09;s.material.opacity=1-n/14;if(++n>14){clearInterval(iv);scene.remove(s);s.material.map.dispose();}},45);}
 renderer.domElement.addEventListener('pointerdown',()=>{if(BA.on&&BA.ph===2)baThrow();});
 function baBoss(){BA.ph=2;BA.hp=lvMax();BA.inv=2;BA.cd=0;for(const f of BA.f)f.sleep=9999;
   const cx=BA_C[0],cz=BA_C[1],g=makeFairy(0xff5ad0,1.6);const cr=new THREE.Mesh(new THREE.CylinderGeometry(.85,.7,.6,7,1,true),new THREE.MeshBasicMaterial({color:0xffd23a,side:THREE.DoubleSide,fog:false}));cr.position.y=1.65;g.add(cr);scene.add(g,g.halo);
@@ -2821,7 +2831,7 @@ function baBoss(){BA.ph=2;BA.hp=lvMax();BA.inv=2;BA.cd=0;for(const f of BA.f)f.s
   const far=player.position.z<cz;BA.boss={g,line,star,x:cx,z:cz+(far?9:-9),st:'aim',t:2,a:0,hp:100};BA.am=Math.max(6,BA.am);g.position.set(cx,1.6,BA.boss.z);
   dialogue([{who:'kkamang',text:'"멈춰! 그 물건들은 못 가져가! 나는 돌요정 대장 까망이다!"'},{who:'goat',text:'"온다게! 모아 둔 현무암 덩어리를 던지라게! 「던지기」 버튼을 클릭 클릭! 빨간 길이 보이면 옆으로 피하고!"'}]);}
 function baWin(){if(BA.over)return;BA.over=true;const B=BA.boss;B.line.visible=false;SFX.fanfare();
-  if(BA.replay){toast('🎉 까망이: "졌다 졌어! 또 놀러 와!"',2200);setTimeout(()=>baLeave(()=>{QS.coins+=60;QS.xp+=30;qsave();renderQHud();toast('🪙 코인 +60 · ✨ 경험치 +30',2400);}),1400);return;}
+  if(BA.replay){toast('🎉 까망이: "졌다 졌어! 또 놀러 와!"',2200);setTimeout(()=>baLeave(()=>{QS.coins+=60;QS.xp+=30;qsave();renderQHud();toast('🪙 코인 +60',2400);}),1400);return;}
   setTimeout(()=>dialogue([{who:'kkamang',text:'"으으… 그만, 그만! 아야야, 돌 좀 그만 던져! 제발 그 물건들을 가져가지 마…"'},{who:'hero',text:'왜 마을 사람들 물건을 훔쳤어?'},{who:'kkamang',text:'"훔친 게 아니야! 요즘 물건에 담긴 기억이 자꾸 사라져. 그래서 우리가 품고 지키고 있었어."'},
     {who:'narr',text:'(까망이가 비녀를 살며시 쥐자, 젊은 날의 할망이 환하게 웃는 모습이 빛 속에 떠올랐다.)'},{who:'hero',text:'…도둑이 아니라, 기억을 지켜 주고 있었구나. 오해해서 미안해.'},{who:'goat',text:'"나도… 기억을 잃어버렸다게. 까망아, 내 기억도 본 적 있냐게?"'},
     {who:'kkamang',text:'"어? 너는… 설마. …아니야. 용암동굴 깊은 곳, 제주의 심장이 약해지고 있어. 그래서 기억이 사라지는 거야. 답은 거기 있을 거야."'},{who:'kkamang',text:'"이 물건들은 돌려줄게. 주인 손에 있어야 기억도 오래 가니까. 자, 이건 친구라는 표시야!"'}],
@@ -2832,6 +2842,32 @@ function hubBack(){window.__mgBlocked=null;window.__mgFloor=undefined;window.__m
 function basaltStart(replay){if(MG.state!=='hub')return;MG.state='starting';BA.replay=!!replay;
   mgTransition('💎 돌요정의 밤','캄캄한 돌의 방… 등불을 켜고 들어가요',()=>{window.__mgActive=true;hubHud(false);mgBox.style.display='block';mgHint.style.display='block';MG.state='play';MG.active=BASALT;BASALT.enter(MGAPI);},null);}
 window.__ba={BA,baBoss,BASALT,basaltStart,baFlash,baHit,c4Objective,c4Guide,goHalmang,clearCard};
+
+/* =====================================================================
+   던지기 공통 부품 (13단계) — 5장 현무암 수호자, 7장 백록이 함께 씀
+   twStart({center:[x,z],inside(x,z),floor(z),kind:'rock'|'flower',max,ammo,target()->{x,y,z,dbl}|null,hit(dm)}) → 매 프레임 twTick(dt,t) → twStop()
+   바닥의 덩어리를 밟으면 +3, twThrow() 로 던지면 자동으로 날아감 (기본 5, 약점일 때 10)
+   ===================================================================== */
+const TW={on:false,ch:[],sh:[],am:0};
+function twMesh(kind,big){const g=new THREE.Group(),fl=kind==='flower',L=big?[[0,0,0,.34]]:[[-.18,.2,0,.27],[.2,.18,.1,.24],[0,.42,-.05,.22]];
+  for(const[x,y,z,r]of L){if(fl){for(let i=0;i<5;i++){const a=i*1.2566,o=new THREE.Mesh(new THREE.SphereGeometry(r*.5,10,8),new THREE.MeshStandardMaterial({color:0xffdf2a,emissive:0xffb800,emissiveIntensity:big?.9:.55,roughness:.6}));o.position.set(x+Math.cos(a)*r*.55,y+Math.sin(a)*r*.55,z);g.add(o);}const c=new THREE.Mesh(new THREE.SphereGeometry(r*.32,8,6),new THREE.MeshBasicMaterial({color:0xfff7d0,fog:false}));c.position.set(x,y,z+r*.3);g.add(c);}
+    else{const o=new THREE.Mesh(new THREE.DodecahedronGeometry(r,0),new THREE.MeshStandardMaterial({color:0x8a8496,emissive:0x7fd8ff,emissiveIntensity:big?.8:.4,roughness:.6,flatShading:true}));o.position.set(x,y,z);g.add(o);}}
+  return g;}
+function twStart(o){twStop();TW.o=o;TW.on=true;TW.am=o.ammo||6;TW.t=0;TW.cd=0;for(let i=0;i<4;i++)twSpawn();}
+function twSpawn(){const o=TW.o,[cx,cz]=o.center;for(let k=0;k<24;k++){const a=Math.random()*6.283,r=3+Math.random()*(o.r-4),x=cx+Math.cos(a)*r,z=cz+Math.sin(a)*r;if(!o.inside(x,z)||TW.ch.some(q=>Math.hypot(x-q.x,z-q.z)<3)||(Math.hypot(x-player.position.x,z-player.position.z)<2.5&&k<20))continue;
+  const g=twMesh(o.kind);const h=new THREE.Mesh(new THREE.RingGeometry(.6,.82,24).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:o.kind==='flower'?0xfff08a:0x9fe8ff,transparent:true,opacity:.85,depthWrite:false,fog:false}));h.position.y=.09;g.add(h);g.position.set(x,o.floor?o.floor(z):0,z);scene.add(g);TW.ch.push({g,x,z});return;}}
+function twTick(dt,t){if(!TW.on)return;const o=TW.o,p=player.position,nm=o.kind==='flower'?'🌼 빛나는 유채꽃':'🪨 현무암';
+  for(const c of TW.ch.slice()){c.g.rotation.y+=dt;if(Math.hypot(p.x-c.x,p.z-c.z)<1.45){scene.remove(c.g);TW.ch.splice(TW.ch.indexOf(c),1);TW.am=Math.min(30,TW.am+3);SFX.found();toast(`${nm} +3 (${TW.am}개)`,900);}}
+  TW.t-=dt;if(TW.t<=0){TW.t=1.1;if(TW.ch.length<(o.max||7))twSpawn();}
+  const q=o.target();for(const s of TW.sh.slice()){s.l-=dt;let d=9;if(q){const dx=q.x-s.m.position.x,dy=q.y-s.m.position.y,dz=q.z-s.m.position.z;d=Math.hypot(dx,dy,dz)||1;const v=Math.min(1,26*dt/d);s.m.position.x+=dx*v;s.m.position.y+=dy*v;s.m.position.z+=dz*v;}s.m.rotation.x+=dt*14;
+    if(!q||d<1.7||s.l<=0){scene.remove(s.m);TW.sh.splice(TW.sh.indexOf(s),1);if(q&&s.l>0){const dm=q.dbl?10:5;baPop('-'+dm,q.x,q.z,q.dbl,q.y+2.2);SFX.ding();o.hit(dm);if(!TW.on)return;}}}}
+function twThrow(){if(!TW.on||QD.open||TW.cd>performance.now())return;const q=TW.o.target();if(!q)return;if(!TW.am){toast(TW.o.kind==='flower'?'🌼 꽃이 없어요! 바닥에서 빛나는 유채꽃을 주워요':'🪨 돌이 없어요! 바닥에서 빛나는 현무암을 주워요',1300);TW.cd=performance.now()+500;return;}
+  TW.cd=performance.now()+260;TW.am--;const p=player.position;window.__v.facing=Math.atan2(q.x-p.x,q.z-p.z);const m=twMesh(TW.o.kind,true);m.position.set(p.x,p.y+1.6,p.z);scene.add(m);TW.sh.push({m,l:2.5});SFX.talk();}
+function twStop(){for(const c of TW.ch)scene.remove(c.g);for(const s of TW.sh)scene.remove(s.m);TW.ch=[];TW.sh=[];TW.on=false;}
+function twNear(){const p=player.position;return TW.ch.slice().sort((a,b)=>Math.hypot(a.x-p.x,a.z-p.z)-Math.hypot(b.x-p.x,b.z-p.z))[0];}
+const hpBar=(name,hp)=>`<div style="font-weight:800;color:#ffd35a;font-size:15px">${name} <span style="color:#fff">${Math.max(0,hp)}</span></div><div style="height:12px;width:190px;max-width:100%;margin:2px auto;border:2px solid #fff;border-radius:8px;background:#3a1020;overflow:hidden;box-sizing:border-box"><div style="height:100%;width:${Math.max(0,hp)}%;background:linear-gradient(90deg,#ff4a6a,#ffb03a)"></div></div>`;
+renderer.domElement.addEventListener('pointerdown',()=>{if(TW.on)twThrow();});
+window.__tw={TW,twThrow,twNear};
 
 /* =====================================================================
    제5장 · 용암동굴의 심장 (11단계)
@@ -2846,7 +2882,7 @@ function c5On(){return c4On()&&QS.c4>=3;}
 function c5Active(){return c5On()&&QS.c5<5;}
 const V5={built:false};
 function c5Objective(){const c=QS.c5;
-  if(c===0)return{head:H5,obj:'춘자 할망에게 말 걸기 → 제5장 시작',hint:'',go:true};
+  if(c===0)return{head:H5,obj:'춘자 할망에게 말 걸기',hint:'',go:true};
   if(c===1)return{head:H5,obj:'감귤밭 삼촌에게 도시락 부탁하기',hint:'',go:true};
   if(c===2)return{head:H5,obj:'마을 돌하르방 「돌돌이」에게 길 물어보기',hint:'',go:true};
   if(c===3)return{head:H5,obj:'비밀 통로 앞의 까망이와 용암동굴로 가기',hint:'',go:true};
@@ -2896,7 +2932,7 @@ function c5Kka(){SFX.talk();const c=QS.c5;
   if(c>=5){dialogue([{who:'kkamang',text:'"심심한데 용암 방울들이랑 한판 할래? 용암석도 주울 수 있어!"',choices:[{label:'🌋 용암동굴 다시 가기 (용암석 +3 · 코인 80)',run:()=>lavaStart(true)},{label:'다음에 할게',run:()=>{}}]}]);return;}
   dialogue([{who:'kkamang',text:c===4?'"심장 소리 들려? 쿵! 쿵! 아주 힘차! 고마워!"':'"용암동굴은 위험해. 할망이 하라는 준비부터 하고 와!"'}]);}
 function payC5(){if(QS.c5>=5)return;QS.c5=5;QS.c5cp=0;QS.coins+=300;QS.xp=(QS.xp||0)+300;QS.items.charm=1;QS.items.lava=(QS.items.lava||0)+6;QS.items.myth=(QS.items.myth||0)+1;delete QS.items.lunch;qsave();renderQHud();SFX.fanfare();
-  clearCard({no:5,title:'용암동굴의 심장',rows:[`✨ 경험치 +300 (Lv.${1+Math.floor(QS.xp/100)}) · 🪙 코인 +300`,'🛡 희귀 장비 「심장의 부적」 <small>→ 모험할 때 하트 +2</small>','🔥 용암석 ×6 <small>→ 돌돌이에게 가져가면 제작</small>','🧩 신화 조각'],open:['광장 돌돌이의 제작소 (용암석으로 🥾 바람 장화 · 🔥 불꽃 뿔 장식)','용암동굴 다시 가기 (까망이에게 말 걸기)'],
+  clearCard({no:5,title:'용암동굴의 심장',rows:[`🪙 코인 +300`,'🛡 희귀 장비 「심장의 부적」 <small>→ 모험할 때 하트 +2</small>','🔥 용암석 ×6 <small>→ 돌돌이에게 가져가면 제작</small>','🧩 신화 조각'],open:['광장 돌돌이의 제작소 (용암석으로 🥾 바람 장화 · 🔥 불꽃 뿔 장식)','용암동굴 다시 가기 (까망이에게 말 걸기)'],
     next:'순덕 삼춘의 신기한 조개 이야기!<br>할망에게 한 번 더 말을 걸면 제6장이 시작돼요!',btn:'👵 바로 이어서 듣기',go:goHalmang});}
 /* ---- 돌돌이 제작소 ---- */
 function craftMenu(){const n=QS.items.lava||0,ch=[],mk=(k,c,l,msg)=>{if(QS.items[k])return;ch.push({label:`${l} — 용암석 ${c}개`,run:()=>{if((QS.items.lava||0)<c)toast('🔥 용암석이 부족해요 (까망이와 용암동굴에서 얻어요)',2200);else{QS.items.lava-=c;QS.items[k]=1;qsave();SFX.fanfare();toast(msg,2800);}setTimeout(craftMenu,60);}});};
@@ -2984,15 +3020,16 @@ const LAVA={id:'lava',title:'용암동굴의 심장',icon:'🌋',
     else if(!LV.gate[1].open){if(LV.cp<2)lvCp(2);hud=`🗿 벽화 순서대로 발판 밟기 ${LV.seq}/4`;hint=LV.bad>1?'순서: '+LV_RUNE.map(r=>r[0]).join(' ▶ '):'바닥 벽화를 봐요: 섬이 태어난 순서대로 밟아요!';if(LV.bad>1)tg=[LV.rune[LV.seq].x,LV.rune[LV.seq].z];
       LV.rune.forEach((r,i)=>{const on=Math.hypot(p.x-r.x,p.z-r.z)<1.35&&jy<.2;r.s.position.y=1.3+Math.sin(t*3+i)*.1;if(on&&!r.in){if(i===LV.seq){LV.seq++;SFX.found();r.p.material.emissive.setHex(0x5dff8a);r.p.material.emissiveIntensity=1.2;if(LV.seq>=4){lvOpen(1);toast('✨ 문이 열렸다!',1800);}}else if(i>LV.seq){LV.seq=0;LV.bad++;SFX.meh();toast('순서가 달라요. 처음부터 다시!',1500);LV.rune.forEach(q=>{q.p.material.emissive.setHex(0x37a6ff);q.p.material.emissiveIntensity=.15;});}}r.in=on;});}
     else if(!LV.boss){tg=[cx,cz-90];hud='🌋 가장 깊은 곳으로';hint='열린 문을 지나 심장 소리를 따라가요';if(lz<-79&&LV.cp<3)lvCp(3);if(lz<-86)lvBoss();}
-    else{const B=LV.boss,dx=p.x-B.x,dz=p.z-B.z,d=Math.hypot(dx,dz)||1;B.t-=dt;hud=`🗿 현무암 수호자 ${'💠'.repeat(6-B.hits)}`;let arm=0;
-      if(B.st==='walk'){if(d>3.4){const nx=B.x+dx/d*2.6*dt,nz=B.z+dz/d*2.6*dt;if(Math.hypot(nx-cx,nz-cz+97)<11){B.x=nx;B.z=nz;}}B.g.rotation.y=Math.atan2(dx,dz);arm=Math.sin(t*5)*.3;hint='수호자가 팔을 들면 멀리 떨어져요!';if(B.t<=0){B.st='warn';B.t=1.5;}}
-      else if(B.st==='warn'){arm=-2.6;hint='🔴 빨간 원 밖으로 도망가요!';B.ring.visible=true;B.ring.position.set(B.x,.09,B.z);B.ring.material.opacity=.3+.25*Math.sin(t*14);if(B.t<=0){B.ring.visible=false;B.st='open';B.t=5.5;B.n=0;SFX.meh();if(d<6&&jy<.6)lvHurt('💥 쿵! 빨간 원 밖으로 피해요');toast('💠 가슴의 돌이 빛난다! 지금 「치기」!',1700);}}
-      else{arm=.9;hint='💠 지금이에요! 다가가서 「⛏️ 치기」!';tg=[B.x,B.z];if(B.t<=0||B.n>=2){B.st='walk';B.t=2.2;}}
+    else{const B=LV.boss,dx=p.x-B.x,dz=p.z-B.z,d=Math.hypot(dx,dz)||1;B.t-=dt;hud='';let arm=0;twTick(dt,t);if(LV.over)return;
+      if(B.st==='walk'){if(d>3.4){const nx=B.x+dx/d*2.6*dt,nz=B.z+dz/d*2.6*dt;if(Math.hypot(nx-cx,nz-cz+97)<11){B.x=nx;B.z=nz;}}B.g.rotation.y=Math.atan2(dx,dz);arm=Math.sin(t*5)*.3;hint=TW.am?'🪨 던지기 버튼이나 화면을 클릭 클릭!':'🪨 화살표를 따라가 현무암을 주워요!';if(B.t<=0){B.st='warn';B.t=1.5;}}
+      else if(B.st==='warn'){arm=-2.6;hint='🔴 빨간 원 밖으로 도망가요!';B.ring.visible=true;B.ring.position.set(B.x,.09,B.z);B.ring.material.opacity=.3+.25*Math.sin(t*14);if(B.t<=0){B.ring.visible=false;B.st='open';B.t=5.5;B.n=0;SFX.meh();if(d<6&&jy<.6)lvHurt('💥 쿵! 빨간 원 밖으로 피해요');toast('💠 가슴의 돌이 빛난다! 지금 던지면 두 배!',1700);}}
+      else{arm=.9;hint='💠 지금 던지면 두 배! 클릭 클릭!';if(B.t<=0){B.st='walk';B.t=2.2;}}
       for(const a of[B.g.aL,B.g.aR])a.rotation.x+=(arm-a.rotation.x)*Math.min(1,dt*8);B.g.position.set(B.x,B.st==='open'?-.5:Math.abs(Math.sin(t*4))*.08,B.z);B.g.core.material.color.setHex(B.st==='open'?0x7df0ff:0x8a4a20);B.g.core.scale.setScalar(B.st==='open'?1.35+Math.sin(t*9)*.2:.8);
       if(Math.hypot(p.x-B.x,p.z-B.z)<2.1){const a=Math.atan2(dx,dz);const nx=B.x+Math.sin(a)*2.2,nz=B.z+Math.cos(a)*2.2;if(lvIn(nx-cx,nz-cz)){p.x=nx;p.z=nz;}}}
+    if(LV.boss){LV.pick.visible=false;if(!TW.am){const c=twNear();if(c)tg=[c.x,c.z];}const k=`🪨 ${TW.am}<br>던지기`;if(LV.bk!==k){LV.bk=k;lvBtn.querySelector('#lvB').innerHTML=k;}}
     LV.ar.visible=!!tg;if(tg){const a=Math.atan2(tg[0]-p.x,tg[1]-p.z);LV.ar.position.set(p.x+Math.sin(a)*1.8,.13,p.z+Math.cos(a)*1.8);LV.ar.rotation.y=a+Math.PI;}
-    api.hud(`<div style="font-weight:800;color:#ffd35a;font-size:15px">${hud}</div><div>${'❤️'.repeat(Math.max(0,LV.hp))}${'🖤'.repeat(Math.max(0,lvMax()-LV.hp))}${LV.lunch?' 🍱':''}</div>`);api.hint(hint);},
-  exit(){LV.on=false;player.visible=true;lvBtn.style.display='none';CLK.hour=LV.hour0;for(const m of LV.mob)scene.remove(m.g);for(const r of LV.rk)scene.remove(r.m,r.s);for(const o of LV.ex)scene.remove(o);if(LV.boss)scene.remove(LV.boss.g,LV.boss.ring);if(LV.G){scene.remove(LV.G);LV.G.traverse(o=>{if(o.geometry)o.geometry.dispose();});}LV.tex&&LV.tex.dispose();LV.G=null;LV.mob=[];LV.rk=[];LV.ex=[];LV.boss=null;LV.live=false;}};
+    api.hud(`${LV.boss?hpBar('🗿 현무암 수호자',LV.boss.hp):`<div style="font-weight:800;color:#ffd35a;font-size:15px">${hud}</div>`}<div>${'❤️'.repeat(Math.max(0,LV.hp))}${'🖤'.repeat(Math.max(0,lvMax()-LV.hp))}${LV.lunch?' 🍱':''}</div>`);api.hint(hint);},
+  exit(){LV.on=false;twStop();LV.bk='';lvBtn.querySelector('#lvB').innerHTML='⛏️<br>치기';player.visible=true;lvBtn.style.display='none';CLK.hour=LV.hour0;for(const m of LV.mob)scene.remove(m.g);for(const r of LV.rk)scene.remove(r.m,r.s);for(const o of LV.ex)scene.remove(o);if(LV.boss)scene.remove(LV.boss.g,LV.boss.ring);if(LV.G){scene.remove(LV.G);LV.G.traverse(o=>{if(o.geometry)o.geometry.dispose();});}LV.tex&&LV.tex.dispose();LV.G=null;LV.mob=[];LV.rk=[];LV.ex=[];LV.boss=null;LV.live=false;}};
 function lvMob(x,z){const g=makeBlob();g.position.set(x,0,z);scene.add(g);LV.mob.push({g,x,z,hp:2,hit:0,kb:0,kx:0,kz:0,s:x*3+z});}
 function lvRock(x,z){if(!lvIn(x-LV_C[0],z-LV_C[1])||LV.rk.length>7)return;const m=new THREE.Mesh(new THREE.DodecahedronGeometry(.75,0),new THREE.MeshStandardMaterial({color:0x4a3a40,emissive:0x8a2a00,emissiveIntensity:.5,flatShading:true}));m.position.set(x,17,z);const s=new THREE.Mesh(new THREE.CircleGeometry(1.45,28).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xff2020,transparent:true,opacity:.3,depthWrite:false,fog:false}));s.position.set(x,.1,z);scene.add(m,s);LV.rk.push({m,s,x,z,t:1.3});}
 function lvOpen(i,q){const g=LV.gate[i];if(g.open)return;g.open=true;if(q)g.g.position.y=-6;else SFX.fanfare();}
@@ -3006,15 +3043,14 @@ const lvBtn=el('div','position:fixed;right:calc(170px + env(safe-area-inset-righ
 lvBtn.innerHTML='<button id="lvB" style="width:84px;height:84px;border-radius:50%;border:3px solid #fff3cf;background:radial-gradient(#ffd08a,#d2502a);color:#3a1408;font:800 17px/1.25 Malgun Gothic,sans-serif;box-shadow:0 0 22px rgba(255,110,40,.8);touch-action:manipulation;padding:0">⛏️<br>치기</button>';
 {const st=document.createElement('style');st.textContent='html.port body.touch #lvBtn{right:18px!important;bottom:calc(var(--js) * 1.12 + 112px + env(safe-area-inset-bottom))!important}';document.head.appendChild(st);const b=lvBtn.querySelector('#lvB');b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();lvHit();});b.addEventListener('click',e=>{e.stopPropagation();if(!e.detail)lvHit();});}
 addEventListener('keydown',e=>{if(LV.on&&(e.key==='e'||e.key==='E')&&!e.repeat&&!QD.open)lvHit();});
-function lvHit(){if(!LV.on||LV.over||QD.open||LV.cd>0)return;LV.cd=.38;LV.sw=.28;const p=player.position;let hit=false;
+function lvHit(){if(LV.on&&LV.boss){twThrow();return;}if(!LV.on||LV.over||QD.open||LV.cd>0)return;LV.cd=.38;LV.sw=.28;const p=player.position;let hit=false;
   const m=LV.mob.filter(m=>m.hit<=0).map(m=>[Math.hypot(m.x-p.x,m.z-p.z),m]).filter(a=>a[0]<3.2).sort((a,b)=>a[0]-b[0])[0];
   if(m){hit=true;const o=m[1],d=m[0]||1;o.hp--;o.hit=.3;o.kb=.28;o.kx=(p.x-o.x)/d;o.kz=(p.z-o.z)/d;window.__v.facing=Math.atan2(o.x-p.x,o.z-p.z);SFX.found();if(o.hp<=0){scene.remove(o.g);LV.mob.splice(LV.mob.indexOf(o),1);LV.kill++;toast(`🪨 식었다! (${LV.kill}/5)`,900);if(!LV.mob.length){lvOpen(0);lvCp(1);LV.hp=lvMax();toast('🚪 길이 열렸다!',1800);}}}
-  const B=LV.boss;if(B&&Math.hypot(B.x-p.x,B.z-p.z)<4.4){hit=true;if(B.st==='open'&&B.n<2){B.n++;B.hits++;SFX.ding();if(B.hits>=6)lvWin();else toast('💥 통했다!',700);}else if(B.st!=='open')toast('단단해요! 가슴이 빛날 때 쳐요',900);}
   if(!hit)SFX.talk();}
-function lvBoss(){const[cx,cz]=LV_C,g=makeGuardian();scene.add(g);const ring=new THREE.Mesh(new THREE.CircleGeometry(6,44).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xff2020,transparent:true,opacity:.35,depthWrite:false,fog:false}));ring.visible=false;scene.add(ring);LV.boss={g,ring,x:cx,z:cz-101,st:'walk',t:2.5,hits:0,n:0};g.position.set(cx,0,cz-101);LV.hp=lvMax();MGAPI.setCamera({pitch:1.02,dist:VH()>VW()?30:26});
-  dialogue(LV.replay?[{who:'guard',text:'"또 왔는가. 좋다, 몸을 풀어 보자!"'}]:[{who:'guard',text:'"누구냐… 제주의 기억에 손대려는 자가!"'},{who:'hero',text:'아니에요! 심장을 살리러 왔어요!'},{who:'guard',text:'"말로는 믿을 수 없다. 네 용기를 증명해 보아라!"'},{who:'kkamang',text:'"팔을 들면 멀리 피하고, 가슴의 돌이 빛날 때 치는 거야!"'}]);}
-function lvWin(){if(LV.over)return;LV.over=true;LV.boss.ring.visible=false;SFX.fanfare();
-  if(LV.replay){toast('🗿 "훌륭하다! 또 오거라."',2000);setTimeout(()=>lvLeave(()=>{QS.coins+=80;QS.xp+=40;QS.items.lava=(QS.items.lava||0)+3;qsave();renderQHud();toast('🔥 용암석 +3 · 🪙 +80 · ✨ +40',2600);}),1400);return;}
+function lvBoss(){const[cx,cz]=LV_C,g=makeGuardian();scene.add(g);const ring=new THREE.Mesh(new THREE.CircleGeometry(6,44).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xff2020,transparent:true,opacity:.35,depthWrite:false,fog:false}));ring.visible=false;scene.add(ring);LV.boss={g,ring,x:cx,z:cz-101,st:'walk',t:2.5,hp:100};LV.cd=0;{const B=LV.boss;twStart({center:[cx,cz-97],r:14,inside:(x,z)=>lvIn(x-cx,z-cz)&&z-cz<-85&&Math.hypot(x-cx,z-cz+97)<13,kind:'rock',max:7,ammo:6,target:()=>LV.boss&&!LV.over?{x:B.x,y:2.8,z:B.z,dbl:B.st==='open'}:null,hit:d=>{B.hp-=d;if(B.hp<=0)lvWin();}});}g.position.set(cx,0,cz-101);LV.hp=lvMax();MGAPI.setCamera({pitch:1.02,dist:VH()>VW()?30:26});
+  dialogue(LV.replay?[{who:'guard',text:'"또 왔는가. 좋다, 몸을 풀어 보자!"'}]:[{who:'guard',text:'"누구냐… 제주의 기억에 손대려는 자가!"'},{who:'hero',text:'아니에요! 심장을 살리러 왔어요!'},{who:'guard',text:'"말로는 믿을 수 없다. 네 용기를 증명해 보아라!"'},{who:'kkamang',text:'"가까이 가지 말고, 바닥의 현무암을 주워서 던져! 팔을 들면 멀리 피하고!"'}]);}
+function lvWin(){if(LV.over)return;LV.over=true;twStop();lvBtn.style.display='none';LV.boss.ring.visible=false;SFX.fanfare();
+  if(LV.replay){toast('🗿 "훌륭하다! 또 오거라."',2000);setTimeout(()=>lvLeave(()=>{QS.coins+=80;QS.xp+=40;QS.items.lava=(QS.items.lava||0)+3;qsave();renderQHud();toast('🔥 용암석 +3 · 🪙 코인 +80',2600);}),1400);return;}
   setTimeout(()=>dialogue([{who:'guard',text:'"…강하구나. 그런데 네 눈에는 욕심이 없다. 그리고 네 옆에… 잠깐."'},{who:'narr',text:'(수호자가 장군이를 뚫어지게 바라보더니, 쿵 하고 무릎을 꿇는다.)'},{who:'guard',text:'"……돌아오셨군요. 이야기의 수호자시여."'},{who:'goat',text:'"나… 나 말이냐게? 나는 그냥 염소라게."'},{who:'guard',text:'"기억을 잃으셨군요. 심장이 약해진 것도 그 때문입니다. 부디, 심장에 손을 얹어 주십시오."'},
     {who:'narr',text:'(당신과 장군이가 심장에 손을 얹자, 모아 온 신화 조각들이 떠올라 빛나기 시작한다.)'}],()=>{fadeTo(1,400);window.__frz=1;
       /* 심장 앞으로 다가가서, 심장이 보이는 낮은 시점으로 */
@@ -3052,7 +3088,7 @@ function c6On(){return c5On()&&QS.c5>=5;}
 function c6Active(){return c6On()&&QS.c6<4;}
 const V6={built:false};
 function c6Objective(){const c=QS.c6;
-  if(c===0)return{head:H6,obj:'춘자 할망에게 말 걸기 → 제6장 시작',hint:'',go:true};
+  if(c===0)return{head:H6,obj:'춘자 할망에게 말 걸기',hint:'',go:true};
   if(c===1)return{head:H6,obj:'동쪽 바닷가 순덕 삼춘 만나기',hint:'',go:true};
   if(c===2)return{head:H6,obj:'순덕 삼춘과 함께 바다로 나가기',hint:'',go:true};
   if(c===3)return{head:H6,obj:'춘자 할망에게 바다의 이야기 전하기',hint:'',go:true};
@@ -3099,8 +3135,8 @@ function c6Sun(){SFX.talk();const c=QS.c6;
   if(!QS.items.shell)ch.push({label:'🐚 조개 왕관 (염소 꾸미기) — 물고기 5마리',run:()=>{if(f<5)toast('🐟 물고기가 5마리 필요해요',1800);else{QS.items.fish-=5;QS.items.shell=1;qsave();SFX.fanfare();toast('🐚 조개 왕관을 얻었어요! 염소 곁에서 「🎀 꾸미기」',2800);}setTimeout(c6Sun,60);}});ch.push({label:'다음에 올게요',run:()=>{}});
   dialogue([{who:'sun',text:c===3?'할망한테 어서 가 봐. 나는 언니 목소리 좀 더 듣다 갈란다.':`오늘도 바다가 부르지? (🐟 물고기 ${f}마리)`,choices:c===3?[{label:'네, 가 볼게요!',run:()=>{}}]:ch}]);}
 function payC6(){if(QS.c6>=4)return;QS.c6=4;QS.c6cp=0;QS.coins+=350;QS.xp=(QS.xp||0)+350;QS.items.myth=(QS.items.myth||0)+1;QS.items.fish=(QS.items.fish||0)+3;qsave();renderQHud();SFX.fanfare();
-  clearCard({no:6,title:'바다가 기억하는 이야기',rows:[`✨ 경험치 +350 (Lv.${1+Math.floor(QS.xp/100)}) · 🪙 코인 +350`,'🎣 낚싯대 · 🐟 물고기 ×3 <small>→ 순덕 삼춘에게 팔 수 있어요</small>','🧩 신화 조각 <small>(바다의 기억)</small>'],open:['동쪽 바닷가에서 자유 낚시','🐚 조개 왕관 (물고기 5마리와 교환)'],
-    next:'순덕 삼춘에게 말을 걸어 낚시를 해 보세요!<br><small>제7장 「지도에 없는 오름」은 다음에 이어져요</small>',btn:'🎣 낚시하러 가기',go:goSunduk});}
+  clearCard({no:6,title:'바다가 기억하는 이야기',rows:[`🪙 코인 +350`,'🎣 낚싯대 · 🐟 물고기 ×3 <small>→ 순덕 삼춘에게 팔 수 있어요</small>','🧩 신화 조각 <small>(바다의 기억)</small>'],open:['동쪽 바닷가에서 자유 낚시','🐚 조개 왕관 (물고기 5마리와 교환)'],
+    next:'신화 조각을 모두 모았어요!<br>할망에게 한 번 더 말을 걸면 제7장이 시작돼요!',btn:'👵 바로 이어서 듣기',go:goHalmang});}
 
 /* =====================================================================
    바다 맵
@@ -3213,6 +3249,279 @@ function seWin(){if(SE.over)return;SE.over=true;siBox.style.display='none';SFX.f
 function seLeave(after){mgTransition(SE.free?'🎣 낚시 끝!':'🌊 바다가 기억하는 이야기','바닷가로 돌아가요…',()=>{try{SEA6.exit();}catch(e){console.warn(e);}hubBack();const[x,z]=openSpot(V6.P[0]-1.9,V6.P[1]+1.2,.5),fc=Math.atan2(V6.P[0]-x,V6.P[1]-z);player.position.set(x,H(x,z),z);floorY=H(x,z);jy=0;vy=0;window.__v.facing=fc;window.__v.yaw=fc+Math.PI;V6.in=1;},()=>setTimeout(after,200));}
 function seaStart(free){if(MG.state!=='hub')return;MG.state='starting';SE.free=!!free;mgTransition(free?'🎣 자유 낚시':'🌊 바다가 기억하는 이야기','노을 지는 표선 바다로…',()=>{window.__mgActive=true;hubHud(false);mgBox.style.display='block';mgHint.style.display='block';MG.state='play';MG.active=SEA6;SEA6.enter(MGAPI);},null);}
 window.__se={SE,SEA6,seaStart,sePress,sePick,SE_C,SE_ROCK,V6,c6Objective,c6Sun,goSunduk};
+
+/* =====================================================================
+   13단계 — 염소대장 아버님 (흑염소 우리 안) · 염소 먹이 상점
+   - 닉네임은 '염소대장 아버님' 고정. 코인으로 먹이 5가지를 살 수 있음 (QS.food)
+   - 왼쪽 위 「🛒 아버님 상점」 버튼 → 바로 이동. 레벨/경험치 막대는 없앰
+   - QS.rec : 플레이 기록(먹이 준 횟수, 상점에서 쓴 코인 …) → 제8장 '마지막 조각'·제주 여행록에서 사용할 자료
+   ===================================================================== */
+QS.food=QS.food||{};QS.rec=QS.rec||{};
+const DAD_NAME='염소대장 아버님';
+const recAdd=(k,n=1)=>{QS.rec[k]=(QS.rec[k]||0)+n;};
+const FOOD=[
+  {k:'grass',ic:'🌱',n:'목초',c:10,h:35,b:12,d:'막 벤 싱싱한 풀'},
+  {k:'rape',ic:'🌼',n:'유채꽃',c:15,h:35,b:16,d:'달콤한 노란 꽃'},
+  {k:'rye',ic:'🌾',n:'라이그라스 건초',c:20,h:60,b:16,d:'든든하고 고소해요'},
+  {k:'mix',ic:'🥣',n:'사료',c:30,h:95,b:20,d:'한 그릇이면 배가 빵빵'},
+  {k:'hwang',ic:'🍃',n:'황칠나무 잎',c:60,h:50,b:40,d:'제주 보약! 친밀도 쑥쑥'}];
+const foodTotal=()=>F.feed+FOOD.reduce((a,f)=>a+(QS.food[f.k]||0),0);
+/* ---- 3D 모델: 검은 망사 벙거지(얼룩무늬 띠·챙), 검은 후드 집업, 검은 장화 ---- */
+function makeDad(){const g=new THREE.Group(),M=(c,r=.8,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:r,...o});
+  const cv=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;return t;};
+  const camoT=cv(256,128,(x,w,h)=>{x.fillStyle='#8f7f58';x.fillRect(0,0,w,h);const C=['#4d5a34','#2a2a22','#b8a87c','#3a4428'];for(let i=0;i<64;i++){x.fillStyle=C[i%4];const a=(i*53)%w,b=(i*37)%h;for(const ox of[-w,0,w]){x.beginPath();x.ellipse(a+ox,b,10+(i*7)%16,5+(i*3)%8,i,0,6.3);x.fill();}}});camoT.repeat.set(4,1);
+  const netT=cv(64,64,(x,w,h)=>{x.fillStyle='#26262a';x.fillRect(0,0,w,h);x.strokeStyle='#5a5a62';x.lineWidth=3;for(let i=-64;i<128;i+=16){x.beginPath();x.moveTo(i,0);x.lineTo(i+64,64);x.stroke();x.beginPath();x.moveTo(i+64,0);x.lineTo(i,64);x.stroke();}});netT.repeat.set(12,5);
+  const skin=M(0xf0b78c,.55),hood=M(0x2b2b30,.95),hoodL=M(0x3a3a41,.95),pant=M(0x2f2b2b,.95),boot=new THREE.MeshPhysicalMaterial({color:0x17181c,roughness:.2,clearcoat:.8}),hair=M(0x1d1715,.6),dark=M(0x140c08,.2),white=M(0xffffff,.25),iris=M(0x5a3218,.25),zip=M(0x9a9aa2,.35,{metalness:.7}),camo=M(0xffffff,.9,{map:camoT,side:THREE.DoubleSide}),net=M(0xffffff,.9,{map:netT});
+  const sp=(p,rx,ry,rz,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(1,28,20),m);o.scale.set(rx,ry,rz);o.position.set(x,y,z);o.castShadow=true;p.add(o);return o;};
+  const cp=(p,r,l,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.CapsuleGeometry(r,l,8,18),m);o.position.set(x,y,z);o.castShadow=true;p.add(o);return o;};
+  for(const s of[-1,1]){cp(g,.19,.3,pant,s*.2,.72,0);cp(g,.16,.26,boot,s*.2,.34,0);sp(g,.18,.13,.29,boot,s*.2,.12,.09);const c=new THREE.Mesh(new THREE.TorusGeometry(.17,.028,8,24),boot);c.rotation.x=Math.PI/2;c.position.set(s*.2,.53,0);g.add(c);}
+  sp(g,.42,.44,.33,hood,0,1.22,0);sp(g,.4,.2,.32,hood,0,.98,0);sp(g,.36,.22,.29,hood,0,1.47,0);
+  const hem=new THREE.Mesh(new THREE.TorusGeometry(.36,.045,8,30),hoodL);hem.rotation.x=Math.PI/2;hem.scale.y=.82;hem.position.y=.92;g.add(hem);
+  {const h=new THREE.Mesh(new THREE.TorusGeometry(.26,.11,10,26),hoodL);h.rotation.x=Math.PI/2-.25;h.position.set(0,1.62,-.05);h.castShadow=true;g.add(h);sp(g,.25,.25,.15,hoodL,0,1.45,-.28);}
+  const z=new THREE.Mesh(new THREE.BoxGeometry(.035,.6,.03),zip);z.position.set(0,1.24,.335);z.rotation.x=-.04;g.add(z);const pl=new THREE.Mesh(new THREE.BoxGeometry(.06,.1,.03),zip);pl.position.set(0,1.5,.31);g.add(pl);
+  for(const s of[-1,1]){const pk=new THREE.Mesh(new THREE.BoxGeometry(.025,.22,.02),hoodL);pk.position.set(s*.24,1.1,.29);pk.rotation.z=s*.4;g.add(pk);
+    const a=new THREE.Group();a.position.set(s*.37,1.5,0);a.rotation.z=s*.42;g.add(a);cp(a,.125,.3,hood,0,-.24,0);const cf=new THREE.Mesh(new THREE.TorusGeometry(.105,.035,8,20),hoodL);cf.rotation.x=Math.PI/2;cf.position.y=-.46;a.add(cf);sp(a,.1,.12,.085,skin,0,-.57,0);sp(a,.035,.06,.035,skin,-s*.07,-.55,.05);g[s>0?'armR':'armL']=a;}
+  /* 머리 */
+  const h=new THREE.Group();h.position.set(0,2,0);g.add(h);g.head=h;sp(h,.4,.38,.36,skin,0,0,0);sp(h,.3,.2,.27,skin,0,-.17,.05);sp(h,.415,.34,.36,hair,0,.08,-.07);sp(h,.34,.24,.2,hair,0,-.12,-.18);
+  for(const s of[-1,1]){sp(h,.075,.1,.055,skin,s*.4,-.03,.02);cp(h,.04,.1,hair,s*.355,.05,.17);
+    sp(h,.076,.085,.035,white,s*.145,-.005,.325);sp(h,.058,.068,.03,iris,s*.142,-.008,.342);sp(h,.034,.042,.02,dark,s*.142,-.008,.362);sp(h,.02,.02,.012,white,s*.142+.02,.022,.376);
+    const lid=new THREE.Mesh(new THREE.TorusGeometry(.078,.012,6,18,Math.PI),dark);lid.position.set(s*.145,.035,.335);h.add(lid);const br=cp(h,.022,.12,hair,s*.15,.15,.325);br.rotation.z=Math.PI/2+s*.14;
+    sp(h,.07,.045,.02,M(0xf08a70,.8,{transparent:true,opacity:.5}),s*.245,-.11,.29);}
+  for(let i=0;i<5;i++){const f=cp(h,.045,.1,hair,(i-2)*.12,.225-Math.abs(i-2)*.015,.27-Math.abs(i-2)*.03);f.rotation.z=(i-2)*.25+.25;f.rotation.x=-.25;}
+  sp(h,.034,.032,.034,M(0xe09a70,.55),0,-.07,.365);const sm=new THREE.Mesh(new THREE.TorusGeometry(.085,.013,6,18,Math.PI*.8),M(0x9a4238,.5));sm.position.set(0,-.13,.335);sm.rotation.z=Math.PI*1.1;h.add(sm);
+  /* 벙거지 */
+  const hat=new THREE.Group();hat.position.set(0,.2,-.01);hat.rotation.x=-.06;h.add(hat);
+  const crown=new THREE.Mesh(new THREE.LatheGeometry([[0,.42],[.2,.41],[.33,.34],[.4,.2],[.425,0]].map(p=>new THREE.Vector2(p[0],p[1])),48),net);crown.castShadow=true;hat.add(crown);
+  const band=new THREE.Mesh(new THREE.CylinderGeometry(.428,.436,.11,48,1,true),camo);band.position.y=.03;hat.add(band);
+  const wav=(pr,m)=>{const G=new THREE.LatheGeometry(pr.map(p=>new THREE.Vector2(p[0],p[1])),64),q=G.attributes.position;for(let i=0;i<q.count;i++){const x=q.getX(i),y=q.getZ(i),r=Math.hypot(x,y);if(r>.45){const a=Math.atan2(y,x);q.setY(i,q.getY(i)+(Math.cos(a*2)*-.05+Math.sin(a*3)*.018)*(r-.45)/.25);}}G.computeVertexNormals();const o=new THREE.Mesh(G,m);o.castShadow=true;hat.add(o);};
+  wav([[.42,-.01],[.52,-.045],[.66,-.1]],M(0x2a2a2e,.95,{side:THREE.DoubleSide}));wav([[.65,-.092],[.69,-.115],[.655,-.125]],camo);wav([[.42,-.03],[.54,-.065],[.655,-.118]],camo);
+  /* 턱끈 */
+  for(const s of[-1,1]){const c=new THREE.CatmullRomCurve3([new THREE.Vector3(s*.41,.12,.06),new THREE.Vector3(s*.36,-.15,.2),new THREE.Vector3(s*.17,-.36,.26),new THREE.Vector3(0,-.43,.27)]);h.add(new THREE.Mesh(new THREE.TubeGeometry(c,18,.011,6),dark));}sp(h,.03,.045,.03,dark,0,-.45,.27);
+  g.scale.setScalar(.98);return g;}
+/* ---- 아버님 얼굴 사진 (대화창·상점에 사용): 3D 모델을 작게 찍음 ---- */
+function dadPortrait(){try{const N=192,sc=new THREE.Scene();sc.background=new THREE.Color(0xcfa865);const d=makeDad();d.position.y=-2.02;sc.add(d);sc.add(new THREE.HemisphereLight(0xffffff,0xb89a70,1.6));const L=new THREE.DirectionalLight(0xfff0d8,1.9);L.position.set(1.5,2,4);sc.add(L);
+  const cam=new THREE.PerspectiveCamera(30,1,.1,20);cam.position.set(.25,.1,3);cam.lookAt(0,.07,0);const rt=new THREE.WebGLRenderTarget(N,N,{samples:4});renderer.setRenderTarget(rt);renderer.render(sc,cam);const b=new Uint8Array(N*N*4);renderer.readRenderTargetPixels(rt,0,0,N,N,b);renderer.setRenderTarget(null);rt.dispose();
+  const c=document.createElement('canvas');c.width=c.height=N;const x=c.getContext('2d'),im=x.createImageData(N,N);for(let y=0;y<N;y++)for(let i=0;i<N;i++){const s=((N-1-y)*N+i)*4,t=(y*N+i)*4;for(let k=0;k<3;k++)im.data[t+k]=255*Math.pow(b[s+k]/255,1/2.2);im.data[t+3]=255;}x.putImageData(im,0,0);return c.toDataURL();}catch(e){renderer.setRenderTarget(null);console.warn(e);return'';}}
+/* ---- 우리 안에 세우기 ---- */
+const DAD={built:false,in:0,hint:0};
+function dadBuild(){if(DAD.built)return;DAD.built=true;DAD.P=openSpot(31,-10.6,.7);const[x,z]=DAD.P,y=H(x,z);DAD.g=makeDad();DAD.g.position.set(x,y,z);scene.add(DAD.g);solids.push({x,z,r:.7});PORT.dad=dadPortrait();
+  DAD.tg=mkTag(DAD_NAME);scene.add(DAD.tg);DAD.mk=new THREE.Sprite(new THREE.SpriteMaterial({map:icon('🛒'),transparent:true,depthTest:false}));DAD.mk.renderOrder=30;scene.add(DAD.mk);
+  /* 작은 진열대 + 간판 */
+  const G=new THREE.Group(),wd=new THREE.MeshStandardMaterial({color:0x8a5a2e,roughness:.9}),bx=(w,h,d,a,b,c,m=wd)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(a,b,c);o.castShadow=o.receiveShadow=true;G.add(o);return o;};
+  bx(2.5,.12,.9,0,.72,0);for(const s of[-1,1]){bx(.12,.72,.12,s*1.1,.36,.3);bx(.12,2.5,.12,s*1.1,1.25,-.38);}
+  const cols=[0x6fbf4a,0xffd42a,0xd9b45a,0xb07a42,0x2f7a3a];cols.forEach((c,i)=>{const b=new THREE.Mesh(new THREE.CylinderGeometry(.2,.16,.2,14),new THREE.MeshStandardMaterial({color:0xc99a5e,roughness:1}));b.position.set((i-2)*.48,.88,.05);G.add(b);const m=new THREE.MeshStandardMaterial({color:c,roughness:.9});for(let k=0;k<6;k++){const o=new THREE.Mesh(new THREE.IcosahedronGeometry(.085,0),m);o.position.set((i-2)*.48+Math.cos(k)*.1,1.0+(k%2)*.05,.05+Math.sin(k)*.1);G.add(o);}});
+  const c=document.createElement('canvas');c.width=512;c.height=128;const q=c.getContext('2d');q.fillStyle='#fff3cf';q.fillRect(0,0,512,128);q.strokeStyle='#d2302a';q.lineWidth=12;q.strokeRect(6,6,500,116);q.fillStyle='#d2302a';q.font='900 58px Malgun Gothic,sans-serif';q.textAlign='center';q.textBaseline='middle';q.fillText('🛒 염소 먹이 상점',256,68);const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;bx(2.5,.62,.07,0,2.3,-.38);const sg=new THREE.Mesh(new THREE.PlaneGeometry(2.44,.6),new THREE.MeshStandardMaterial({map:tx,roughness:.8}));sg.position.set(0,2.3,-.34);G.add(sg);
+  const[a,b]=openSpot(x+2.3,z-.9,.9);G.position.set(a,H(a,b),b);scene.add(G);solids.push({x:a,z:b,r:1.1});}
+function dadTick(dt,t){dadBuild();const vis=!window.__mgActive;DAD.g.visible=DAD.tg.visible=DAD.mk.visible=vis;if(!vis)return;const p=player.position,[x,z]=DAD.P,y=H(x,z),d=Math.hypot(p.x-x,p.z-z);
+  const want=d<10?Math.atan2(p.x-x,p.z-z):0,df=want-DAD.g.rotation.y;DAD.g.rotation.y+=Math.atan2(Math.sin(df),Math.cos(df))*Math.min(1,dt*4);DAD.g.head.rotation.z=Math.sin(t*1.1)*.04;DAD.g.position.y=y+Math.abs(Math.sin(t*1.6))*.025;DAD.g.armR.rotation.z=d<8&&d>3?2.3+Math.sin(t*7)*.3:.42;
+  const k=Math.max(1,Math.min(2.4,d/11));DAD.tg.scale.set(2.3*k,.575*k,1);DAD.tg.position.set(x,y+2.95,z);let q=false;try{q=c7On()&&QS.c7===2;}catch(e){}const ic=q?'❗':'🛒';if(DAD.ic!==ic){DAD.ic=ic;DAD.mk.material.map=icon(ic);DAD.mk.material.needsUpdate=true;}DAD.mk.scale.set(.9*k,.9*k,1);DAD.mk.position.set(x,y+3.3+.45*k+Math.sin(t*3)*.1,z);
+  if(d>5.5)DAD.in=0;if(d<3.2&&!DAD.in&&!uxBusy()&&QS.tut>=5){if(q||!QS.dadMet){DAD.in=1;dadTalk();}}
+  /* 코인이 생겼는데 아직 상점을 모르면 한 번씩 알려 줌 */
+  if(!QS.dadMet&&QS.stage>=6&&!uxBusy()&&!document.querySelector('.clearCard')){DAD.hint+=dt;if(DAD.hint>16){DAD.hint=-60;objBan.innerHTML='<small>🛒 염소 먹이 상점이 열려 있어요</small>모은 코인으로 먹이를 살 수 있어요!<div style="font-size:13px;margin-top:2px">왼쪽 위 「🛒 아버님 상점」 버튼을 눌러 보세요</div>';objBan.classList.add('on');setTimeout(()=>objBan.classList.remove('on'),4600);}}}
+function dadNear(L){if(!DAD.built||QD.open)return;const d=Math.hypot(player.position.x-DAD.P[0],player.position.z-DAD.P[1]);if(d<3.3)L.push([d*.4-2.4,'dad','E · 염소대장 아버님 (먹이 상점)']);}
+function dadAct(n){if(n[1]!=='dad')return false;dadTalk();return true;}
+function goDad(){if(GAME.phase!=='play'||QD.open||window.__mgActive||MG.state!=='hub'||window.__frz)return;if(tutBlock()){toast('먼저 안내를 끝까지 따라가 보세요 🙂',1600);return;}if(C2.chase&&C2.chase.on){toast('🗿 지금은 돌하르방을 따라가는 중이에요! 끝나고 들러요',2200);return;}dadBuild();const[x,z]=openSpot(DAD.P[0]-.5,DAD.P[1]+2.4,.4),fc=Math.atan2(DAD.P[0]-x,DAD.P[1]-z);
+  mgTransition('','',()=>{player.position.set(x,H(x,z),z);floorY=H(x,z);jy=0;vy=0;window.__v.facing=fc;window.__v.yaw=fc+Math.PI;DAD.in=1;},()=>setTimeout(()=>{if(!QD.open)dadTalk();},150));}
+function dadTalk(){SFX.talk();try{if(c7On()&&QS.c7===2){c7Dad();return;}}catch(e){}
+  if(!QS.dadMet){dialogue([{who:'dad',text:'어, 왔냐. 나는 이 농장 흑염소들 대장이다. 다들 「염소대장 아버님」이라고 부르지.'},{who:'dad',text:'동전 모이면 나한테 와라. 유채꽃, 라이그라스 건초, 사료, 황칠나무, 목초… 염소들 좋아하는 건 다 있다.'},{who:'dad',text:'맛있는 걸 줄수록 염소들이 너를 더 따를 거다. 자, 첫 손님 선물이다!'}],()=>{QS.dadMet=1;QS.food.grass=(QS.food.grass||0)+3;qsave();SFX.accept();toast('🌱 목초 3개를 선물로 받았어요!',2400);openDad();});return;}
+  openDad();}
+/* ---- 상점 화면 ---- */
+const dsBox=el('div','position:fixed;inset:0;z-index:58;display:none;align-items:center;justify-content:center;background:rgba(20,12,4,.6);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)');dsBox.id='dsBox';
+{const st=document.createElement('style');st.textContent=`#dsBox .p{width:min(740px,calc(var(--gw)*95));max-height:calc(var(--gh)*95);overflow:auto;box-sizing:border-box;background:#fff3cf;border:4px solid #e09b1a;border-radius:22px;padding:10px 14px;color:#3a2410;font:14px/1.4 Malgun Gothic,sans-serif}
+#dsBox .h{display:flex;align-items:center;gap:10px}#dsBox .h img{width:62px;height:62px;border-radius:16px;border:3px solid #e09b1a;flex:none}#dsBox .coin{margin-left:auto;background:#3a2410;color:#ffd35a;border-radius:16px;padding:6px 14px;font-weight:800;font-size:17px;white-space:nowrap}
+#dsBox .g{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:8px 0}#dsBox .c{background:#fbe6b0;border-radius:16px;padding:7px 6px;text-align:center;display:flex;flex-direction:column;position:relative}#dsBox .c i{font-style:normal;font-size:32px;line-height:1.15}#dsBox .c b{font-size:14px;line-height:1.2;min-height:1.2em}#dsBox .c small{font-size:11.5px;color:#7a5a30;line-height:1.3;flex:1}#dsBox .own{position:absolute;right:6px;top:6px;background:#2e7d32;color:#fff;border-radius:10px;padding:0 7px;font-weight:800;font-size:12px}
+#dsBox button{border:0;border-radius:13px;font:800 15px Malgun Gothic,sans-serif;min-height:44px;cursor:pointer;touch-action:manipulation}#dsBox .buy{margin-top:5px;background:#d2302a;color:#fff}#dsBox .buy.no{background:#b9ab93}#dsBox .x{background:#2a6aa0;color:#fff;padding:0 18px}
+html.port #dsBox .g{grid-template-columns:repeat(2,1fr)}html.port #dsBox .c:last-child{grid-column:1/3}html.land #dsBox .h img{width:48px;height:48px}
+#uiTL #uiShop{display:block;width:100%;margin-top:4px;min-height:32px;border:2px solid #fff3cf;border-radius:12px;background:#d2302a;color:#fff;font:800 13px Malgun Gothic,sans-serif;cursor:pointer;pointer-events:auto;touch-action:manipulation;padding:2px 8px;white-space:nowrap}html.land #uiTL #uiShop{min-height:28px;font-size:12px}html.land body.touch #uiA>div:first-child{display:none}
+.coinPop{position:fixed;z-index:59;left:calc(24px + env(safe-area-inset-left));top:46px;pointer-events:none;color:#ffe14a;font:900 24px Malgun Gothic,sans-serif;text-shadow:0 2px 4px #000,0 0 6px #000;animation:cPop 1.7s ease-out forwards}@keyframes cPop{0%{opacity:0;transform:translateY(26px) scale(.7)}20%{opacity:1;transform:translateY(0) scale(1.2)}100%{opacity:0;transform:translateY(-26px)}}`;document.head.appendChild(st);}
+const DAD_SAY=['오늘은 유채꽃이 아주 달다. 한 다발 줘 봐라.','배고픈 놈부터 먹여라. 그게 대장의 첫 번째 일이다.','황칠나무 잎은 귀한 거다. 겁 많은 녀석한테 줘 봐라, 금방 친해진다.','염소는 거짓말을 안 한다. 잘 먹이면 잘 따른다.','장군이 그 녀석은… 외상은 안 된다고 전해라.'];
+function openDad(){dsBox.style.display='flex';window.__frz=1;DAD.say=DAD_SAY[(Math.random()*DAD_SAY.length)|0];dsRender();}
+function dsClose(){dsBox.style.display='none';window.__frz=0;DAD.in=1;}
+function dsRender(){dsBox.innerHTML=`<div class="p"><div class="h">${PORT.dad?`<img src="${PORT.dad}" alt="">`:''}<div><b style="font-size:17px;color:#a0521a">🛒 ${DAD_NAME}의 먹이 상점</b><div>“${DAD.say}”</div></div><div class="coin">🪙 ${QS.coins}</div></div>
+  <div class="g">${FOOD.map(f=>`<div class="c">${QS.food[f.k]?`<span class="own">×${QS.food[f.k]}</span>`:''}<i>${f.ic}</i><b>${f.n}</b><small>${f.d}<br>💛 +${f.b} · 배부름 ${'●'.repeat(Math.round(f.h/32))}</small><button class="buy ${QS.coins<f.c?'no':''}" data-k="${f.k}">🪙 ${f.c} 사기</button></div>`).join('')}</div>
+  <div style="display:flex;gap:10px;align-items:center"><div style="flex:1;font-size:13px">👉 산 먹이는 <b>염소 곁에 가서 「🌾 먹이」</b> 버튼을 누르면 줄 수 있어요.</div><button class="x">다 샀어요</button></div></div>`;
+  dsBox.querySelectorAll('.buy').forEach(b=>b.onclick=()=>{const f=FOOD.find(q=>q.k===b.dataset.k);if(QS.coins<f.c){SFX.meh();toast('🪙 코인이 부족해요! 모험을 하면 코인을 얻을 수 있어요',2000);return;}QS.coins-=f.c;QS.food[f.k]=(QS.food[f.k]||0)+1;recAdd('spent',f.c);qsave();SFX.accept();dsRender();uiTLRender();});
+  dsBox.querySelector('.x').onclick=()=>{dsClose();toast('🐐 염소 곁으로 가서 「🌾 먹이」 버튼을 눌러 보세요!',2600);};}
+dsBox.addEventListener('pointerdown',e=>{if(e.target===dsBox)dsClose();});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&dsBox.style.display==='flex'){dsClose();e.stopImmediatePropagation();}},true);
+/* ---- 먹이 주기: 산 먹이가 있으면 고르기 ---- */
+const _feedBasic=feedGoat;
+feedGoat=function(gt){const own=FOOD.filter(f=>QS.food[f.k]>0);if(gt.hunger<12){toast(`${gt.n}는 배불러서 고개를 돌린다.`,1800);return;}
+  if(!own.length){if(F.feed>0){recAdd('fed');_feedBasic(gt);return;}
+    dialogue([{who:'narr',text:'🌾 가진 먹이가 없어요. 염소대장 아버님 상점에서 살 수 있어요!',choices:[{label:'🛒 아버님 상점으로 가기',run:()=>setTimeout(()=>{if(panelG)closePanel();goDad();},60)},{label:'나중에 할게요',run:()=>{}}]}]);return;}
+  const ch=own.map(f=>({label:`${f.ic} ${f.n} ×${QS.food[f.k]} (💛 +${f.b})`,run:()=>feedWith(gt,f)}));if(F.feed>0)ch.push({label:`🌾 기본 먹이 ×${F.feed}`,run:()=>{recAdd('fed');_feedBasic(gt);}});ch.push({label:'닫기',run:()=>{}});
+  dialogue([{who:gt.n==='장군이'?'goat':'narr',text:gt.n==='장군이'?'"밥이다게! 뭐냐게? 전부 다 줘도 된다게!"':`${gt.n}에게 무엇을 줄까요?`,choices:ch}]);};
+function feedWith(gt,f){if(!(QS.food[f.k]>0))return;QS.food[f.k]--;recAdd('fed');spawnHay(gt);gt.eatT=2.8;gt.hunger=Math.max(0,gt.hunger-f.h);gt.bond=Math.min(100,gt.bond+f.b);gt.mood=3;if(gt.st==='flee')gt.st='graze';qsave();SFX.found();toast(`${f.ic} ${gt.n}가 ${f.n}을(를) 와작와작! 💛 +${f.b} (친밀도 ${Math.floor(gt.bond)})`.replace('을(를)',(f.n.charCodeAt(f.n.length-1)-44032)%28?'을':'를'),2400);checkFollow(gt);renderGbar(true);}
+window.__dad={DAD,goDad,dadTalk,openDad,dsClose,FOOD,foodTotal,feedWith,makeDad};
+
+/* =====================================================================
+   제7장 · 지도에 없는 오름 (13단계)
+   QS.c7 : 0 할망 → 1 신화 조각 연결(지도판) → 2 염소대장 아버님께 길 묻기 → 3 북서쪽 돌문에서 시간·날씨 맞추기 → 4 오름 모험 → 5 할망에게 → 6 완료
+   오름(QS.c7cp): 0 배고픈 장군이 먹이 5개 → 1 구르는 돌 비탈 → 2 기억의 계단 + 정상 백록 대결 → 장군이의 기억
+   반전: 장군이 = 창조의 순간부터 제주의 이야기를 지켜 온 수호자. 다만 먹보가 되어 잊어버림
+   ===================================================================== */
+QS.c7=QS.c7||0;QS.c7cp=QS.c7cp||0;
+const H7='📜 제7장 · 지도에 없는 오름';
+function c7On(){return c6On()&&QS.c6>=4;}
+function c7Active(){return c7On()&&QS.c7<6;}
+const V7={P:null,built:false,in:0};
+function c7Objective(){const c=QS.c7,o=(obj)=>({head:H7,obj,hint:'',go:true});
+  if(c===0)return o('춘자 할망에게 말 걸기');if(c===1)return o('할망과 신화 조각 연결하기');if(c===2)return o('염소대장 아버님께 길 물어보기');
+  if(c===3)return o('북서쪽 돌문에서 길 열기');if(c===4)return o('돌문으로 들어가 오름 오르기');if(c===5)return o('춘자 할망에게 장군이 이야기 전하기');
+  return{head:'🎉 제7장까지 모두 완료!',obj:'다음 이야기: 제8장 할망의 미완성 제주 (준비 중)',hint:'아버님 상점에서 염소 먹이를 사 보세요',go:false};}
+function c7Guide(){if(!c7On())return undefined;const c=QS.c7;if(c>=6)return null;
+  if(c===2){dadBuild();return{key:'c7d',name:'염소대장 아버님',place:'흑염소 우리 안',x:DAD.P[0],z:DAD.P[1],radius:2.8};}
+  if(c===3||c===4){c7Build();return{key:'c7g'+c,name:'수상한 돌문',place:'북서쪽 들판',x:V7.P[0],z:V7.P[1],radius:3.4};}
+  return{key:'c7h'+c,name:'춘자 할망',place:'마을 우물 앞',x:chunja.position.x,z:chunja.position.z,radius:3};}
+function c7Go(){const c=QS.c7;if(c===2)goDad();else if(c===3||c===4)goGate();else goHalmang();return true;}
+function goGate(){c7Build();const[sx,sz]=openSpot(V7.P[0]+.4,V7.P[1]+3.2,.5),fc=Math.atan2(V7.P[0]-sx,V7.P[1]-sz);mgTransition('','',()=>{player.position.set(sx,H(sx,sz),sz);floorY=H(sx,sz);jy=0;vy=0;window.__v.facing=fc;window.__v.yaw=fc+Math.PI;V7.in=1;},()=>setTimeout(()=>{if(!QD.open)c7Gate();},150));}
+function ch7Steps(){const on=c7On(),c=QS.c7,st=i=>!on?'lock':c>i?'done':c===i?'active':'lock',lk='🔒 6장 「바다가 기억하는 이야기」를 완료하면 열려요.',q=(t,d,i)=>({ch:7,t,d,s:st(i),go:true,lockMsg:lk});
+  return[q('다시 펼친 지도','춘자 할망과 오래된 지도를 펼친다.',0),q('신화 조각 연결하기','조각을 얻었던 곳에 하나씩 맞춘다.',1),q('염소대장 아버님의 비밀','흑염소 우리의 아버님께 숨겨진 길을 묻는다.',2),q('하늘이 여는 문','시간과 날씨를 맞춰 돌문을 연다.',3),q('지도에 없는 오름','정상까지 올라 오름의 수호자를 만난다.',4),q('먹보의 정체','춘자 할망에게 장군이의 비밀을 전한다.',5)];}
+/* ---- 북서쪽 돌문 (제7장 3단계부터 보임) ---- */
+function c7Build(){if(V7.built)return;V7.built=true;const P=V7.P=openSpot(-45,-35,1.6),y=H(P[0],P[1]);const G=V7.g=new THREE.Group(),m=new THREE.MeshStandardMaterial({color:0x4a4650,roughness:.95,flatShading:true});
+  for(const s of[-1,1])for(let i=0;i<4;i++){const o=new THREE.Mesh(new THREE.DodecahedronGeometry(.95-i*.08,0),m);o.position.set(s*(1.75-i*.04),.55+i*1.05,0);o.rotation.set(i,i*2,s);o.scale.set(1,.85,1);o.castShadow=true;G.add(o);}
+  const l=new THREE.Mesh(new THREE.BoxGeometry(5.4,.8,1.3),m);l.position.y=4.5;l.rotation.z=.03;l.castShadow=true;G.add(l);
+  const po=V7.po=new THREE.Mesh(new THREE.CircleGeometry(1,40),new THREE.MeshBasicMaterial({color:0xffe9a0,transparent:true,opacity:.75,side:THREE.DoubleSide,depthWrite:false,fog:false}));po.scale.set(1.3,1.95,1);po.position.y=2.1;po.visible=false;G.add(po);
+  const rn=V7.rn=[];['☀️','🌧️'].forEach((c,i)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:icon(c),transparent:true}));s.scale.set(.75,.75,1);s.position.set(i?.6:-.6,4.55,.85);G.add(s);rn.push(s);});
+  G.position.set(P[0],y-.15,P[1]);G.rotation.y=.35;scene.add(G);for(const s of[-1,1])solids.push({x:P[0]+Math.cos(.35)*s*1.75,z:P[1]-Math.sin(.35)*s*1.75,r:.9});
+  V7.tg=mkTag('수상한 돌문');V7.mk=new THREE.Sprite(new THREE.SpriteMaterial({map:icon('❗'),transparent:true,depthTest:false}));V7.mk.renderOrder=30;V7.mk.scale.set(1,1,1);scene.add(V7.tg,V7.mk);
+  /* 돌문을 가리는 나무만 치움 */
+  for(const o of scene.children)if(o.isGroup&&o!==G&&Math.hypot(o.position.x-P[0],o.position.z-P[1]-3)<9&&o.children.filter(c=>c.geometry&&c.geometry.type==='IcosahedronGeometry').length>=3){o.visible=false;for(let i=solids.length-1;i>=0;i--)if(Math.hypot(solids[i].x-o.position.x,solids[i].z-o.position.z)<.6)solids.splice(i,1);}
+  try{const M=new THREE.Matrix4(),q=new THREE.Vector3();scene.children.forEach(o=>{if(!o.isInstancedMesh||o.count!==1700)return;for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);q.setFromMatrixPosition(M);if(Math.hypot(q.x-P[0],q.z-P[1]-4)<11)o.setMatrixAt(i,M.makeScale(0,0,0).setPosition(q.x,-50,q.z));}o.instanceMatrix.needsUpdate=true;});}catch(e){console.warn(e);}}
+function c7Tick(dt,t){if(GAME.phase!=='play'||!c7On()||QS.c7<3)return;c7Build();const v=!window.__mgActive,c=QS.c7,p=player.position,[x,z]=V7.P,y=H(x,z),d=Math.hypot(p.x-x,p.z-z);V7.g.visible=V7.tg.visible=v;V7.mk.visible=v&&c<5;
+  if(!v){skShow(false);return;}V7.po.visible=c>=4;V7.po.material.opacity=.6+Math.sin(t*2.4)*.2;const k=Math.max(1,Math.min(2.4,d/11));V7.tg.scale.set(2.4*k,.6*k,1);V7.tg.position.set(x,y+5.6,z);V7.mk.position.set(x,y+6.3+.3*k+Math.sin(t*3)*.12,z);
+  if(d>7){V7.in=0;skShow(false);}if(d<4.4&&!V7.in&&c<5&&!uxBusy()){V7.in=1;c7Gate();}}
+function c7Near(L){if(!c7On()||QS.c7<3||!V7.built||QD.open||SKY7.on)return;const d=Math.hypot(player.position.x-V7.P[0],player.position.z-V7.P[1]);if(d<4.6)L.push([d*.3-2,'c7_gate',QS.c7===3?'E · 돌문 살펴보기':'E · 지도에 없는 오름으로']);}
+function c7Act(n){if(n[1]!=='c7_gate')return false;c7Gate();return true;}
+/* ---- 이야기 ---- */
+function c7Talk(){if(!c7Active())return false;const c=QS.c7;
+  if(c===0){dialogue([{who:'halmang',text:'왔구나. 네가 모아 온 신화 조각들이, 아까부터 저 혼자 달그락거리더구나.'},{who:'hero',text:'오래된 지도 위에 올려놓으니까 더 밝게 빛나요!'},{who:'goat',text:'"…저 빛, 배에서 꼬르륵거리는 느낌이라게."'},{who:'halmang',text:'그건 그냥 배고픈 거란다. (웃음) 자, 조각을 얻었던 자리에 하나씩 맞춰 보자.',choices:[{label:'✅ 수락 · 신화 조각 연결하기',run:()=>{SFX.accept();QS.c7=1;qsave();renderQHud();setTimeout(mpOpen,150);}},{label:'조금 이따가요',run:()=>{}}]}]);return true;}
+  if(c===1){dialogue([{who:'halmang',text:'조각을 얻었던 자리를 떠올려 보렴.',choices:[{label:'🧩 신화 조각 연결하기',run:()=>setTimeout(mpOpen,100)},{label:'조금 이따가요',run:()=>{}}]}]);return true;}
+  if(c===5){dialogue([{who:'halmang',text:'돌아왔구나. …장군이 눈빛이 달라졌는걸.'},{who:'hero',text:'할망, 장군이는 제주가 처음 생길 때부터 이야기를 지켜 온 수호자였어요!'},{who:'halmang',text:'역시 그랬구나. 그런데 어쩌다 다 잊어버린 거라니?'},{who:'goat',text:'"…유채꽃밭이 너무 맛있었다게. 한 입만 먹으려다 삼백 년이 지났다게."'},{who:'halmang',text:'세상에. (할망이 한참을 웃다가, 장군이의 머리를 쓰다듬는다.) 그래도 잘 돌아왔다, 우리 먹보 수호자.'},
+      {who:'hero',text:'그런데 이상해요. 조각을 다 이었는데… 가운데 한 자리가 비어 있어요.'},{who:'halmang',text:'설문대할망이 마지막으로 남겨 둔 자리겠지. 그 이야기는, 네가 직접 완성하게 될 거란다.'}],payC7);return true;}
+  halmangHint(c===2?'그 길이라면 염소대장 아버님이 아실 게다. 흑염소 우리 안에 계실 거야.':'북서쪽 들판에 돌문이 나타났다더구나. 해가 질 때, 하늘이 울 때를 기억하렴.');return true;}
+function c7Dad(){const first=!QS.dadMet,L=[];if(first)L.push({who:'dad',text:'어, 왔냐. 나는 이 농장 흑염소들 대장이다. 다들 「염소대장 아버님」이라고 부르지.'});
+  L.push({who:'hero',text:'아버님, 북서쪽에 지도에 없는 길이 나타났어요. 혹시 아세요?'},{who:'dad',text:'…그 길을 봤단 말이지. 삼십 년 전에 염소 한 마리가 없어져서 따라갔다가, 나도 딱 한 번 봤다.'},{who:'dad',text:'해가 막 넘어가는 저녁이었다. 그런데 비까지 내리더라. 그때 돌문이 스르륵 열리는 거야.'},{who:'hero',text:'해 질 녘에… 비가 올 때요!'},{who:'dad',text:'그래. 문 너머에 오름이 하나 있더라. 다음 날 다시 가 보니 문도, 오름도 없었어.'},{who:'goat',text:'"(킁킁) 그런데 아버님 주머니에서 좋은 냄새가 난다게."'},
+    {who:'dad',text:'눈치는 빨라 가지고. 황칠나무 잎이다. 몸에도 좋고, 가물가물한 기억에도 좋지. 정상에 가면 이 녀석한테 먹여 봐라.'});
+  if(first)L.push({who:'dad',text:'그리고 동전 모이면 나한테 와라. 염소 먹이는 내가 판다. 목초 세 개는 첫 손님 선물이다!'});
+  dialogue(L,()=>{if(first){QS.dadMet=1;QS.food.grass=(QS.food.grass||0)+3;}QS.c7=3;QS.items.leaf=1;qsave();SFX.accept();renderQHud();toast('🍃 황칠나무 잎을 받았다!'+(first?' (🌱 목초 +3)':''),2800);});}
+function c7Gate(){const c=QS.c7;if(c===3){skShow(true);return;}
+  if(c===4){dialogue([{who:'narr',text:QS.c7cp?'(돌문 너머로 아까 오르던 오름이 보인다. 하던 곳부터 이어서 갈 수 있다.)':'(빛나는 돌문 너머로, 구름 위에 떠 있는 푸른 오름이 보인다.)',choices:[{label:'⛰️ 오름으로 들어가기',run:()=>hillStart(false)},{label:'조금 이따가요',run:()=>{}}]}]);return;}
+  if(c>=6)dialogue([{who:'deer',text:'"수호자와 그의 벗이여, 언제든 환영한다. 다시 한번 겨뤄 보겠는가?"',choices:[{label:'⛰️ 오름 다시 오르기 (코인 100)',run:()=>hillStart(true)},{label:'다음에 올게요',run:()=>{}}]}]);}
+function payC7(){if(QS.c7>=6)return;QS.c7=6;QS.c7cp=0;QS.coins+=400;QS.xp=(QS.xp||0)+400;QS.items.antler=1;QS.items.myth=(QS.items.myth||0)+1;delete QS.items.leaf;QS.food.rape=(QS.food.rape||0)+5;qsave();renderQHud();SFX.fanfare();
+  clearCard({no:7,title:'지도에 없는 오름',rows:['🪙 코인 +400','🦌 백록 뿔 장식 <small>→ 염소 곁에서 「🎀 꾸미기」</small>','🌼 유채꽃 ×5 <small>→ 장군이가 제일 좋아해요</small>','🧩 신화 조각 <small>(장군이의 기억)</small>'],open:['마지막 신화 지역 「지도에 없는 오름」 다시 오르기'],
+    next:'아버님 상점에서 염소들 밥을 챙겨 주세요!<br><small>마지막 이야기 제8장 「할망의 미완성 제주」는 준비 중이에요</small>',btn:'🛒 아버님 상점 가기',go:goDad});}
+/* =====================================================================
+   신화 조각 연결판 : 조각을 얻었던 곳을 지도에서 누르기
+   ===================================================================== */
+const MP={i:0,done:[]};
+const MP_Q=[['🍊','감귤 향기 조각','수상한 삼촌을 만났던 곳은?'],['🗿','돌하르방 조각','밤마다 움직이던 돌하르방이 서 있던 곳은?'],['🔥','뜨거운 심장 조각','돌요정과 용암동굴로 들어갔던 곳은?'],['🌊','바다의 기억 조각','해녀 순덕 삼춘을 만난 곳은?']];
+const mpBox=el('div','position:fixed;inset:0;z-index:58;display:none;align-items:center;justify-content:center;background:rgba(14,10,24,.78)');mpBox.id='mpBox';
+{const st=document.createElement('style');st.textContent=`#mpBox .w{display:flex;gap:12px;align-items:center;justify-content:center;width:96%;height:96%}html.port #mpBox .w{flex-direction:column}
+#mpBox .q{background:#fff3cf;border:4px solid #e09b1a;border-radius:20px;padding:10px 14px;color:#3a2410;text-align:center;font:14.5px/1.45 Malgun Gothic,sans-serif;width:210px;flex:none;box-sizing:border-box}html.port #mpBox .q{width:94%}#mpBox .q i{font-style:normal;font-size:44px;line-height:1.15;display:block}#mpBox .q b{color:#d2302a;font-size:16px}
+#mpBox .m{position:relative;flex:none;border:4px solid #c99a5e;border-radius:14px;box-shadow:0 0 30px rgba(255,220,120,.35)}#mpBox .m canvas{display:block;width:100%;height:100%;border-radius:10px;filter:sepia(.45)}#mpBox svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#mpBox .pin{position:absolute;transform:translate(-50%,-50%);min-width:62px;min-height:46px;border:3px solid #fff;border-radius:15px;background:rgba(58,36,16,.92);color:#fff;font:800 12px/1.2 Malgun Gothic,sans-serif;touch-action:manipulation;cursor:pointer;padding:2px 5px;white-space:nowrap}#mpBox .pin.ok{background:#ffd35a;color:#3a2410;box-shadow:0 0 18px 5px #ffe58a}#mpBox .pin.no{animation:mpN .35s}#mpBox .pin.hint{animation:pzP 1s infinite}#mpBox .pin span{display:block;font-size:19px}@keyframes mpN{25%{margin-left:-8px}75%{margin-left:8px}}
+#mpBox .hill{position:absolute;transform:translate(-50%,-50%);font-size:38px;filter:drop-shadow(0 0 12px #fff29a);animation:mpH 1.2s ease-out}@keyframes mpH{from{opacity:0;transform:translate(-50%,-50%) scale(3)}}#mpBox .go{margin-top:8px;width:100%;min-height:50px;border:0;border-radius:14px;background:#d2302a;color:#fff;font:800 15px Malgun Gothic,sans-serif;cursor:pointer}`;document.head.appendChild(st);}
+function mpSpots(){const c=(x,z)=>[Math.max(9,Math.min(91,mx(x)/MW*100)),Math.max(9,Math.min(91,mz(z)/MH*100))];return[['감귤밭',...c(-36,28)],['마을 광장',...c(0,4)],['비밀 통로',...c(C2.D[0],C2.D[1])],['동쪽 바다',...c(88,7)]];}
+function mpOpen(){MP.i=0;MP.done=[];MP.bad=0;window.__frz=1;mpBox.style.display='flex';mpRender();}
+function mpRender(no){const S=mpSpots(),end=MP.i>=4,q=MP_Q[MP.i],land=VW()>VH(),W=Math.min(land?VW()-250:VW()*.94,(land?VH()*.93:VH()*.6)*MW/MH),hx=[Math.max(9,mx(-45)/MW*100),Math.max(9,mz(-35)/MH*100)];
+  mpBox.innerHTML=`<div class="w"><div class="q">${end?`<i>✨</i><b>조각이 모두 이어졌어요!</b><div>빛줄기가 모인 곳에…<br>지도에 없던 오름이 나타났다!</div><button class="go">새로 나타난 길 보기 ▶</button>`:`<div>🧩 신화 조각 ${MP.i+1}/4</div><i>${q[0]}</i><div style="font-weight:800">「${q[1]}」</div><b>${q[2]}</b><div>👉 지도에서 그곳을 눌러요!</div>`}</div><div class="m" style="width:${W}px;height:${W*MH/MW}px"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${MP.done.map(i=>end?`<line x1="${S[i][1]}" y1="${S[i][2]}" x2="${hx[0]}" y2="${hx[1]}" stroke="#ffe14a" stroke-width="4" vector-effect="non-scaling-stroke" stroke-dasharray="9 6"/>`:'').join('')}</svg>${S.map((s,i)=>`<button class="pin ${MP.done.includes(i)?'ok':''} ${no===i?'no':''} ${MP.bad>1&&i===MP.i?'hint':''}" data-i="${i}" style="left:${s[1]}%;top:${s[2]}%"><span>${MP.done.includes(i)?MP_Q[i][0]:'❔'}</span>${s[0]}</button>`).join('')}${end?`<div class="hill" style="left:${hx[0]}%;top:${hx[1]}%">⛰️</div>`:''}</div></div>`;
+  mpBox.querySelector('.m').prepend(bgc2());mpBox.querySelectorAll('.pin').forEach(b=>b.onclick=()=>mpPick(+b.dataset.i));const g=mpBox.querySelector('.go');if(g)g.onclick=mpDone;}
+let _bgc2=null;function bgc2(){if(!_bgc2){const L=LANDMARKS.splice(0);_bgc2=makeBg(3);LANDMARKS.push(...L);}return _bgc2;}
+function mpPick(i){if(MP.i>=4||MP.done.includes(i))return;if(i!==MP.i){MP.bad++;SFX.meh();mpRender(i);return;}MP.done.push(i);MP.i++;MP.bad=0;MP.i>=4?SFX.fanfare():SFX.ding();mpRender();}
+function mpDone(){mpBox.style.display='none';window.__frz=0;if(QS.c7===1){QS.c7=2;qsave();renderQHud();}
+  dialogue([{who:'halmang',text:'북서쪽 들판이구나. 거긴 평생 아무것도 없던 곳인데…'},{who:'halmang',text:'그래, 염소대장 아버님이라면 아실지도 모르겠다. 젊을 때부터 염소 따라 안 가 본 데가 없는 분이니까.'},{who:'goat',text:'"아버님이라면 우리 밥 주는 분이라게! 당장 가자게!"'},{who:'narr',text:'👉 흑염소 우리 안의 「염소대장 아버님」에게 가 보세요.',choices:[{label:'🐐 아버님께 바로 가기',run:()=>setTimeout(goDad,80)},{label:'걸어서 갈게요',run:()=>{}}]}]);}
+/* =====================================================================
+   돌문 : 시간과 날씨 맞추기 (누르면 진짜 하늘이 바뀜)
+   ===================================================================== */
+const SKY7={on:false,h:-1,w:-1,bad:0,ok:false},SK_H=[['🌅','아침',8],['☀️','한낮',12.5],['🌇','해 질 녘',18.25],['🌙','밤',22.5]],SK_W=[['☀️','맑음','clear'],['☁️','흐림','cloudy'],['🌬️','바람','windy'],['🌧️','비','rain']];
+const skBox=el('div','position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:27;display:none;background:#fff3cf;border:4px solid #e09b1a;border-radius:20px;padding:8px 12px;color:#3a2410;font:14px/1.35 Malgun Gothic,sans-serif;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.45);box-sizing:border-box');skBox.id='skBox';
+{const st=document.createElement('style');st.textContent=`#skBox .r{display:flex;gap:6px;margin-top:5px;align-items:center;justify-content:center}#skBox .r>b{width:42px;flex:none}#skBox button{flex:1;min-width:66px;min-height:50px;border:3px solid transparent;border-radius:13px;background:#fbe6b0;color:#3a2410;font:800 13px/1.2 Malgun Gothic,sans-serif;touch-action:manipulation;cursor:pointer}#skBox button span{font-size:19px;display:block}#skBox button.on{background:#ffd35a;border-color:#d2302a}#skBox button.hint{animation:pzP 1s infinite}html.port #skBox{width:95%;padding:8px 6px}html.port #skBox button{min-width:0}html.port body.touch #skBox{bottom:calc(var(--js) * 1.12 + 40px + env(safe-area-inset-bottom))}`;document.head.appendChild(st);}
+function skShow(on){if(on===SKY7.on)return;if(on&&(QS.c7!==3||SKY7.ok))return;SKY7.on=on;skBox.style.display=on?'block':'none';document.body.classList.toggle('pz',on);if(on){SKY7.h=SKY7.w=-1;skRender();}}
+function skRender(){const row=(n,L,k)=>`<div class="r"><b>${n}</b>${L.map((a,i)=>`<button data-k="${k}" data-i="${i}" class="${SKY7[k]===i?'on':''} ${SKY7.bad>1&&i===(k==='h'?2:3)&&SKY7[k]!==i?'hint':''}"><span>${a[0]}</span>${a[1]}</button>`).join('')}</div>`;
+  skBox.innerHTML=`<b>🪨 돌문의 글: <span style="color:#d2302a">「해가 바다에 잠기고, 하늘이 울 때 열리리라」</span></b><div style="font-size:12.5px">아버님 말씀을 떠올려 봐요 · 시간 하나, 날씨 하나를 클릭!</div>${row('시간',SK_H,'h')}${row('날씨',SK_W,'w')}`;skBox.querySelectorAll('button').forEach(b=>{b.onclick=()=>skPick(b.dataset.k,+b.dataset.i);b.onkeydown=e=>e.preventDefault();});}
+function skPick(k,i){if(SKY7.ok||!SKY7.on)return;SKY7[k]=i;SFX.found();if(k==='h')CLK.hour=SK_H[i][2];else setWeather(SK_W[i][2]);skRender();if(SKY7.h<0||SKY7.w<0)return;
+  if(SKY7.h===2&&SKY7.w===3){SKY7.ok=true;setTimeout(()=>{skShow(false);SKY7.ok=false;if(QS.c7!==3)return;QS.c7=4;qsave();renderQHud();SFX.fanfare();dialogue([{who:'narr',text:'(노을빛 빗방울이 돌문에 닿자, 문이 우르릉 떨리며 금빛으로 열린다!)'},{who:'goat',text:'"열렸다게! 저 냄새… 유채꽃이다게! 빨리 가자게!"'},{who:'narr',text:'(빛나는 문 너머로, 구름 위에 떠 있는 푸른 오름이 보인다.)',choices:[{label:'⛰️ 오름으로 들어가기',run:()=>hillStart(false)},{label:'조금 이따가요',run:()=>{}}]}]);},1500);}
+  else{SKY7.bad++;toast(SKY7.h!==2?'🌅 해가 바다에 잠기는 시간은 언제일까요?':'🌧️ 하늘이 울면 무엇이 내릴까요?',1900);skRender();}}
+/* =====================================================================
+   지도에 없는 오름
+   ===================================================================== */
+const HL_C=[420,0],HL={on:false},HL_REG=[['c',0,0,14],['r',-6,6,-60,-10],['c',0,-66,9.5],['r',-4,4,-98,-72],['c',0,-111,17]],HL_CP=[[0,5],[0,-11],[0,-66]];
+function hlY(z){const f=(a,b,k)=>{k=Math.max(0,Math.min(1,k));k=k*k*(3-2*k)*.35+k*.65;return a+(b-a)*k;};return z>-14?0:z>-58?f(0,11,(-14-z)/44):z>-74?11:z>-95?f(11,18,(-74-z)/21):18;}
+function hlD(x,z){let d=1e9;for(const q of HL_REG)d=Math.min(d,q[0]==='c'?Math.hypot(x-q[1],z-q[2])-q[3]:Math.hypot(Math.max(q[1]-x,0,x-q[2]),Math.max(q[3]-z,0,z-q[4]))||-1);return d;}
+function makeDeer(){const g=new THREE.Group(),w=new THREE.MeshStandardMaterial({color:0xfbfaf4,roughness:.6,emissive:0xbfe0ff,emissiveIntensity:.18}),gd=new THREE.MeshStandardMaterial({color:0xffe9a8,emissive:0xffc94a,emissiveIntensity:.7,roughness:.4}),dk=new THREE.MeshStandardMaterial({color:0x2a2430,roughness:.3}),sp=(p,a,b,c,m,x,y,z)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(1,22,16),m);o.scale.set(a,b,c);o.position.set(x,y,z);o.castShadow=true;p.add(o);return o;};
+  sp(g,.85,.82,1.35,w,0,2,0);sp(g,.6,.75,.62,w,0,2.5,1.05);const nk=new THREE.Mesh(new THREE.CapsuleGeometry(.4,1,6,14),w);nk.position.set(0,3.1,1.35);nk.rotation.x=.45;nk.castShadow=true;g.add(nk);g.legs=[];for(const[x,z]of[[-.45,.85],[.45,.85],[-.45,-.85],[.45,-.85]]){const l=new THREE.Group();l.position.set(x,1.6,z);const c=new THREE.Mesh(new THREE.CapsuleGeometry(.17,1.1,4,10),w);c.position.y=-.75;c.castShadow=true;l.add(c);sp(l,.2,.14,.24,gd,0,-1.45,.04);g.add(l);g.legs.push(l);}
+  const h=new THREE.Group();h.position.set(0,3.95,1.75);g.add(h);sp(h,.5,.48,.55,w,0,0,0);sp(h,.3,.26,.4,w,0,-.14,.5);sp(h,.11,.08,.08,dk,0,-.06,.88);for(const s of[-1,1]){sp(h,.09,.12,.06,dk,s*.3,.06,.42);sp(h,.14,.28,.08,w,s*.55,.28,-.05).rotation.z=-s*1;const br=(x,y,z,rz,l,r)=>{const o=new THREE.Mesh(new THREE.CapsuleGeometry(r,l,4,8),gd);o.position.set(s*x,y,z);o.rotation.z=-s*rz;h.add(o);};br(.35,.75,-.1,.45,.75,.075);br(.72,1.35,-.1,.5,.7,.06);br(.5,1.3,.05,-.3,.5,.05);br(1.05,1.35,0,1,.45,.045);br(.85,1.9,-.1,.1,.4,.04);}
+  sp(g,.2,.28,.2,gd,0,2.5,-1.4);g.head=h;return g;}
+const hlBtn=el('div','position:fixed;right:calc(170px + env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom));z-index:27;display:none');hlBtn.id='hlBtn';hlBtn.innerHTML='<button style="width:92px;height:92px;border-radius:50%;border:3px solid #fff3cf;background:radial-gradient(#fff2a0,#e8a81a);color:#3a2408;font:800 16px/1.25 Malgun Gothic,sans-serif;box-shadow:0 0 22px rgba(255,210,60,.85);touch-action:manipulation;padding:0"></button>';
+{const st=document.createElement('style');st.textContent='html.port body.touch #hlBtn{right:18px!important;bottom:calc(var(--js) * 1.12 + 112px + env(safe-area-inset-bottom))!important}';document.head.appendChild(st);const b=hlBtn.firstChild;b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();twThrow();});b.addEventListener('click',e=>{e.stopPropagation();if(!e.detail)twThrow();});}
+addEventListener('keydown',e=>{if(HL.on&&(e.key==='e'||e.key==='E')&&!e.repeat)twThrow();});
+const HL_FOOD=[['🌼','유채꽃'],['🌱','목초'],['🌾','라이그라스'],['🥬','양배추'],['🌼','유채꽃']];
+const HL_MEM=[[-77,'💭 "…바다뿐이던 세상에, 커다란 할망이 흙을 날라 섬을 만들었단다."'],[-83,'💭 "…할망이 처음 숨을 불어넣은 건, 작고 까만 염소 한 마리였지."'],[-89,'💭 "…장군아. 이 섬의 이야기를 네가 지켜 주렴. …그만 먹고, 듣고 있니?"']];
+const HILL={id:'hill',title:'지도에 없는 오름',icon:'⛰️',
+  enter(api){const[cx,cz]=HL_C,G=HL.G=new THREE.Group();scene.add(G);HL.ex=[];HL.hour0=CLK.hour;ENV.weather='clear';ENV.rainI=ENV.snowI=0;ENV.wLeft=200;const add=o=>{G.add(o);return o;},ex=o=>{scene.add(o);HL.ex.push(o);return o;};
+    /* 하늘 + 구름 바다 */
+    {const k=document.createElement('canvas');k.width=512;k.height=256;const q=k.getContext('2d'),gr=q.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#1c2a6a');gr.addColorStop(.28,'#5a5fb8');gr.addColorStop(.42,'#d99ac8');gr.addColorStop(.5,'#ffd9b0');gr.addColorStop(1,'#ffeeda');q.fillStyle=gr;q.fillRect(0,0,512,256);q.fillStyle='#fff';for(let i=0;i<130;i++){q.globalAlpha=.4+(i%5)*.12;q.fillRect((i*197)%512,(i*61)%92,i%7?1.2:2.2,i%7?1.2:2.2);}const tx=new THREE.CanvasTexture(k);tx.colorSpace=THREE.SRGBColorSpace;const s=add(new THREE.Mesh(new THREE.SphereGeometry(230,32,24),new THREE.MeshBasicMaterial({map:tx,side:THREE.BackSide,fog:false,depthWrite:false})));s.position.set(cx,2,cz-60);}
+    const cl=add(new THREE.Mesh(new THREE.CircleGeometry(226,48).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:(()=>{const k=document.createElement('canvas');k.width=k.height=256;const q=k.getContext('2d');q.fillStyle='#e9c3dc';q.fillRect(0,0,256,256);for(let i=0;i<60;i++){const x=(i*97)%256,y=(i*61)%256,r=18+(i*13)%30;for(const a of[-256,0,256])for(const b of[-256,0,256]){const g=q.createRadialGradient(x+a,y+b,0,x+a,y+b,r);g.addColorStop(0,'rgba(255,250,250,.8)');g.addColorStop(1,'rgba(255,250,250,0)');q.fillStyle=g;q.fillRect(x+a-r,y+b-r,r*2,r*2);}}const t=new THREE.CanvasTexture(k);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(14,14);return t;})(),fog:false})));cl.position.set(cx,-2.2,cz-60);HL.cl=[];const cm=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.85,fog:false});for(let i=0;i<34;i++){const a=i*2.4,r=42+(i*17)%60;if(hlD(Math.cos(a)*r,-58+Math.sin(a)*r*1.35)<17)continue;const c=add(new THREE.Mesh(new THREE.SphereGeometry(5+(i%4)*2,14,10),cm));c.scale.y=.4;c.position.set(cx+Math.cos(a)*r,-2.4+(i%3)*.6,cz-58+Math.sin(a)*r*1.35);HL.cl.push(c);}
+    /* 오름 땅 */
+    const g=new THREE.PlaneGeometry(96,184,96,150).rotateX(-Math.PI/2),P=g.attributes.position,col=new Float32Array(P.count*3),C=new THREE.Color(),A=new THREE.Color(0xd9c48a),B=new THREE.Color(0x7dbb52),D=new THREE.Color(0x4d8f45);for(let i=0;i<P.count;i++){const x=P.getX(i),z=P.getZ(i)-55,d=hlD(x,z),n=Math.sin(x*.9)*Math.cos(z*.8);P.setZ(i,z);P.setY(i,hlY(z)-Math.min(24,Math.max(0,d-.9)*.8)+(d>1.5?n*.35:0));C.copy(B).lerp(D,Math.max(0,Math.min(1,d*.12+n*.2+.1)));if(z>-97)C.lerp(A,.8*Math.max(0,Math.min(1,(2.9+Math.sin(z*.35)*.4-Math.abs(x))/1.6)));col.set([C.r,C.g,C.b],i*3);}g.setAttribute('color',new THREE.BufferAttribute(col,3));g.computeVertexNormals();const gm=add(new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1})));gm.position.set(cx,0,cz);gm.receiveShadow=true;
+    /* 억새 · 유채 */
+    const N=620,im=add(new THREE.InstancedMesh(new THREE.ConeGeometry(.09,1.3,4).translate(0,.6,0),new THREE.MeshStandardMaterial({color:0xffffff,roughness:1}),N)),M=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Euler();let n=0;for(let i=0;n<N&&i<9000;i++){const x=((i*7.31)%60)-30,z=18-((i*3.77)%148),d=hlD(x,z);if(d<-.3||d>9)continue;E.set(Math.sin(i)*.25,i,Math.cos(i)*.25);const s=.7+(i%5)*.14;M.compose(new THREE.Vector3(cx+x,hlY(z)-Math.max(0,d-.9)*.8-.1,cz+z),Q.setFromEuler(E),new THREE.Vector3(s,s,s));im.setMatrixAt(n,M);im.setColorAt(n,C.setHex(i%3?0xe6cf94:0xffd92e));n++;}im.count=n;im.frustumCulled=false;
+    /* 백록담 */
+    const lk=add(new THREE.Mesh(new THREE.CircleGeometry(9,40).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x9fe6ff,fog:false})));lk.position.set(cx,16.6,cz-134);const rk=new THREE.MeshStandardMaterial({color:0x55505c,roughness:.95,flatShading:true});for(let i=0;i<16;i++){const a=i/16*6.283,o=add(new THREE.Mesh(new THREE.DodecahedronGeometry(1.3+(i%3)*.4,0),rk));o.position.set(cx+Math.cos(a)*18.4,18.2,cz-111+Math.sin(a)*18.4);if(Math.abs(Math.cos(a))<.3){o.scale.setScalar(.5);if(Math.sin(a)>0)o.visible=false;}o.castShadow=true;}
+    /* 길을 막은 바위 */
+    HL.rock=new THREE.Group();for(let i=0;i<5;i++){const o=new THREE.Mesh(new THREE.DodecahedronGeometry(1.5,0),rk);o.position.set((i-2)*2.5,.9+(i%2)*.3,(i%2)*.4);o.castShadow=true;HL.rock.add(o);}HL.rock.position.set(cx,0,cz-13.4);add(HL.rock);
+    const gt=HL.goat=ex(makeGoat({body:0x151416,snout:0x3a3036},1.35));gt.position.set(cx-3,0,cz+1);
+    const ar=HL.ar=ex(new THREE.Mesh(arrowGeo,new THREE.MeshBasicMaterial({color:0xff3a2a,transparent:true,opacity:.95,depthWrite:false,fog:false,side:THREE.DoubleSide})));ar.renderOrder=7;
+    HL.warn=[-4,0,4].map(x=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(3,1,1,10),new THREE.MeshBasicMaterial({color:0xff2a2a,transparent:true,opacity:.4,depthWrite:false,fog:false,side:THREE.DoubleSide}));m.visible=false;ex(m);return{m,x};});
+    HL.roll=[];HL.it=[];HL.n=0;HL.mem=0;HL.boss=null;HL.over=false;HL.hp=lvMax();HL.inv=1;HL.rt=2;HL.cp=HL.replay?1:QS.c7cp;HL.opened=HL.cp>=1;HL.rock.visible=!HL.opened;HL.on=true;HL.ph='';
+    if(HL.cp===0)[[-8,4],[8,5],[-9,-5],[9,-5],[2,-9]].forEach(([x,z],i)=>{const s=ex(new THREE.Sprite(new THREE.SpriteMaterial({map:icon(HL_FOOD[i][0]),transparent:true,fog:false})));s.scale.set(1.3,1.3,1);const r=ex(new THREE.Mesh(new THREE.RingGeometry(.8,1.1,26).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffe14a,transparent:true,opacity:.85,depthWrite:false,fog:false})));r.position.set(cx+x,.1,cz+z);s.position.set(cx+x,1,cz+z);HL.it.push({s,r,x:cx+x,z:cz+z,k:HL_FOOD[i]});});
+    api.setBlocked((x,z)=>{const a=x-cx,b=z-cz;return hlD(a,b)>-.3||(!HL.opened&&b<-11.4)||(!!HL.boss&&b>-95);});const s=HL_CP[HL.cp];api.setFloor(hlY(s[1]));api.placePlayer(cx+s[0],cz+s[1],Math.PI);player.position.y=floorY;api.setCamera({yaw:0,pitch:.62,dist:VH()>VW()?23:touchOn()?16:18});gt.position.set(cx-2.5,hlY(s[1]),cz+s[1]-1);hlBtn.style.display='none';
+    if(!HL.cp)setTimeout(()=>dialogue([{who:'hero',text:'우와… 구름 위에 오름이 떠 있어!'},{who:'goat',text:'"…못 가겠다게. (장군이가 그 자리에 털썩 주저앉는다.)"'},{who:'hero',text:'장군아, 왜 그래? 어디 아파?!'},{who:'goat',text:'"배고프다게. 밥 먹기 전엔 한 발짝도 못 간다게."'},{who:'narr',text:'👉 들판에 있는 먹이 5개를 모아 장군이에게 주세요!'}]),700);
+    else if(HL.replay)toast('⛰️ 정상까지 다시 한번!',1600);},
+  update(dt,t,api){if(!HL.on)return;const p=player.position,[cx,cz]=HL_C;let lx=p.x-cx,lz=p.z-cz;CLK.hour=16.8;ENV.weather='clear';api.setFloor(hlY(lz));HL.cl.forEach((c,i)=>c.position.x+=Math.sin(t*.1+i)*dt*.3);
+    const g=HL.goat,sit=HL.cp===0;if(!HL.scene){const dx=p.x-g.position.x,dz=p.z-g.position.z,d=Math.hypot(dx,dz);let sp=0;if(!sit&&d>2.8){sp=Math.min(18,(d-2.3)*4);g.position.x+=dx/d*sp*dt;g.position.z+=dz/d*sp*dt;}if(d>1)g.rotation.y=Math.atan2(dx,dz);g.userData.legs.forEach((l,i)=>l.rotation.x=sit?-1.1:sp>.5?Math.sin(t*14+i*1.6)*.6:0);g.position.y=hlY(g.position.z-cz)-(sit?.35:0);}
+    for(const o of HL.it)o.s.position.y=1+Math.sin(t*3+o.x)*.15;if(HL.opened&&HL.rock.visible){HL.rock.position.y-=dt*3;if(HL.rock.position.y<-4)HL.rock.visible=false;}
+    if(QD.open||HL.over){HL.ar.visible=false;player.visible=true;return;}
+    HL.inv=Math.max(0,HL.inv-dt);player.visible=HL.inv<=0||Math.sin(t*28)>-.2;let tg=null,hud='',hint='',hp=true;
+    if(HL.cp===0){hp=false;let b=null,bd=1e9;for(const o of HL.it.slice()){const d=Math.hypot(p.x-o.x,p.z-o.z);if(d<1.45){scene.remove(o.s,o.r);HL.it.splice(HL.it.indexOf(o),1);HL.n++;SFX.found();toast(`${o.k[0]} ${o.k[1]} (${HL.n}/5)`,1000);continue;}if(d<bd){bd=d;b=o;}}
+      hud=HL.n<5?`🐐💤 배고픈 장군이 · 먹이 ${HL.n}/5`:'🍽️ 장군이에게 먹이 주기';hint=HL.n<5?'노란 빛이 나는 먹이를 주워요':'먹이를 다 모았어요! 장군이에게 가까이 가요';tg=b?[b.x,b.z]:[g.position.x,g.position.z];if(HL.n>=5&&Math.hypot(p.x-g.position.x,p.z-g.position.z)<2.6)hlFeed();}
+    else if(!HL.boss){if(HL.cp===1){hud='🪨 구르는 돌 비탈';hint=hlRoll(dt,t,lx,lz)||'🏃 빨간 길을 피해 위로 올라가요!';if(lz<-60){hlCp(2);for(const r of HL.roll)scene.remove(r.m);HL.roll=[];HL.warn.forEach(w=>w.m.visible=false);if(!HL.replay)toast('✨ 바람에 실려 오래된 목소리가 들려요…',2000);}tg=[cx,cz-62];}
+      else{hp=false;hud='💭 기억의 계단';hint='정상으로 올라가요';tg=[cx,cz-102];while(!HL.replay&&HL.mem<3&&lz<HL_MEM[HL.mem][0])toast(HL_MEM[HL.mem++][1],3600);if(lz<-99)hlBoss();}}
+    else{const B=HL.boss,dx=p.x-B.x,dz=p.z-B.z,d=Math.hypot(dx,dz)||1,ins=(x,z)=>Math.hypot(x-cx,z-cz+111)<14;twTick(dt,t);if(HL.over)return;B.t-=dt;let run=0;
+      if(B.st==='walk'){B.a=Math.atan2(dx,dz);if(d>7){const nx=B.x+dx/d*2.4*dt,nz=B.z+dz/d*2.4*dt;if(ins(nx,nz)){B.x=nx;B.z=nz;run=.4;}}hint=TW.am?'🌼 던지기 버튼이나 화면을 클릭 클릭!':'🌼 노란 화살표를 따라가 유채꽃을 주워요!';if(B.t<=0){B.k=(B.k||0)+1;if(B.k%2){B.st='wave';B.t=2.6;B.r=0;SFX.talk();}else{B.st='aim';B.t=1.25;SFX.talk();}}}
+      else if(B.st==='wave'){if(B.t>1.7){hint='⬆️ 하얀 물결이 와요! 「점프」 준비!';B.g.position.y=18+(2.6-B.t)*1.4;B.hit=0;}else{B.r+=dt*11;hint='⬆️ 물결이 닿을 때 「점프」!';B.ring.visible=true;B.ring.position.set(B.x,18.12,B.z);B.ring.scale.setScalar(Math.max(.1,B.r));if(!B.hit&&Math.abs(d-B.r)<.75){B.hit=1;if(jy<.25)hlHurt('🌊 물결은 「점프」로 넘어요!');}}if(B.t<=0){B.ring.visible=false;B.st='walk';B.t=2.6;}}
+      else if(B.st==='aim'){if(B.t>.55)B.a=Math.atan2(dx,dz);hint='🔴 빨간 길에서 옆으로 비켜요!';B.line.visible=true;B.line.position.set(B.x+Math.sin(B.a)*9,18.1,B.z+Math.cos(B.a)*9);B.line.rotation.y=B.a;if(B.t<=0){B.line.visible=false;B.st='dash';B.t=1.3;}}
+      else if(B.st==='dash'){run=1;const nx=B.x+Math.sin(B.a)*17*dt,nz=B.z+Math.cos(B.a)*17*dt;if(ins(nx,nz)&&B.t>0){B.x=nx;B.z=nz;if(Math.hypot(p.x-B.x,p.z-B.z)<1.7&&jy<1.4)hlHurt('🦌 빨간 길에서 비켜요!');}else{B.st='dizzy';B.t=3.8;toast('💫 백록이 숨을 고르고 있어요! 지금 던지면 두 배!',1700);}hint='💨';}
+      else{hint='💫 지금 던지면 두 배! 클릭 클릭!';if(B.t<=0){B.st='walk';B.t=2.4;}}
+      B.g.position.x=B.x;B.g.position.z=B.z;if(!(B.st==='wave'&&B.t>1.7))B.g.position.y=18;B.g.rotation.y=B.a;B.g.head.rotation.x=B.st==='dizzy'?.6+Math.sin(t*6)*.12:0;B.g.legs.forEach((l,i)=>l.rotation.x=Math.sin(t*(run>.6?20:9)+(i%3?0:Math.PI))*run*.8);B.fog.material.opacity=.1+.42*B.hp/100;B.fog.scale.setScalar(2.5+Math.sin(t*3)*.12);
+      if(!TW.am){const c=twNear();if(c)tg=[c.x,c.z];}const b=hlBtn.firstChild,k=`🌼 ${TW.am}<br>던지기`;if(HL.ph!==k){HL.ph=k;b.innerHTML=k;}hud='';HL.hudB=hpBar('🦌 백록 · 망각의 안개',B.hp);}
+    HL.ar.visible=!!tg;if(tg){const a=Math.atan2(tg[0]-p.x,tg[1]-p.z),x=p.x+Math.sin(a)*1.8,z=p.z+Math.cos(a)*1.8;HL.ar.position.set(x,Math.max(hlY(z-cz),hlY(lz))+.16,z);HL.ar.rotation.set(0,a+Math.PI,0);if(Math.abs(hlY(z-cz)-hlY(lz))>.1){HL.ar.rotation.order='YXZ';HL.ar.rotation.x=Math.cos(a)<0?.25:-.25;}}
+    api.hud((hud?`<div style="font-weight:800;color:#ffd35a;font-size:15px">${hud}</div>`:HL.hudB||'')+(hp?`<div>${'❤️'.repeat(Math.max(0,HL.hp))}${'🖤'.repeat(Math.max(0,lvMax()-HL.hp))}</div>`:''));api.hint(hint);},
+  exit(){HL.on=false;HL.scene=false;twStop();player.visible=true;hlBtn.style.display='none';CLK.hour=HL.hour0>=19||HL.hour0<6?10:HL.hour0;for(const r of HL.roll)scene.remove(r.m);for(const o of HL.ex)scene.remove(o);if(HL.G){scene.remove(HL.G);HL.G.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material&&o.material.map&&o.type!=='Sprite')o.material.map.dispose();});}HL.G=null;HL.roll=[];HL.it=[];HL.ex=[];HL.boss=null;}};
+function hlCp(n){HL.cp=n;if(!HL.replay&&n>QS.c7cp){QS.c7cp=n;qsave();}toast('🚩 여기까지 저장됐어요',1300);}
+function hlFeed(){HL.over=true;for(let i=0;i<5;i++)setTimeout(()=>{SFX.found();},i*260);setTimeout(()=>dialogue([{who:'goat',text:'"와작와작와작… 꺼억~! 살았다게!"'},{who:'goat',text:'"그런데 이상하다게. 이 유채꽃 맛… 아주아주 오래전에도 먹어 본 것 같다게."'},{who:'hero',text:'오래전? 여기 와 본 적이 있는 거야?'},{who:'goat',text:'"모르겠다게. 일단 힘이 나니까 저 바위쯤은 문제없다게! 에잇, 박치기!!"'}],()=>{HL.over=false;HL.opened=true;SFX.fanfare();hlCp(1);HL.goat.userData.legs.forEach(l=>l.rotation.x=0);}),1500);}
+function hlRoll(dt,t,lx,lz){const[cx,cz]=HL_C,p=player.position;let hint='';
+  HL.rt-=dt;if(HL.rt<=0&&lz<-14&&lz>-52){HL.rt=2.1;let i=lx<-2?0:lx>2?2:1;if(Math.random()<.35)i=(i+1)%3;for(const k of Math.random()<.35?[i,(i+1)%3]:[i]){const w=HL.warn[k];w.t=1.05;w.z0=Math.max(-59,lz-25);}SFX.talk();}
+  HL.warn.forEach(w=>{if(!(w.t>0)){w.m.visible=false;return;}w.t-=dt;hint='🔴 돌이 굴러와요! 빨간 줄에서 비켜요!';const a=w.z0,b=Math.min(-10,lz+7),P=w.m.geometry.attributes.position;for(let i=0;i<P.count;i++){const z=b+(a-b)*Math.floor(i/2)/10;P.setXYZ(i,(i%2?1.5:-1.5),hlY(z)+.14,z);}P.needsUpdate=true;w.m.geometry.computeBoundingSphere();w.m.position.set(cx+w.x,0,cz);w.m.material.opacity=.3+.2*Math.sin(t*16);w.m.visible=true;if(w.t<=0){const m=new THREE.Mesh(new THREE.DodecahedronGeometry(1.25,0),new THREE.MeshStandardMaterial({color:0x5a5560,roughness:.9,flatShading:true}));m.castShadow=true;m.position.set(cx+w.x,0,cz+w.z0);scene.add(m);HL.roll.push({m,x:cx+w.x,z:cz+w.z0});}});
+  for(const r of HL.roll.slice()){r.z+=dt*12.5;r.m.position.set(r.x,hlY(r.z-cz)+1.15,r.z);r.m.rotation.x+=dt*10;if(Math.abs(p.x-r.x)<1.75&&Math.abs(p.z-r.z)<1.6&&jy<1.3)if(HL.inv<=0){hlHurt('🪨 데굴! 빨간 줄이 보이면 옆으로!');p.z=Math.min(cz-11,p.z+3);pvx=pvz=0;}if(r.z-cz>-9){scene.remove(r.m);HL.roll.splice(HL.roll.indexOf(r),1);}}
+  return hint;}
+function hlHurt(m){if(HL.inv>0||HL.over)return;HL.hp--;HL.inv=2;SFX.meh();toast(m,1300);if(HL.hp<=0){HL.hp=lvMax();HL.inv=3.5;toast('🐐 장군이가 유채꽃을 나눠 줬어요. 하트가 가득!',2200);}}
+function hlBoss(){const[cx,cz]=HL_C,ex=o=>{scene.add(o);HL.ex.push(o);return o;},g=ex(makeDeer());HL.hp=lvMax();const fog=new THREE.Mesh(new THREE.SphereGeometry(1,24,18),new THREE.MeshBasicMaterial({color:0x4a3a78,transparent:true,opacity:.5,depthWrite:false}));fog.position.y=2.4;fog.scale.setScalar(2.5);g.add(fog);
+  const ring=ex(new THREE.Mesh(new THREE.RingGeometry(.94,1.06,60).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.9,depthWrite:false,fog:false})));ring.visible=false;const line=ex(new THREE.Mesh(new THREE.PlaneGeometry(3,18).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xff2a2a,transparent:true,opacity:.45,depthWrite:false,fog:false})));line.visible=false;
+  const B=HL.boss={g,fog,ring,line,x:cx,z:cz-117,a:0,st:'walk',t:2.5,hp:100};g.position.set(B.x,18,B.z);player.position.z=Math.min(player.position.z,cz-101);HL.goat.position.set(cx-3,18,cz-101);MGAPI.setCamera({pitch:.88,dist:VH()>VW()?29:24});hlBtn.style.display='block';
+  twStart({center:[cx,cz-111],r:15,inside:(x,z)=>hlD(x-cx,z-cz)<-1.6&&z-cz<-98,floor:()=>18,kind:'flower',max:7,ammo:6,target:()=>HL.boss&&!HL.over?{x:B.x,y:20.4,z:B.z,dbl:B.st==='dizzy'}:null,hit:d=>{B.hp-=d;if(B.hp<=0)hlWin();}});
+  dialogue(HL.replay?[{who:'deer',text:'"다시 왔구나. 좋다, 마음껏 던져 보거라!"'}]:[{who:'deer',text:'"멈추어라. 이 오름은 잊힌 이야기들이 잠든 곳."'},{who:'hero',text:'저희는 장군이의 기억을 찾으러 왔어요!'},{who:'deer',text:'"장군… 그 이름은… 으윽! 안개가, 망각의 안개가 나를…!"'},{who:'goat',text:'"저 까만 안개를 걷어 내야 한다게! 빛나는 유채꽃을 던지라게! …아까워도 던지라게!"'}]);}
+function hlWin(){if(HL.over)return;HL.over=true;const B=HL.boss;twStop();hlBtn.style.display='none';B.line.visible=B.ring.visible=B.fog.visible=false;SFX.fanfare();recAdd('hill');
+  if(HL.replay){toast('🦌 "훌륭하다. 또 오거라."',2000);setTimeout(()=>hlLeave(()=>{QS.coins+=100;qsave();renderQHud();toast('🪙 코인 +100',2200);}),1500);return;}
+  const[cx,cz]=HL_C;setTimeout(()=>dialogue([{who:'deer',text:'"…안개가 걷혔다. 고맙구나, 아이야. 그리고……"'},{who:'narr',text:'(백록이 장군이 앞에 천천히 무릎을 꿇는다.)'},{who:'deer',text:'"삼백 년을 기다렸습니다. 제주의 첫 번째 이야기꾼, 이야기의 수호자시여."'},{who:'goat',text:'"나, 나 말이냐게? 나는 밥 먹고 자는 것밖에 모른다게."'},{who:'hero',text:'맞다! 아버님이 주신 황칠나무 잎!',choices:[{label:'🍃 장군이에게 황칠나무 잎 먹이기',run:hlMemory}]}]),900);}
+function hlMemory(){const[cx,cz]=HL_C,B=HL.boss,g=HL.goat;fadeTo(1,400);window.__frz=1;setTimeout(()=>{HL.scene=true;MGAPI.setFloor(18);MGAPI.placePlayer(cx+2.6,cz-112,-2.2);player.position.y=floorY=18;g.position.set(cx-.4,18,cz-115);g.rotation.y=.25;B.g.position.set(cx-4.8,17.7,cz-116.5);B.g.rotation.y=1.1;B.g.head.rotation.x=.5;mgBox.style.display=mgHint.style.display='none';MGAPI.setCamera({yaw:0,pitch:.2,dist:VH()>VW()?22:12.5});fadeTo(0,700);},500);
+  setTimeout(()=>{SFX.fanfare();const a=accMesh('antler');g.add(a);const hl=new THREE.Mesh(new THREE.TorusGeometry(1.5,.07,10,48),new THREE.MeshBasicMaterial({color:0xffe27a,fog:false}));hl.position.set(0,1.5,-.6);g.add(hl);const L=new THREE.PointLight(0xffe08a,40,16,1.4);L.position.set(0,3,1);g.add(L);const S=['🍊','🗿','🔥','🌊'].map((c,i)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:icon(c),transparent:true,fog:false}));s.scale.set(.8,.8,1);scene.add(s);HL.ex.push(s);return s;});let k=0;const iv=setInterval(()=>{if(!HL.on){clearInterval(iv);return;}k+=.03;g.position.y=18+Math.min(.7,k*.35)+Math.sin(k*2)*.08;hl.rotation.z=k*.6;S.forEach((s,i)=>{const q=k*.8+i*1.571;s.position.set(g.position.x+Math.cos(q)*2.4,g.position.y+1.6+Math.sin(q*2)*.3,g.position.z+Math.sin(q)*2.4);});},30);},1700);
+  setTimeout(()=>dialogue([{who:'narr',text:'(장군이의 몸이 금빛으로 떠오른다. 잊고 있던 기억이 파도처럼 밀려온다.)'},{who:'goat',text:'"…기억났다게. 할망이 바다에서 섬을 들어 올리던 날, 나는 바로 그 옆에 있었다게."'},{who:'goat',text:'"할망은 나에게 말했다게. 『이 섬의 모든 이야기를 지켜 다오.』 나는 태초부터 제주의 이야기를 지켜 온 수호자였다게!"'},{who:'hero',text:'그런데… 왜 다 잊어버린 거야?'},{who:'goat',text:'"……그게 말이다게."'},{who:'goat',text:'"어느 봄날, 유채꽃밭이 너무 맛있어 보였다게. 딱 한 입만 먹으려고 했다게."'},{who:'deer',text:'"…한라산 아래 유채꽃을 전부 드시고, 배가 불러 삼백 년을 주무셨지요."'},{who:'hero',text:'세상을 지키는 수호자가… 많이 먹어서 다 까먹었다고?!'},{who:'goat',text:'"후회는 없다게. 정말 맛있었다게."'},
+    {who:'voice',text:'"…호호. 여전하구나, 내 오랜 벗아. 마지막 이야기에서 기다리고 있으마…"'},{who:'narr',text:'(네 개의 신화 조각이 하나로 이어진다. 그런데 한가운데, 조각 하나만큼의 자리가 비어 있다.)'}],()=>hlLeave(()=>{QS.c7=5;QS.c7cp=0;qsave();renderQHud();c7Talk();})),4200);}
+function hlLeave(after){const rep=HL.replay;mgTransition(rep?'⛰️ 오름 정복!':'⛰️ 지도에 없는 오름',rep?'돌문 앞으로 돌아가요…':'춘자 할망에게 돌아가요…',()=>{try{HILL.exit();}catch(e){console.warn(e);}hubBack();const T=rep?V7.P:CH_POS,[x,z]=openSpot(T[0]+1.6,T[1]+(rep?3.4:1.9),.5),fc=Math.atan2(T[0]-x,T[1]-z);player.position.set(x,H(x,z),z);floorY=H(x,z);jy=0;vy=0;window.__v.facing=fc;window.__v.yaw=fc+Math.PI;V7.in=1;},()=>setTimeout(after,200));}
+function hillStart(rep){if(MG.state!=='hub')return;MG.state='starting';HL.replay=!!rep;mgTransition('⛰️ 지도에 없는 오름','구름 위의 오름으로…',()=>{skShow(false);window.__mgActive=true;hubHud(false);mgBox.style.display='block';mgHint.style.display='block';MG.state='play';MG.active=HILL;HILL.enter(MGAPI);},null);}
+window.__hl={HL,HL_C,hlY,hlD,hillStart,goGate,V7,SKY7,MP,c7Objective,c7Talk};
 
 const tmp=new THREE.Vector3(),camFocus=new THREE.Vector3(0,1.8,32);const clock=new THREE.Clock();let t=0,effPitch=pitch,effDist=dist;
 function loop(){

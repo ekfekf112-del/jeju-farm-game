@@ -16,7 +16,7 @@ function goHalmang(){if(MG.state!=='hub'||window.__frz)return;const[sx,sz]=openS
   mgTransition('','',()=>{player.position.set(sx,H(sx,sz),sz);floorY=H(sx,sz);jy=0;vy=0;window.__v.facing=fc;window.__v.yaw=fc+Math.PI;UX.inCh=true;},()=>setTimeout(()=>{if(!QD.open)talkChunja();},150));}
 /* ---- 목표 / 안내 ---- */
 function c4Objective(){const c=QS.c4;
-  if(c===0)return{head:H4,obj:'춘자 할망에게 말 걸기 → 제4장 시작',hint:'할망 곁에 가면 저절로 이야기가 시작돼요',go:true};
+  if(c===0)return{head:H4,obj:'춘자 할망에게 말 걸기',hint:'할망 곁에 가면 저절로 이야기가 시작돼요',go:true};
   if(c===1)return{head:H4,obj:'비밀 통로로 들어가 요정들 쫓아가기',hint:'북쪽 바위 문 안쪽',go:true};
   if(c===2)return{head:H4,obj:'춘자 할망에게 되찾은 물건 전하기',hint:'',go:true};
   return{head:'🎉 제4장까지 모두 완료!',obj:'다음 이야기: 제5장 용암동굴의 심장 (준비 중)',hint:'할망 가게 · 염소 꾸미기 · 비밀 통로에서 돌요정 다시 만나기',go:false};}
@@ -38,14 +38,14 @@ function c4Talk(){if(!c4Active())return false;const c=QS.c4;
       {who:'hero',text:'요정들이 훔친 게 아니었어요. 물건에 담긴 기억이 사라지지 않게 지켜 주고 있었대요.'},{who:'halmang',text:'…그랬구나. 고마운 아이들이네. 그런데 기억이 왜 사라지고 있을까?'},{who:'hero',text:'까망이 말로는, 용암동굴 깊은 곳에 있는 "제주의 심장"이 약해지고 있대요.'},{who:'halmang',text:'제주의 심장이라… 큰일이구나. 우선 이걸 받고 푹 쉬거라, 아가.'}],payC4);return true;}
   return false;}
 function payC4(){if(QS.c4>=3)return;QS.c4=3;QS.coins+=250;QS.xp=(QS.xp||0)+250;QS.items.pebble=1;qsave();renderQHud();SFX.fanfare();
-  clearCard({no:4,title:'현무암 요정들의 소동',rows:[`✨ 경험치 +250 (Lv.${1+Math.floor(QS.xp/100)})`,'🪙 코인 +250','🏮 감귤 등불 · 「번쩍!」 기술','💎 요정의 조약돌 <small>→ 까망이의 우정 선물</small>'],
-    open:['할망 가게에 새 물건 「💎 빛나는 목걸이」 (Lv.6)','비밀 통로에서 돌요정과 다시 놀기 (코인 60)'],next:'약해지는 「제주의 심장」!<br>할망에게 한 번 더 말을 걸면 제5장이 시작돼요!',btn:'👵 바로 이어서 듣기',go:goHalmang});}
+  clearCard({no:4,title:'현무암 요정들의 소동',rows:['🪙 코인 +250','🏮 감귤 등불 · 「번쩍!」 기술','💎 요정의 조약돌 <small>→ 까망이의 우정 선물</small>'],
+    open:['할망 가게에 새 물건 「💎 빛나는 목걸이」','비밀 통로에서 돌요정과 다시 놀기 (코인 60)'],next:'약해지는 「제주의 심장」!<br>할망에게 한 번 더 말을 걸면 제5장이 시작돼요!',btn:'👵 바로 이어서 듣기',go:goHalmang});}
 /* ---- 장 클리어 카드 (공통) : 다음에 할 일을 크게, 버튼 하나로 바로 이동 ---- */
 function clearCard(o){const m=el('div','position:fixed;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;background:radial-gradient(rgba(255,190,90,.35),rgba(15,10,28,.93));opacity:0;transition:opacity .5s');m.className='clearCard';
   m.innerHTML=`<div class="ccBox"><div class="ccA"><div style="font-size:13px;color:#b5651d;font-weight:800">🏆 제${o.no}장 완료!</div><div style="font-size:21px;font-weight:800;margin:0 0 6px;line-height:1.25">${o.title}</div>
    <div style="text-align:left;background:#fbe6b0;border-radius:14px;padding:7px 12px">${o.rows.join('<br>')}</div>
    ${o.open?`<div style="margin:6px 4px 0;text-align:left;font-size:13px"><b style="color:#2e7d32">🔓 새로 열린 것</b><br>${o.open.map(x=>'· '+x).join('<br>')}</div>`:''}</div>
-   <div class="ccB"><div style="background:#d2302a;color:#fff;border-radius:14px;padding:8px 12px;font-weight:800;font-size:15.5px">👉 다음 할 일<br>${o.next}</div>
+   <div class="ccB"><div style="background:#d2302a;color:#fff;border-radius:14px;padding:8px 12px;font-weight:800;font-size:15.5px">👉 다음 할 일<br>${o.next}</div><div style="margin-top:6px;font-size:12.5px;color:#7a5a30">🛒 모은 코인은 「염소대장 아버님 상점」에서 쓸 수 있어요</div>
    <button class="ccGo" style="margin-top:10px;width:100%;min-height:50px;border:0;border-radius:16px;background:#e0641a;color:#fff;font:800 17px Malgun Gothic,sans-serif;cursor:pointer">${o.btn}</button>
    ${o.go?'<button class="ccNo" style="margin-top:4px;min-height:40px;border:0;background:none;color:#7a5a30;font:700 14px Malgun Gothic,sans-serif;text-decoration:underline;cursor:pointer">나중에 할게요</button>':''}</div></div>`;
   document.body.appendChild(m);requestAnimationFrame(()=>m.style.opacity='1');
@@ -55,7 +55,7 @@ function clearCard(o){const m=el('div','position:fixed;inset:0;z-index:55;displa
 body.mg #toast{top:calc(92px + env(safe-area-inset-top))!important}`;document.head.appendChild(st);}
 /* ---- 다음 장을 아직 시작하지 않았으면 할망에게 가라고 가끔 다시 알려 줌 ---- */
 let _nudgeT=8;
-function nudgeTick(dt){let n=0;if(orActive()&&QS.ch2s===0)n=2;else if(!orActive()&&c2Active()&&QS.c2===0)n=3;else if(c4Active()&&QS.c4===0)n=4;else if(c5Active()&&QS.c5===0)n=5;else if(c6Active()&&QS.c6===0)n=6;
+function nudgeTick(dt){let n=0;if(orActive()&&QS.ch2s===0)n=2;else if(!orActive()&&c2Active()&&QS.c2===0)n=3;else if(c4Active()&&QS.c4===0)n=4;else if(c5Active()&&QS.c5===0)n=5;else if(c6Active()&&QS.c6===0)n=6;else if(c7Active()&&QS.c7===0)n=7;
   if(!n||uxBusy()||document.querySelector('.clearCard')){_nudgeT=Math.max(_nudgeT,4);return;}
   if(Math.hypot(player.position.x-CH_POS[0],player.position.z-CH_POS[1])<6)return;
   _nudgeT-=dt;if(_nudgeT>0)return;_nudgeT=30;
@@ -175,7 +175,7 @@ function baChunks(dt,t){const p=player.position;
 function baThrow(){if(!BA.on||BA.ph!==2||BA.over||QD.open||BA.tcd>performance.now())return;if(!BA.am){toast('🪨 돌이 없어요! 바닥의 현무암 덩어리를 주워요',1200);BA.tcd=performance.now()+500;return;}BA.tcd=performance.now()+260;BA.am--;const p=player.position,B=BA.boss;window.__v.facing=Math.atan2(B.x-p.x,B.z-p.z);
   const m=new THREE.Mesh(new THREE.DodecahedronGeometry(.32,0),new THREE.MeshStandardMaterial({color:0x8a8496,emissive:0x7fd8ff,emissiveIntensity:.8,flatShading:true}));m.position.set(p.x,p.y+1.6,p.z);scene.add(m);BA.sh.push({m,l:2.5});SFX.talk();}
 /* 떠오르는 숫자 */
-function baPop(tx,x,z,big){const c=document.createElement('canvas');c.width=128;c.height=64;const k=c.getContext('2d');k.font='900 46px Malgun Gothic,sans-serif';k.textAlign='center';k.lineWidth=8;k.strokeStyle='#2a0a14';k.strokeText(tx,64,48);k.fillStyle=big?'#ffe14a':'#fff';k.fillText(tx,64,48);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false,fog:false}));s.scale.set(big?3.4:2.4,big?1.7:1.2,1);s.renderOrder=45;s.position.set(x+(Math.random()-.5)*1.5,3.8,z);scene.add(s);let n=0;const iv=setInterval(()=>{s.position.y+=.09;s.material.opacity=1-n/14;if(++n>14){clearInterval(iv);scene.remove(s);s.material.map.dispose();}},45);}
+function baPop(tx,x,z,big,y){const c=document.createElement('canvas');c.width=128;c.height=64;const k=c.getContext('2d');k.font='900 46px Malgun Gothic,sans-serif';k.textAlign='center';k.lineWidth=8;k.strokeStyle='#2a0a14';k.strokeText(tx,64,48);k.fillStyle=big?'#ffe14a':'#fff';k.fillText(tx,64,48);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false,fog:false}));s.scale.set(big?3.4:2.4,big?1.7:1.2,1);s.renderOrder=45;s.position.set(x+(Math.random()-.5)*1.5,y||3.8,z);scene.add(s);let n=0;const iv=setInterval(()=>{s.position.y+=.09;s.material.opacity=1-n/14;if(++n>14){clearInterval(iv);scene.remove(s);s.material.map.dispose();}},45);}
 renderer.domElement.addEventListener('pointerdown',()=>{if(BA.on&&BA.ph===2)baThrow();});
 function baBoss(){BA.ph=2;BA.hp=lvMax();BA.inv=2;BA.cd=0;for(const f of BA.f)f.sleep=9999;
   const cx=BA_C[0],cz=BA_C[1],g=makeFairy(0xff5ad0,1.6);const cr=new THREE.Mesh(new THREE.CylinderGeometry(.85,.7,.6,7,1,true),new THREE.MeshBasicMaterial({color:0xffd23a,side:THREE.DoubleSide,fog:false}));cr.position.y=1.65;g.add(cr);scene.add(g,g.halo);
@@ -184,7 +184,7 @@ function baBoss(){BA.ph=2;BA.hp=lvMax();BA.inv=2;BA.cd=0;for(const f of BA.f)f.s
   const far=player.position.z<cz;BA.boss={g,line,star,x:cx,z:cz+(far?9:-9),st:'aim',t:2,a:0,hp:100};BA.am=Math.max(6,BA.am);g.position.set(cx,1.6,BA.boss.z);
   dialogue([{who:'kkamang',text:'"멈춰! 그 물건들은 못 가져가! 나는 돌요정 대장 까망이다!"'},{who:'goat',text:'"온다게! 모아 둔 현무암 덩어리를 던지라게! 「던지기」 버튼을 클릭 클릭! 빨간 길이 보이면 옆으로 피하고!"'}]);}
 function baWin(){if(BA.over)return;BA.over=true;const B=BA.boss;B.line.visible=false;SFX.fanfare();
-  if(BA.replay){toast('🎉 까망이: "졌다 졌어! 또 놀러 와!"',2200);setTimeout(()=>baLeave(()=>{QS.coins+=60;QS.xp+=30;qsave();renderQHud();toast('🪙 코인 +60 · ✨ 경험치 +30',2400);}),1400);return;}
+  if(BA.replay){toast('🎉 까망이: "졌다 졌어! 또 놀러 와!"',2200);setTimeout(()=>baLeave(()=>{QS.coins+=60;QS.xp+=30;qsave();renderQHud();toast('🪙 코인 +60',2400);}),1400);return;}
   setTimeout(()=>dialogue([{who:'kkamang',text:'"으으… 그만, 그만! 아야야, 돌 좀 그만 던져! 제발 그 물건들을 가져가지 마…"'},{who:'hero',text:'왜 마을 사람들 물건을 훔쳤어?'},{who:'kkamang',text:'"훔친 게 아니야! 요즘 물건에 담긴 기억이 자꾸 사라져. 그래서 우리가 품고 지키고 있었어."'},
     {who:'narr',text:'(까망이가 비녀를 살며시 쥐자, 젊은 날의 할망이 환하게 웃는 모습이 빛 속에 떠올랐다.)'},{who:'hero',text:'…도둑이 아니라, 기억을 지켜 주고 있었구나. 오해해서 미안해.'},{who:'goat',text:'"나도… 기억을 잃어버렸다게. 까망아, 내 기억도 본 적 있냐게?"'},
     {who:'kkamang',text:'"어? 너는… 설마. …아니야. 용암동굴 깊은 곳, 제주의 심장이 약해지고 있어. 그래서 기억이 사라지는 거야. 답은 거기 있을 거야."'},{who:'kkamang',text:'"이 물건들은 돌려줄게. 주인 손에 있어야 기억도 오래 가니까. 자, 이건 친구라는 표시야!"'}],

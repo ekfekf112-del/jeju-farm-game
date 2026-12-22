@@ -11,7 +11,7 @@ function c5On(){return c4On()&&QS.c4>=3;}
 function c5Active(){return c5On()&&QS.c5<5;}
 const V5={built:false};
 function c5Objective(){const c=QS.c5;
-  if(c===0)return{head:H5,obj:'춘자 할망에게 말 걸기 → 제5장 시작',hint:'',go:true};
+  if(c===0)return{head:H5,obj:'춘자 할망에게 말 걸기',hint:'',go:true};
   if(c===1)return{head:H5,obj:'감귤밭 삼촌에게 도시락 부탁하기',hint:'',go:true};
   if(c===2)return{head:H5,obj:'마을 돌하르방 「돌돌이」에게 길 물어보기',hint:'',go:true};
   if(c===3)return{head:H5,obj:'비밀 통로 앞의 까망이와 용암동굴로 가기',hint:'',go:true};
@@ -61,7 +61,7 @@ function c5Kka(){SFX.talk();const c=QS.c5;
   if(c>=5){dialogue([{who:'kkamang',text:'"심심한데 용암 방울들이랑 한판 할래? 용암석도 주울 수 있어!"',choices:[{label:'🌋 용암동굴 다시 가기 (용암석 +3 · 코인 80)',run:()=>lavaStart(true)},{label:'다음에 할게',run:()=>{}}]}]);return;}
   dialogue([{who:'kkamang',text:c===4?'"심장 소리 들려? 쿵! 쿵! 아주 힘차! 고마워!"':'"용암동굴은 위험해. 할망이 하라는 준비부터 하고 와!"'}]);}
 function payC5(){if(QS.c5>=5)return;QS.c5=5;QS.c5cp=0;QS.coins+=300;QS.xp=(QS.xp||0)+300;QS.items.charm=1;QS.items.lava=(QS.items.lava||0)+6;QS.items.myth=(QS.items.myth||0)+1;delete QS.items.lunch;qsave();renderQHud();SFX.fanfare();
-  clearCard({no:5,title:'용암동굴의 심장',rows:[`✨ 경험치 +300 (Lv.${1+Math.floor(QS.xp/100)}) · 🪙 코인 +300`,'🛡 희귀 장비 「심장의 부적」 <small>→ 모험할 때 하트 +2</small>','🔥 용암석 ×6 <small>→ 돌돌이에게 가져가면 제작</small>','🧩 신화 조각'],open:['광장 돌돌이의 제작소 (용암석으로 🥾 바람 장화 · 🔥 불꽃 뿔 장식)','용암동굴 다시 가기 (까망이에게 말 걸기)'],
+  clearCard({no:5,title:'용암동굴의 심장',rows:[`🪙 코인 +300`,'🛡 희귀 장비 「심장의 부적」 <small>→ 모험할 때 하트 +2</small>','🔥 용암석 ×6 <small>→ 돌돌이에게 가져가면 제작</small>','🧩 신화 조각'],open:['광장 돌돌이의 제작소 (용암석으로 🥾 바람 장화 · 🔥 불꽃 뿔 장식)','용암동굴 다시 가기 (까망이에게 말 걸기)'],
     next:'순덕 삼춘의 신기한 조개 이야기!<br>할망에게 한 번 더 말을 걸면 제6장이 시작돼요!',btn:'👵 바로 이어서 듣기',go:goHalmang});}
 /* ---- 돌돌이 제작소 ---- */
 function craftMenu(){const n=QS.items.lava||0,ch=[],mk=(k,c,l,msg)=>{if(QS.items[k])return;ch.push({label:`${l} — 용암석 ${c}개`,run:()=>{if((QS.items.lava||0)<c)toast('🔥 용암석이 부족해요 (까망이와 용암동굴에서 얻어요)',2200);else{QS.items.lava-=c;QS.items[k]=1;qsave();SFX.fanfare();toast(msg,2800);}setTimeout(craftMenu,60);}});};
@@ -149,15 +149,16 @@ const LAVA={id:'lava',title:'용암동굴의 심장',icon:'🌋',
     else if(!LV.gate[1].open){if(LV.cp<2)lvCp(2);hud=`🗿 벽화 순서대로 발판 밟기 ${LV.seq}/4`;hint=LV.bad>1?'순서: '+LV_RUNE.map(r=>r[0]).join(' ▶ '):'바닥 벽화를 봐요: 섬이 태어난 순서대로 밟아요!';if(LV.bad>1)tg=[LV.rune[LV.seq].x,LV.rune[LV.seq].z];
       LV.rune.forEach((r,i)=>{const on=Math.hypot(p.x-r.x,p.z-r.z)<1.35&&jy<.2;r.s.position.y=1.3+Math.sin(t*3+i)*.1;if(on&&!r.in){if(i===LV.seq){LV.seq++;SFX.found();r.p.material.emissive.setHex(0x5dff8a);r.p.material.emissiveIntensity=1.2;if(LV.seq>=4){lvOpen(1);toast('✨ 문이 열렸다!',1800);}}else if(i>LV.seq){LV.seq=0;LV.bad++;SFX.meh();toast('순서가 달라요. 처음부터 다시!',1500);LV.rune.forEach(q=>{q.p.material.emissive.setHex(0x37a6ff);q.p.material.emissiveIntensity=.15;});}}r.in=on;});}
     else if(!LV.boss){tg=[cx,cz-90];hud='🌋 가장 깊은 곳으로';hint='열린 문을 지나 심장 소리를 따라가요';if(lz<-79&&LV.cp<3)lvCp(3);if(lz<-86)lvBoss();}
-    else{const B=LV.boss,dx=p.x-B.x,dz=p.z-B.z,d=Math.hypot(dx,dz)||1;B.t-=dt;hud=`🗿 현무암 수호자 ${'💠'.repeat(6-B.hits)}`;let arm=0;
-      if(B.st==='walk'){if(d>3.4){const nx=B.x+dx/d*2.6*dt,nz=B.z+dz/d*2.6*dt;if(Math.hypot(nx-cx,nz-cz+97)<11){B.x=nx;B.z=nz;}}B.g.rotation.y=Math.atan2(dx,dz);arm=Math.sin(t*5)*.3;hint='수호자가 팔을 들면 멀리 떨어져요!';if(B.t<=0){B.st='warn';B.t=1.5;}}
-      else if(B.st==='warn'){arm=-2.6;hint='🔴 빨간 원 밖으로 도망가요!';B.ring.visible=true;B.ring.position.set(B.x,.09,B.z);B.ring.material.opacity=.3+.25*Math.sin(t*14);if(B.t<=0){B.ring.visible=false;B.st='open';B.t=5.5;B.n=0;SFX.meh();if(d<6&&jy<.6)lvHurt('💥 쿵! 빨간 원 밖으로 피해요');toast('💠 가슴의 돌이 빛난다! 지금 「치기」!',1700);}}
-      else{arm=.9;hint='💠 지금이에요! 다가가서 「⛏️ 치기」!';tg=[B.x,B.z];if(B.t<=0||B.n>=2){B.st='walk';B.t=2.2;}}
+    else{const B=LV.boss,dx=p.x-B.x,dz=p.z-B.z,d=Math.hypot(dx,dz)||1;B.t-=dt;hud='';let arm=0;twTick(dt,t);if(LV.over)return;
+      if(B.st==='walk'){if(d>3.4){const nx=B.x+dx/d*2.6*dt,nz=B.z+dz/d*2.6*dt;if(Math.hypot(nx-cx,nz-cz+97)<11){B.x=nx;B.z=nz;}}B.g.rotation.y=Math.atan2(dx,dz);arm=Math.sin(t*5)*.3;hint=TW.am?'🪨 던지기 버튼이나 화면을 클릭 클릭!':'🪨 화살표를 따라가 현무암을 주워요!';if(B.t<=0){B.st='warn';B.t=1.5;}}
+      else if(B.st==='warn'){arm=-2.6;hint='🔴 빨간 원 밖으로 도망가요!';B.ring.visible=true;B.ring.position.set(B.x,.09,B.z);B.ring.material.opacity=.3+.25*Math.sin(t*14);if(B.t<=0){B.ring.visible=false;B.st='open';B.t=5.5;B.n=0;SFX.meh();if(d<6&&jy<.6)lvHurt('💥 쿵! 빨간 원 밖으로 피해요');toast('💠 가슴의 돌이 빛난다! 지금 던지면 두 배!',1700);}}
+      else{arm=.9;hint='💠 지금 던지면 두 배! 클릭 클릭!';if(B.t<=0){B.st='walk';B.t=2.2;}}
       for(const a of[B.g.aL,B.g.aR])a.rotation.x+=(arm-a.rotation.x)*Math.min(1,dt*8);B.g.position.set(B.x,B.st==='open'?-.5:Math.abs(Math.sin(t*4))*.08,B.z);B.g.core.material.color.setHex(B.st==='open'?0x7df0ff:0x8a4a20);B.g.core.scale.setScalar(B.st==='open'?1.35+Math.sin(t*9)*.2:.8);
       if(Math.hypot(p.x-B.x,p.z-B.z)<2.1){const a=Math.atan2(dx,dz);const nx=B.x+Math.sin(a)*2.2,nz=B.z+Math.cos(a)*2.2;if(lvIn(nx-cx,nz-cz)){p.x=nx;p.z=nz;}}}
+    if(LV.boss){LV.pick.visible=false;if(!TW.am){const c=twNear();if(c)tg=[c.x,c.z];}const k=`🪨 ${TW.am}<br>던지기`;if(LV.bk!==k){LV.bk=k;lvBtn.querySelector('#lvB').innerHTML=k;}}
     LV.ar.visible=!!tg;if(tg){const a=Math.atan2(tg[0]-p.x,tg[1]-p.z);LV.ar.position.set(p.x+Math.sin(a)*1.8,.13,p.z+Math.cos(a)*1.8);LV.ar.rotation.y=a+Math.PI;}
-    api.hud(`<div style="font-weight:800;color:#ffd35a;font-size:15px">${hud}</div><div>${'❤️'.repeat(Math.max(0,LV.hp))}${'🖤'.repeat(Math.max(0,lvMax()-LV.hp))}${LV.lunch?' 🍱':''}</div>`);api.hint(hint);},
-  exit(){LV.on=false;player.visible=true;lvBtn.style.display='none';CLK.hour=LV.hour0;for(const m of LV.mob)scene.remove(m.g);for(const r of LV.rk)scene.remove(r.m,r.s);for(const o of LV.ex)scene.remove(o);if(LV.boss)scene.remove(LV.boss.g,LV.boss.ring);if(LV.G){scene.remove(LV.G);LV.G.traverse(o=>{if(o.geometry)o.geometry.dispose();});}LV.tex&&LV.tex.dispose();LV.G=null;LV.mob=[];LV.rk=[];LV.ex=[];LV.boss=null;LV.live=false;}};
+    api.hud(`${LV.boss?hpBar('🗿 현무암 수호자',LV.boss.hp):`<div style="font-weight:800;color:#ffd35a;font-size:15px">${hud}</div>`}<div>${'❤️'.repeat(Math.max(0,LV.hp))}${'🖤'.repeat(Math.max(0,lvMax()-LV.hp))}${LV.lunch?' 🍱':''}</div>`);api.hint(hint);},
+  exit(){LV.on=false;twStop();LV.bk='';lvBtn.querySelector('#lvB').innerHTML='⛏️<br>치기';player.visible=true;lvBtn.style.display='none';CLK.hour=LV.hour0;for(const m of LV.mob)scene.remove(m.g);for(const r of LV.rk)scene.remove(r.m,r.s);for(const o of LV.ex)scene.remove(o);if(LV.boss)scene.remove(LV.boss.g,LV.boss.ring);if(LV.G){scene.remove(LV.G);LV.G.traverse(o=>{if(o.geometry)o.geometry.dispose();});}LV.tex&&LV.tex.dispose();LV.G=null;LV.mob=[];LV.rk=[];LV.ex=[];LV.boss=null;LV.live=false;}};
 function lvMob(x,z){const g=makeBlob();g.position.set(x,0,z);scene.add(g);LV.mob.push({g,x,z,hp:2,hit:0,kb:0,kx:0,kz:0,s:x*3+z});}
 function lvRock(x,z){if(!lvIn(x-LV_C[0],z-LV_C[1])||LV.rk.length>7)return;const m=new THREE.Mesh(new THREE.DodecahedronGeometry(.75,0),new THREE.MeshStandardMaterial({color:0x4a3a40,emissive:0x8a2a00,emissiveIntensity:.5,flatShading:true}));m.position.set(x,17,z);const s=new THREE.Mesh(new THREE.CircleGeometry(1.45,28).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xff2020,transparent:true,opacity:.3,depthWrite:false,fog:false}));s.position.set(x,.1,z);scene.add(m,s);LV.rk.push({m,s,x,z,t:1.3});}
 function lvOpen(i,q){const g=LV.gate[i];if(g.open)return;g.open=true;if(q)g.g.position.y=-6;else SFX.fanfare();}
@@ -171,15 +172,14 @@ const lvBtn=el('div','position:fixed;right:calc(170px + env(safe-area-inset-righ
 lvBtn.innerHTML='<button id="lvB" style="width:84px;height:84px;border-radius:50%;border:3px solid #fff3cf;background:radial-gradient(#ffd08a,#d2502a);color:#3a1408;font:800 17px/1.25 Malgun Gothic,sans-serif;box-shadow:0 0 22px rgba(255,110,40,.8);touch-action:manipulation;padding:0">⛏️<br>치기</button>';
 {const st=document.createElement('style');st.textContent='html.port body.touch #lvBtn{right:18px!important;bottom:calc(var(--js) * 1.12 + 112px + env(safe-area-inset-bottom))!important}';document.head.appendChild(st);const b=lvBtn.querySelector('#lvB');b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();lvHit();});b.addEventListener('click',e=>{e.stopPropagation();if(!e.detail)lvHit();});}
 addEventListener('keydown',e=>{if(LV.on&&(e.key==='e'||e.key==='E')&&!e.repeat&&!QD.open)lvHit();});
-function lvHit(){if(!LV.on||LV.over||QD.open||LV.cd>0)return;LV.cd=.38;LV.sw=.28;const p=player.position;let hit=false;
+function lvHit(){if(LV.on&&LV.boss){twThrow();return;}if(!LV.on||LV.over||QD.open||LV.cd>0)return;LV.cd=.38;LV.sw=.28;const p=player.position;let hit=false;
   const m=LV.mob.filter(m=>m.hit<=0).map(m=>[Math.hypot(m.x-p.x,m.z-p.z),m]).filter(a=>a[0]<3.2).sort((a,b)=>a[0]-b[0])[0];
   if(m){hit=true;const o=m[1],d=m[0]||1;o.hp--;o.hit=.3;o.kb=.28;o.kx=(p.x-o.x)/d;o.kz=(p.z-o.z)/d;window.__v.facing=Math.atan2(o.x-p.x,o.z-p.z);SFX.found();if(o.hp<=0){scene.remove(o.g);LV.mob.splice(LV.mob.indexOf(o),1);LV.kill++;toast(`🪨 식었다! (${LV.kill}/5)`,900);if(!LV.mob.length){lvOpen(0);lvCp(1);LV.hp=lvMax();toast('🚪 길이 열렸다!',1800);}}}
-  const B=LV.boss;if(B&&Math.hypot(B.x-p.x,B.z-p.z)<4.4){hit=true;if(B.st==='open'&&B.n<2){B.n++;B.hits++;SFX.ding();if(B.hits>=6)lvWin();else toast('💥 통했다!',700);}else if(B.st!=='open')toast('단단해요! 가슴이 빛날 때 쳐요',900);}
   if(!hit)SFX.talk();}
-function lvBoss(){const[cx,cz]=LV_C,g=makeGuardian();scene.add(g);const ring=new THREE.Mesh(new THREE.CircleGeometry(6,44).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xff2020,transparent:true,opacity:.35,depthWrite:false,fog:false}));ring.visible=false;scene.add(ring);LV.boss={g,ring,x:cx,z:cz-101,st:'walk',t:2.5,hits:0,n:0};g.position.set(cx,0,cz-101);LV.hp=lvMax();MGAPI.setCamera({pitch:1.02,dist:VH()>VW()?30:26});
-  dialogue(LV.replay?[{who:'guard',text:'"또 왔는가. 좋다, 몸을 풀어 보자!"'}]:[{who:'guard',text:'"누구냐… 제주의 기억에 손대려는 자가!"'},{who:'hero',text:'아니에요! 심장을 살리러 왔어요!'},{who:'guard',text:'"말로는 믿을 수 없다. 네 용기를 증명해 보아라!"'},{who:'kkamang',text:'"팔을 들면 멀리 피하고, 가슴의 돌이 빛날 때 치는 거야!"'}]);}
-function lvWin(){if(LV.over)return;LV.over=true;LV.boss.ring.visible=false;SFX.fanfare();
-  if(LV.replay){toast('🗿 "훌륭하다! 또 오거라."',2000);setTimeout(()=>lvLeave(()=>{QS.coins+=80;QS.xp+=40;QS.items.lava=(QS.items.lava||0)+3;qsave();renderQHud();toast('🔥 용암석 +3 · 🪙 +80 · ✨ +40',2600);}),1400);return;}
+function lvBoss(){const[cx,cz]=LV_C,g=makeGuardian();scene.add(g);const ring=new THREE.Mesh(new THREE.CircleGeometry(6,44).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0xff2020,transparent:true,opacity:.35,depthWrite:false,fog:false}));ring.visible=false;scene.add(ring);LV.boss={g,ring,x:cx,z:cz-101,st:'walk',t:2.5,hp:100};LV.cd=0;{const B=LV.boss;twStart({center:[cx,cz-97],r:14,inside:(x,z)=>lvIn(x-cx,z-cz)&&z-cz<-85&&Math.hypot(x-cx,z-cz+97)<13,kind:'rock',max:7,ammo:6,target:()=>LV.boss&&!LV.over?{x:B.x,y:2.8,z:B.z,dbl:B.st==='open'}:null,hit:d=>{B.hp-=d;if(B.hp<=0)lvWin();}});}g.position.set(cx,0,cz-101);LV.hp=lvMax();MGAPI.setCamera({pitch:1.02,dist:VH()>VW()?30:26});
+  dialogue(LV.replay?[{who:'guard',text:'"또 왔는가. 좋다, 몸을 풀어 보자!"'}]:[{who:'guard',text:'"누구냐… 제주의 기억에 손대려는 자가!"'},{who:'hero',text:'아니에요! 심장을 살리러 왔어요!'},{who:'guard',text:'"말로는 믿을 수 없다. 네 용기를 증명해 보아라!"'},{who:'kkamang',text:'"가까이 가지 말고, 바닥의 현무암을 주워서 던져! 팔을 들면 멀리 피하고!"'}]);}
+function lvWin(){if(LV.over)return;LV.over=true;twStop();lvBtn.style.display='none';LV.boss.ring.visible=false;SFX.fanfare();
+  if(LV.replay){toast('🗿 "훌륭하다! 또 오거라."',2000);setTimeout(()=>lvLeave(()=>{QS.coins+=80;QS.xp+=40;QS.items.lava=(QS.items.lava||0)+3;qsave();renderQHud();toast('🔥 용암석 +3 · 🪙 코인 +80',2600);}),1400);return;}
   setTimeout(()=>dialogue([{who:'guard',text:'"…강하구나. 그런데 네 눈에는 욕심이 없다. 그리고 네 옆에… 잠깐."'},{who:'narr',text:'(수호자가 장군이를 뚫어지게 바라보더니, 쿵 하고 무릎을 꿇는다.)'},{who:'guard',text:'"……돌아오셨군요. 이야기의 수호자시여."'},{who:'goat',text:'"나… 나 말이냐게? 나는 그냥 염소라게."'},{who:'guard',text:'"기억을 잃으셨군요. 심장이 약해진 것도 그 때문입니다. 부디, 심장에 손을 얹어 주십시오."'},
     {who:'narr',text:'(당신과 장군이가 심장에 손을 얹자, 모아 온 신화 조각들이 떠올라 빛나기 시작한다.)'}],()=>{fadeTo(1,400);window.__frz=1;
       /* 심장 앞으로 다가가서, 심장이 보이는 낮은 시점으로 */
